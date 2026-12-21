@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dezenas da Sorte – Gerador de dezenas</title>
+<meta name="description" content="Gere suas dezenas da sorte para Mega-Sena, Lotofácil e Quina a partir do seu nome e da sua data de nascimento. Grátis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&display=swap" rel="stylesheet">
+<!-- ====== CONFIGURAÇÃO: cole o link do Apps Script em planilhaURL ====== -->
+<script>
+const CONFIG = {
+  planilhaURL: "https://script.google.com/macros/s/AKfycbwif2uhzcHXGQqgFp5mKPNwKVTLcp_ESv1B8SBYdHdl5c1i1ZREbh0sgBtjKzif7TIiEA/exec",
+  bolaoURL: "https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115",
+  whatsapp: "5547992271971"
+};
+</script>
+<style>
+:root{--azul:#005ca9;--azul2:#003f75;--laranja:#f7a600;--bg:#f4f7fb;--ink:#14213d;--card:#fff;--muted:#5b6b82}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--azul);color:#fff;padding:28px 16px 70px;text-align:center}
+header h1{margin:0;font-size:clamp(32px,8vw,48px);line-height:1.05;font-weight:800}
+header h1 span{color:var(--laranja)}
+header p{margin:10px auto 0;max-width:520px;opacity:.92}
+main{max-width:560px;margin:-50px auto 40px;padding:0 16px}
+.card{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(0,40,90,.12);margin-bottom:18px}
+label{display:block;font-weight:500;margin:12px 0 4px}
+input,select{width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid #d5deea;border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--azul)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+button{width:100%;margin-top:18px;min-height:52px;font:800 18px Archivo,sans-serif;border:0;border-radius:12px;background:var(--laranja);color:#14213d;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.bolas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 6px}
+.bola{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:800 21px Archivo,system-ui,sans-serif;background:var(--azul);color:#fff}
+.bola.oculta{background:#c9d3e0;color:#6b7a90;filter:blur(.4px)}
+.aviso{font-size:14px;color:var(--muted);text-align:center}
+h2{margin:0 0 4px;font-size:24px;line-height:1.1}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;color:var(--muted)}
+.check input{width:22px;height:22px;flex:none;margin-top:1px}
+.erro{color:#c0392b;font-size:14px;margin-top:8px;min-height:1em}
+.links a{display:block;text-align:center;margin-top:12px;padding:14px;border-radius:12px;font-weight:800;text-decoration:none}
+.l1{background:var(--azul);color:#fff}.l2{background:#25d366;color:#08311a}
+.hide{display:none}
+textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid #d5deea;border-radius:10px;resize:vertical;color:var(--ink);background:#fff}
+textarea:focus{outline:none;border-color:var(--azul)}
+.modos{display:flex;flex-wrap:wrap;gap:8px}
+.modos button{width:auto;margin:0;min-height:44px;padding:8px 14px;font:500 15px Archivo,system-ui,sans-serif;background:#e6edf6;color:var(--azul2);border-radius:999px}
+.modos button[aria-selected=true]{background:var(--azul);color:#fff}
+.painel{display:none}.painel.on{display:block}
+.dica{font-size:14px;color:var(--muted);margin:6px 0 0}
+.extra{margin-top:14px;border-top:1px solid #e3e9f2;padding-top:10px}
+.extra summary{cursor:pointer;font-weight:500;color:var(--azul);min-height:32px}
+.bolas.muitas .bola{width:44px;height:44px;font-size:17px}
+.modoRes{text-align:center;color:var(--muted);font-size:14px;margin:0}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px;max-width:560px;margin:auto}
+footer b{color:var(--azul)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Dezenas da <span>Sorte</span></h1>
+  <p>Seu sonho, seu signo, sua família, suas datas: transforme o que é seu em dezenas para jogar. É grátis.</p>
+</header>
+
+<main>
+  <!-- PASSO 1: gerar -->
+  <section class="card" id="passo1">
+    <h2>Gerar minhas dezenas</h2>
+    <p class="aviso" style="text-align:left;margin:4px 0 0">Escolha o jeito de gerar: pelo nome, pelo sonho, pelo signo, pela família, pelos números do dia a dia ou pela estatística. As dezenas são calculadas no seu aparelho.</p>
+    <label for="jogo">Loteria</label>
+    <select id="jogo">
+      <option value="mega">Mega-Sena (6 dezenas de 01 a 60)</option>
+      <option value="lotofacil">Lotofácil (15 dezenas de 01 a 25)</option>
+      <option value="quina">Quina (5 dezenas de 01 a 80)</option>
+      <option value="dupla">Dupla Sena (6 dezenas de 01 a 50)</option>
+      <option value="diadesorte">Dia de Sorte (7 dezenas de 01 a 31)</option>
+      <option value="lotomania">Lotomania (50 dezenas de 00 a 99)</option>
+    </select>
+    <label>Jeito de gerar</label>
+    <div class="modos" id="modos" role="tablist"></div>
+
+    <div class="painel" data-m="nome">
+      <label for="nomeG">Seu nome completo</label>
+      <input id="nomeG" autocomplete="name" placeholder="Ex.: Maria da Silva">
+      <label for="nasc">Data de nascimento</label>
+      <input id="nasc" type="date">
+    </div>
+    <div class="painel" data-m="sonho">
+      <label for="sonho">Conte o sonho</label>
+      <textarea id="sonho" rows="3" placeholder="Ex.: sonhei com um cachorro preto correndo na praia"></textarea>
+    </div>
+    <div class="painel" data-m="signo">
+      <label for="signo">Seu signo</label>
+      <select id="signo"></select>
+      <label for="ascend">Ascendente (opcional)</label>
+      <select id="ascend"><option value="">Não sei</option></select>
+    </div>
+    <div class="painel" data-m="familia">
+      <label for="familia">Nomes da família, do casal ou do pet (um por linha)</label>
+      <textarea id="familia" rows="4" placeholder="João&#10;Ana&#10;Thor (cachorro)"></textarea>
+    </div>
+    <div class="painel" data-m="diadia">
+      <label for="diadia">Números do dia a dia</label>
+      <input id="diadia" inputmode="numeric" placeholder="Ex.: número da casa, placa do carro, final do telefone">
+      <p class="dica">Separe por espaço ou vírgula. Números grandes são ajustados para a faixa da loteria.</p>
+    </div>
+    <div class="painel" data-m="data">
+      <label for="dataEsp">Uma data especial</label>
+      <input id="dataEsp" type="date">
+      <label for="dataQual">Que data é essa? (opcional)</label>
+      <input id="dataQual" placeholder="Ex.: casamento, nascimento do filho">
+    </div>
+    <div class="painel" data-m="numero">
+      <label for="nomeN">Nome para a numerologia</label>
+      <input id="nomeN" placeholder="Ex.: Maria da Silva">
+      <p class="dica">Cada letra vale um número (A=1, B=2… I=9, J=1…), como na numerologia tradicional.</p>
+    </div>
+    <div class="painel" data-m="estat">
+      <label for="estMix">Estratégia</label>
+      <select id="estMix">
+        <option value="quentes">Mais dezenas que mais saem</option>
+        <option value="mista">Quentes + a dezena que menos sai</option>
+      </select>
+      <p class="dica" id="estInfo"></p>
+    </div>
+    <div class="painel" data-m="equil">
+      <p class="dica">Jogo montado com pares e ímpares em equilíbrio, dezenas espalhadas pelo volante e soma na faixa mais comum dos sorteios.</p>
+    </div>
+    <div class="painel" data-m="surpresa">
+      <p class="dica">Dezenas totalmente aleatórias, como a Surpresinha da lotérica.</p>
+    </div>
+
+    <details class="extra">
+      <summary>Mais opções</summary>
+      <label for="fixas">Dezenas que você quer fixar (opcional)</label>
+      <input id="fixas" inputmode="numeric" placeholder="Ex.: 7 13 22">
+      <label for="excluir">Dezenas que você não quer (opcional)</label>
+      <input id="excluir" inputmode="numeric" placeholder="Ex.: 1 2 3">
+      <label class="check"><input type="checkbox" id="equilTambem"> <span>Equilibrar pares e ímpares em qualquer modo</span></label>
+    </details>
+    <div class="erro" id="erroG"></div>
+    <button id="btnGerar">Gerar minhas dezenas</button>
+  </section>
+
+  <!-- Resultado parcial + cadastro -->
+  <section class="card hide" id="passo2">
+    <h2 id="tituloRes">Suas dezenas da sorte</h2>
+    <p class="modoRes" id="modoRes"></p>
+    <div class="bolas" id="bolas"></div>
+    <p class="aviso" id="msgParcial">Faltam <b id="qtdOcultas"></b> para completar o seu jogo. Cadastre-se grátis para ver todas.</p>
+
+    <form id="cadastro" novalidate>
+      <label for="nome">Nome completo</label>
+      <input id="nome" autocomplete="name" required>
+      <div class="row">
+        <div><label for="whats">WhatsApp</label><input id="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 99999-9999" required></div>
+        <div><label for="cidade">Cidade</label><input id="cidade" autocomplete="address-level2" required></div>
+      </div>
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <label class="check"><input type="checkbox" id="lgpd"> <span>Tenho 18 anos ou mais e aceito receber novidades e bolões da Loterias Zimmermann por WhatsApp e e-mail. Posso pedir para sair a qualquer momento.</span></label>
+      <div class="erro" id="erroC"></div>
+      <button type="submit" id="btnCad">Ver meu jogo completo</button>
+    </form>
+
+    <div class="hide links" id="final">
+      <p class="aviso">Pronto! Este é o seu jogo completo. Boa sorte! 🍀</p>
+      <a class="l1" id="lnkBolao" href="#" target="_blank" rel="noopener">Ver bolões da Loterias Zimmermann</a>
+      <a class="l2" id="lnkWhats" href="#" target="_blank" rel="noopener">Falar no WhatsApp da lotérica</a>
+      <button type="button" id="btnNovo" style="background:#e6edf6">Gerar outro jogo</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>Loterias Zimmermann</b>, lotérica oficial parceira · Gaspar (SC)</p>
+  <p>As dezenas são calculadas no seu aparelho. Só os dados do cadastro são enviados à Loterias Zimmermann.</p>
+  <p>Estatísticas da Mega-Sena: dezenas mais e menos sorteadas segundo levantamentos públicos de 2026. Todas as dezenas têm a mesma chance em cada sorteio.</p>
+  <p>As dezenas são geradas para diversão e não aumentam a chance de ganhar. Jogue com responsabilidade. Proibido para menores de 18 anos.</p>
+</footer>
+
+<script>
+{
+const JOGOS = {
+  mega:{nome:"Mega-Sena",min:1,max:60,qtd:6},
+  lotofacil:{nome:"Lotofácil",min:1,max:25,qtd:15},
+  quina:{nome:"Quina",min:1,max:80,qtd:5},
+  dupla:{nome:"Dupla Sena",min:1,max:50,qtd:6},
+  diadesorte:{nome:"Dia de Sorte",min:1,max:31,qtd:7},
+  lotomania:{nome:"Lotomania",min:0,max:99,qtd:50}
+};
+const MODOS = [
+  ["nome","Nome e nascimento"],["sonho","Por sonho"],["signo","Por signo"],
+  ["familia","Casal, família ou pet"],["diadia","Números do dia a dia"],["data","Data especial"],
+  ["numero","Numerologia"],["estat","Estatística"],["equil","Jogo equilibrado"],["surpresa","Surpresinha"]
+];
+const SIGNOS = ["Áries","Touro","Gêmeos","Câncer","Leão","Virgem","Libra","Escorpião","Sagitário","Capricórnio","Aquário","Peixes"];
+// Mega-Sena: mais e menos sorteadas segundo levantamentos públicos de 2026
+const QUENTES = [10,53,5,37,34,33,27,32];
+const FRIAS = [26]; // a dezena que menos saiu na história
+const $ = id => document.getElementById(id);
+let atual = null, modo = "nome";
+
+$("modos").innerHTML = MODOS.map(([k,t])=>'<button type="button" role="tab" data-k="'+k+'">'+t+'</button>').join("");
+$("signo").innerHTML = SIGNOS.map(s=>"<option>"+s+"</option>").join("");
+$("ascend").innerHTML += SIGNOS.map(s=>"<option>"+s+"</option>").join("");
+function setModo(k){
+  modo=k;
+  document.querySelectorAll("#modos button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k));
+  document.querySelectorAll(".painel").forEach(p=>p.classList.toggle("on",p.dataset.m===k));
+  $("erroG").textContent="";
+}
+$("modos").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setModo(b.dataset.k)});
+setModo("nome");
+function infoEstat(){
+  const mega=$("jogo").value==="mega";
+  $("estInfo").textContent = mega
+    ? "Usa as dezenas que mais saíram na história da Mega-Sena (como 10, 53, 05 e 37) e, na mistura, também a 26, a que menos sai."
+    : "Para esta loteria, a estatística monta um jogo equilibrado. As dezenas quentes e frias estão disponíveis só para a Mega-Sena.";
+}
+$("jogo").addEventListener("change",infoEstat); infoEstat();
+
+function hash(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const limpa = s => s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const numeros = s => (s.match(/\d+/g)||[]).map(Number);
+function ajusta(n,j){if(n>=j.min&&n<=j.max)return n;const faixa=j.max-j.min+1;return j.min+(((n-j.min)%faixa)+faixa)%faixa}
+function numerologia(s){return[...limpa(s).replace(/[^a-z]/g,"")].reduce((a,c)=>a+((c.charCodeAt(0)-97)%9)+1,0)}
+
+// completa um jogo a partir de dezenas-base, respeitando fixas/excluídas
+function completar(base,j,r,equil){
+  const exc=new Set(numeros($("excluir").value).map(n=>ajusta(n,j)));
+  const s=new Set();
+  for(const n of numeros($("fixas").value).map(n=>ajusta(n,j)))if(s.size<j.qtd&&!exc.has(n))s.add(n);
+  for(const n of base){const v=ajusta(n,j);if(s.size<j.qtd&&!exc.has(v))s.add(v)}
+  let tent=0;
+  while(s.size<j.qtd&&tent++<5000){
+    const n=j.min+Math.floor(r()*(j.max-j.min+1));
+    if(exc.has(n)||s.has(n))continue;
+    if(equil){const imp=[...s].filter(x=>x%2).length,par=s.size-imp,metade=Math.ceil(j.qtd/2);if((n%2&&imp>=metade)||(!(n%2)&&par>=metade))continue}
+    s.add(n);
+  }
+  return[...s].sort((a,b)=>a-b);
+}
+function equilibrado(j,r){
+  const soma0=(j.min+j.max)/2*j.qtd, tol=soma0*0.15;
+  for(let i=0;i<300;i++){
+    const d=completar([],j,r,true);
+    const soma=d.reduce((a,b)=>a+b,0), faixas=new Set(d.map(n=>Math.floor((n-j.min)/((j.max-j.min+1)/4))));
+    if(Math.abs(soma-soma0)<=tol&&faixas.size>=Math.min(4,j.qtd))return d;
+  }
+  return completar([],j,r,true);
+}
+
+function gerar(){
+  const jogo=$("jogo").value,j=JOGOS[jogo],equil=$("equilTambem").checked;
+  const aleat=rng((Math.random()*4294967296)>>>0);
+  let base=[],r=aleat,desc="",nomePessoa="";
+  if(modo==="nome"){
+    const n=$("nomeG").value.trim(),d=$("nasc").value;
+    if(n.length<3||!d)return{erro:"Preencha seu nome e sua data de nascimento."};
+    const [a,m,dia]=d.split("-").map(Number);
+    base=[dia,m,a%100,numerologia(n),dia+m];r=rng(hash(limpa(n)+"|"+d+"|"+jogo));
+    desc="Gerado pelo nome e pela data de nascimento";nomePessoa=n;
+  }else if(modo==="sonho"){
+    const t=$("sonho").value.trim();if(t.length<4)return{erro:"Conte um pouco do seu sonho."};
+    const palavras=limpa(t).split(/[^a-z]+/).filter(p=>p.length>3);
+    base=palavras.map(p=>hash(p));r=rng(hash(limpa(t)+jogo));desc="Gerado pelo seu sonho";
+  }else if(modo==="signo"){
+    const i=SIGNOS.indexOf($("signo").value),a=SIGNOS.indexOf($("ascend").value);
+    base=[i+1,(i+1)*7,(i+1)*3+a+1];r=rng(hash("signo|"+i+"|"+a+"|"+jogo));desc="Gerado pelo signo de "+SIGNOS[i]+(a>=0?", ascendente "+SIGNOS[a]:"");
+  }else if(modo==="familia"){
+    const nomes=$("familia").value.split(/\n|,/).map(s=>s.trim()).filter(Boolean);
+    if(!nomes.length)return{erro:"Escreva pelo menos um nome."};
+    base=nomes.flatMap(n=>[numerologia(n),hash(limpa(n))]);r=rng(hash(nomes.map(limpa).join("|")+jogo));desc="Gerado pelos nomes: "+nomes.join(", ");
+  }else if(modo==="diadia"){
+    const ns=numeros($("diadia").value);if(!ns.length)return{erro:"Digite pelo menos um número."};
+    base=ns.flatMap(n=>n>j.max?[n,Math.floor(n/100),n%100]:[n]);r=rng(hash(ns.join("|")+jogo));desc="Gerado pelos seus números do dia a dia";
+  }else if(modo==="data"){
+    const d=$("dataEsp").value;if(!d)return{erro:"Escolha a data especial."};
+    const [a,m,dia]=d.split("-").map(Number);base=[dia,m,a%100,Math.floor(a/100),dia+m+a%100];
+    r=rng(hash(d+jogo));desc="Gerado pela data "+d.split("-").reverse().join("/")+($("dataQual").value.trim()?" ("+$("dataQual").value.trim()+")":"");
+  }else if(modo==="numero"){
+    const n=$("nomeN").value.trim();if(n.length<3)return{erro:"Digite um nome."};
+    const partes=n.split(/\s+/);base=[numerologia(n),...partes.map(numerologia)];
+    r=rng(hash("num|"+limpa(n)+jogo));desc="Gerado pela numerologia de "+n;
+  }else if(modo==="estat"){
+    if(jogo!=="mega")return{dezenas:equilibrado(j,aleat),desc:"Jogo equilibrado (estatística)",jogo};
+    const q=[...QUENTES].sort(()=>aleat()-.5),f=[...FRIAS].sort(()=>aleat()-.5);
+    base=$("estMix").value==="quentes"?q.slice(0,4):[...q.slice(0,3),...f];
+    desc=$("estMix").value==="quentes"?"Com dezenas que mais saem na Mega-Sena":"Dezenas quentes da Mega-Sena + a 26, a que menos sai";
+  }else if(modo==="equil"){
+    return{dezenas:equilibrado(j,aleat),desc:"Jogo equilibrado",jogo};
+  }else{
+    return{dezenas:completar([],j,aleat,equil),desc:"Surpresinha",jogo};
+  }
+  return{dezenas:completar(base,j,r,equil),desc,jogo,nomePessoa};
+}
+
+function ocultas(jogo){return Math.max(1,Math.round(JOGOS[jogo].qtd*0.1))}
+const fmt=(d,jogo)=>String(d).padStart(2,"0");
+function mostrar(completo){
+  const {dezenas,jogo,desc}=atual, n=ocultas(jogo);
+  const r=rng(hash(dezenas.join("-")));
+  const idx=new Set();while(idx.size<n)idx.add(Math.floor(r()*dezenas.length));
+  $("bolas").classList.toggle("muitas",dezenas.length>15);
+  $("bolas").innerHTML=dezenas.map((d,i)=>(!completo&&idx.has(i))
+    ?'<div class="bola oculta">?</div>'
+    :'<div class="bola">'+fmt(d,jogo)+'</div>').join("");
+  $("tituloRes").textContent="Suas dezenas da "+JOGOS[jogo].nome;
+  $("modoRes").textContent=desc;
+  $("qtdOcultas").textContent=n===1?"1 dezena":n+" dezenas";
+  $("msgParcial").classList.toggle("hide",completo);
+  $("cadastro").classList.toggle("hide",completo);
+  $("final").classList.toggle("hide",!completo);
+}
+
+function jaCadastrado(){try{return localStorage.getItem("dds_cadastro")==="1"}catch(e){return false}}
+
+$("btnGerar").addEventListener("click",()=>{
+  const res=gerar();
+  if(res.erro){$("erroG").textContent=res.erro;return}
+  $("erroG").textContent="";
+  atual=res;
+  if(res.nomePessoa&&!$("nome").value)$("nome").value=res.nomePessoa;
+  $("passo2").classList.remove("hide");
+  mostrar(jaCadastrado());
+  $("passo2").scrollIntoView({behavior:"smooth"});
+});
+
+$("cadastro").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const d={nome:$("nome").value.trim(),whatsapp:$("whats").value.replace(/\D/g,""),email:$("email").value.trim(),cidade:$("cidade").value.trim()};
+  let erro="";
+  if(d.nome.length<3)erro="Informe seu nome completo.";
+  else if(d.whatsapp.length<10||d.whatsapp.length>13)erro="Informe um WhatsApp válido com DDD.";
+  else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))erro="Informe um e-mail válido.";
+  else if(d.cidade.length<2)erro="Informe sua cidade.";
+  else if(!$("lgpd").checked)erro="Marque a caixa de confirmação para continuar.";
+  $("erroC").textContent=erro; if(erro)return;
+
+  const origem=new URLSearchParams(location.search).get("origem")||"direto";
+  const payload={...d,jogo:JOGOS[atual.jogo].nome,dezenas:atual.dezenas.map(d=>String(d).padStart(2,"0")).join(" "),modo:atual.desc,nascimento:$("nasc").value,origem,consentimento:"sim",pagina:location.href};
+  $("btnCad").disabled=true;$("btnCad").textContent="Enviando…";
+  try{
+    await fetch(CONFIG.planilhaURL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+    try{localStorage.setItem("dds_cadastro","1")}catch(_){}
+    mostrar(true);
+  }catch(err){
+    $("erroC").textContent="Não foi possível enviar agora. Verifique sua internet e tente de novo.";
+  }finally{
+    $("btnCad").disabled=false;$("btnCad").textContent="Ver meu jogo completo";
+  }
+});
+
+$("btnNovo").addEventListener("click",()=>{$("passo2").classList.add("hide");window.scrollTo({top:0,behavior:"smooth"})});
+$("lnkBolao").href=CONFIG.bolaoURL;
+$("lnkWhats").href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Olá! Gerei minhas dezenas no Dezenas da Sorte e quero saber dos bolões.");
+}
+</script>
+</body>
+</html>
