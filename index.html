@@ -160,7 +160,7 @@ footer b{color:var(--azul)}
       </div>
       <label for="email">E-mail</label>
       <input id="email" type="email" autocomplete="email" required>
-      <label class="check"><input type="checkbox" id="lgpd"> <span>Tenho 18 anos ou mais e aceito receber novidades e bolões da Loterias Zimmermann por WhatsApp e e-mail. Posso pedir para sair a qualquer momento.</span></label>
+      <label class="check"><input type="checkbox" id="lgpd"> <span><b>Autorizo</b> a Loterias Zimmermann a me enviar mensagens por WhatsApp e e-mail com bolões, resultados e novidades. Tenho 18 anos ou mais e posso cancelar quando quiser.</span></label>
       <div class="erro" id="erroC"></div>
       <button type="submit" id="btnCad">Ver meu jogo completo</button>
     </form>
@@ -338,7 +338,7 @@ $("cadastro").addEventListener("submit",async e=>{
   else if(d.whatsapp.length<10||d.whatsapp.length>13)erro="Informe um WhatsApp válido com DDD.";
   else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))erro="Informe um e-mail válido.";
   else if(d.cidade.length<2)erro="Informe sua cidade.";
-  else if(!$("lgpd").checked)erro="Marque a caixa de confirmação para continuar.";
+  else if(!$("lgpd").checked)erro="Marque a autorização para ver o seu jogo completo.";
   $("erroC").textContent=erro; if(erro)return;
 
   const origem=new URLSearchParams(location.search).get("origem")||"direto";
