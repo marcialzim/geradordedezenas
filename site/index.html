@@ -140,6 +140,7 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
 .bk strong{font:800 clamp(28px,3vw,34px)/1.1 Poppins,sans-serif;margin-top:8px}
 .bk p{margin:4px 0 10px;color:var(--mute);font-size:15px}.bk .btn{margin-top:auto}
 .bk.real{border-top-width:6px;outline:2px solid var(--c);outline-offset:-2px}
+.bk .btn+.btn{margin-top:0}
 .bk .row b{text-align:right;color:var(--ink)}
 .bk .row{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);border-bottom:1px dashed var(--line);padding-bottom:6px}
 .fine{margin-top:18px;max-width:880px}
@@ -789,7 +790,7 @@ $("resGrid").innerHTML=CONFIG.results.map(r=>{const c=LOT[r.lot].c;return `<div 
 {
   let dados=null,visto="";
   const quando=s=>{const[d,h]=s.split("T"),[,m,dia]=d.split("-");return `${dia}/${m} às ${h.slice(0,5).replace(":00","h").replace(":","h")}`};
-  const card=b=>{const L=LOT[b.loteria];return `<article class="card bk real" style="--c:${L.c}"><div class="hd"><span class="tag">BOLÃO · ${esc((b.nome||L.nome).toUpperCase())}</span><span class="dt">Concurso ${b.concurso}</span></div><strong>${esc(brl(b.precoCota))} <span class="note">por cota</span></strong><span class="note">já com a tarifa de serviço de 35%</span><div class="row"><span>Jogos</span><b>${b.jogos.map(j=>`${j.quantidade} ${j.quantidade===1?"jogo":"jogos"} de ${j.dezenas} dezenas`).join("<br>")}</b></div><div class="row"><span>Cotas</span><b>${b.cotas} no total</b></div><div class="row"><span>Apostas até</span><b>${quando(b.encerra)}</b></div><div class="row"><span>Unidade</span><b>${esc(b.unidade)}</b></div><a class="btn or" href="${esc(cxUrl(b.unidade))}">Comprar no site oficial</a><span class="note">Proibido para menores de 18 anos.</span></article>`};
+  const card=b=>{const L=LOT[b.loteria];return `<article class="card bk real" style="--c:${L.c}"><div class="hd"><span class="tag">BOLÃO · ${esc((b.nome||L.nome).toUpperCase())}</span><span class="dt">Concurso ${b.concurso}</span></div><strong>${esc(brl(b.precoCota))} <span class="note">por cota</span></strong><span class="note">já com a tarifa de serviço de 35%</span><div class="row"><span>Jogos</span><b>${b.jogos.map(j=>`${j.quantidade} ${j.quantidade===1?"jogo":"jogos"} de ${j.dezenas} dezenas`).join("<br>")}</b></div><div class="row"><span>Cotas</span><b>${b.cotas} no total</b></div><div class="row"><span>Apostas até</span><b>${quando(b.encerra)}</b></div><div class="row"><span>Unidade</span><b>${esc(b.unidade)}</b></div><a class="btn or" href="${esc(cxUrl(b.unidade))}">Comprar no site oficial</a><a class="btn wa" href="${esc(wa(`Olá! Vim pelo site e quero uma cota deste bolão: ${b.nome||L.nome}, concurso ${b.concurso}, ${b.jogos.map(j=>`${j.quantidade}x${j.dezenas} dezenas`).join(" + ")}, ${brl(b.precoCota)} por cota, unidade ${b.unidade}.`))}">Escolher pelo WhatsApp</a><span class="note">Proibido para menores de 18 anos.</span></article>`};
   const mostrar=()=>{const html=Boloes.abertos(dados,Date.now()).map(card).join("");if(html!==visto){visto=html;$("bolReal").innerHTML=html}};
   fetch("data/boloes.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{dados=d;mostrar();setInterval(mostrar,30000);document.addEventListener("visibilitychange",mostrar)}).catch(e=>console.warn("Bolões em destaque indisponíveis:",e));
 }
