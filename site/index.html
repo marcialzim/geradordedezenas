@@ -657,10 +657,10 @@ dialog form,.dlg{padding:24px}dialog h3{font-size:22px;margin-bottom:4px}
 <dialog id="dlgCad"><form id="cadForm" method="dialog">
   <button class="x" type="button" data-close aria-label="Fechar">×</button>
   <h3 id="cadTitle">Cadastro grátis</h3><p class="note" style="margin-top:0">Para ver e salvar seus jogos do gerador e dos fechamentos.</p>
-  <label for="cNome">Nome</label><input id="cNome" autocomplete="name" required>
-  <label for="cWa">WhatsApp</label><input id="cWa" type="tel" autocomplete="tel" placeholder="(47) 9 9999-9999" required>
-  <label for="cMail">E-mail</label><input id="cMail" type="email" autocomplete="email" required>
-  <label for="cCid">Cidade (opcional)</label><input id="cCid" autocomplete="address-level2" placeholder="Gaspar/SC">
+  <label for="cNome">Nome</label><input id="cNome" autocomplete="name" maxlength="120" required>
+  <label for="cWa">WhatsApp</label><input id="cWa" type="tel" autocomplete="tel" placeholder="(47) 9 9999-9999" maxlength="20" required>
+  <label for="cMail">E-mail</label><input id="cMail" type="email" autocomplete="email" maxlength="160" required>
+  <label for="cCid">Cidade (opcional)</label><input id="cCid" autocomplete="address-level2" maxlength="80" placeholder="Gaspar/SC">
   <label class="chk"><input type="checkbox" id="c18"> Tenho 18 anos ou mais</label>
   <label class="chk"><input type="checkbox" id="cTermos"> <span>Li os <a href="#" data-doc="termos">Termos de uso</a> e a <a href="#" data-doc="priv">Política de privacidade</a></span></label>
   <label class="chk"><input type="checkbox" id="cLgpd"> Quero receber bolões, prêmios e resultados por WhatsApp e e-mail (opcional; posso cancelar quando quiser)</label>
@@ -672,7 +672,7 @@ dialog form,.dlg{padding:24px}dialog h3{font-size:22px;margin-bottom:4px}
   <h3>Minha conta</h3><p id="accWho" class="note"></p>
   <h3 style="font-size:17px;margin-top:14px">Jogos salvos</h3><div id="accGames"></div>
   <div class="acts"><button class="btn gh" type="button" id="accOut">Sair</button><button class="btn gh" type="button" id="accDel">Apagar meus dados</button></div>
-  <p class="note">"Apagar meus dados" remove o cadastro e os jogos salvos neste aparelho. Para outros pedidos sobre seus dados, chame no WhatsApp (47) 99289-3695.</p>
+  <p class="note">"Apagar meus dados" remove o cadastro e os jogos salvos neste aparelho. Para cancelar as mensagens, apagar o cadastro enviado à lotérica ou fazer outros pedidos sobre seus dados, chame no WhatsApp (47) 99289-3695.</p>
 </div></dialog>
 <dialog id="dlgDoc"><div class="dlg"><button class="x" type="button" data-close aria-label="Fechar">×</button><h3 id="docT"></h3><div id="docB"></div></div></dialog>
 <dialog id="dlgCx"><div class="dlg"><button class="x" type="button" data-close aria-label="Fechar">×</button><h3>Comprar bolão</h3><p class="note">Compre direto no site oficial das loterias ou escolha sua cota com a nossa equipe no WhatsApp:</p><div id="cxList" style="display:grid;gap:10px"></div><p class="note" style="margin-top:14px">No site, a compra usa a sua conta do site oficial, gratuita e com CPF. Proibido para menores de 18 anos. O valor da cota já inclui a tarifa de serviço de 35% e aparece antes do pagamento.</p></div></dialog>
@@ -711,7 +711,7 @@ const CONFIG={
   caixaBase:"https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/0", // + código da unidade = página no Marketplace
   caixaUnits:[["13115","Matriz"]],   // todos os botões de compra e o #comprar (link da bio do Instagram) vão para a 13115
   siteUrl:"",                           // endereço do site para os convites (ex.: https://loteriaszimmermann.com.br). Vazio = endereço atual
-  leadEndpoint:"",                      // URL que recebe os cadastros (ex.: Google Apps Script). Vazio = só no navegador
+  leadEndpoint:"",                      // URL do Google Apps Script que recebe os cadastros (veja cadastros/LEIA-ME.md). Vazio = só no navegador
   legal:"Loterias Zimmermann – Casa lotérica credenciada – unidades 13115 (matriz), 13114 e 13116 – Gaspar/SC",
   cnpj:"03.419.190/0001-74",            // CNPJ da lotérica (aparece no rodapé quando preenchido)
   email:"",                             // e-mail de atendimento e de pedidos sobre dados pessoais (LGPD), se houver
@@ -797,16 +797,46 @@ $("bolReal").innerHTML=(CONFIG.boloes||[]).map(b=>{const L=LOT[b.lot];return `<a
 const fill=s=>s&&!/a preencher/i.test(s);
 $("units").innerHTML=CONFIG.units.map(([a,b,c],i)=>{b=fill(b)?b:"Gaspar/SC";c=fill(c)?c:"";const code=(CONFIG.caixaUnits[i]||[])[0];return `<div class="card"><h3>${code?esc(a).replace(code,`<a class="ul" href="${esc(cxUrl(code))}">${esc(code)}</a>`):esc(a)}</h3><p>${esc(b)}</p>${c?`<p>${esc(c)}</p>`:""}${code?`<p><a class="ul" href="${esc(cxUrl(code))}">Bolões desta unidade no site oficial →</a></p>`:""}</div>`}).join("");
 
+/* ===== envio dos cadastros à lotérica =====
+   Só vai quem autorizou mensagens. Cada cadastro fica na fila deste aparelho até a planilha
+   confirmar que gravou; sem confirmação, o site tenta de novo mais tarde. */
+const VERSAO_POLITICA=CONFIG.leadEndpoint?"23/12/2026":"dez/2026";
+let filaMemoria=null,enviando=false; // filaMemoria só é usada quando o navegador não deixa guardar dados
+const novoId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+const lerFila=()=>filaMemoria||store.get("fila",[]);
+const gravarFila=f=>{store.set("fila",f);filaMemoria=JSON.stringify(store.get("fila",null))===JSON.stringify(f)?null:f};
+async function enviarFila(){
+  if(!CONFIG.leadEndpoint||enviando)return;
+  enviando=true;
+  try{
+    for(const c of [...lerFila()]){
+      if(!lerFila().some(x=>x.id===c.id))continue; // apagado pela pessoa ou já enviado por outra aba
+      // text/plain evita a consulta prévia (CORS), que o Apps Script não responde
+      const r=await fetch(CONFIG.leadEndpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(c),signal:AbortSignal.timeout(30000)});
+      const j=await r.json();
+      if(!j.ok&&!j.recusado)break;
+      if(j.recusado)console.warn("Cadastro recusado pela planilha");
+      gravarFila(lerFila().filter(x=>x.id!==c.id));
+    }
+  }catch{/* sem rede ou serviço fora do ar: continua na fila */}
+  finally{enviando=false}
+}
+addEventListener("online",enviarFila);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)enviarFila()});
+setInterval(()=>{if(lerFila().length)enviarFila()},60000);
+enviarFila();
+
 /* ===== cadastro ===== */
 let user=store.get("user",null),pending=null;
 const refreshAcc=()=>{$("accBtn").textContent=user?("Olá, "+user.nome.split(" ")[0]):"Entrar"};refreshAcc();
 const needUser=fn=>{if(user)return fn();pending=fn;$("cErr").textContent="";$("dlgCad").showModal()};
-$("cadForm").addEventListener("submit",async e=>{e.preventDefault();
+$("cadForm").addEventListener("submit",e=>{e.preventDefault();
   const nome=$("cNome").value.trim(),w=$("cWa").value.replace(/\D/g,""),mail=$("cMail").value.trim();
   const err=!nome?"Informe seu nome.":w.length<10?"Informe o WhatsApp com DDD.":!/^\S+@\S+\.\S+$/.test(mail)?"E-mail inválido.":!$("c18").checked?"O cadastro é só para maiores de 18 anos.":!$("cTermos").checked?"Confirme que leu os Termos de uso e a Política de privacidade.":"";
   if(err){$("cErr").textContent=err;return}
-  user={nome,whatsapp:w,email:mail,cidade:$("cCid").value.trim(),criadoEm:new Date().toLocaleString("pt-BR"),aceitouTermos:true,recebeMensagens:$("cLgpd").checked,versaoPolitica:"dez/2026"};store.set("user",user);
-  if(CONFIG.leadEndpoint){try{await fetch(CONFIG.leadEndpoint,{method:"POST",mode:"no-cors",body:JSON.stringify(user)})}catch{}}
+  user={nome,whatsapp:w,email:mail,cidade:$("cCid").value.trim(),criadoEm:new Date().toLocaleString("pt-BR"),aceitouTermos:true,recebeMensagens:$("cLgpd").checked,versaoPolitica:VERSAO_POLITICA};store.set("user",user);
+  if(CONFIG.leadEndpoint&&user.recebeMensagens){const{criadoEm,...dados}=user;
+    gravarFila([...lerFila(),{id:novoId(),...dados,maiorDe18:true,autorizadoEm:new Date().toISOString()}]);enviarFila()}
   $("cadForm").reset();$("dlgCad").close();refreshAcc();toast("Cadastro feito! Boa sorte, "+nome.split(" ")[0]+".");
   if(pending){const f=pending;pending=null;f()}});
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
@@ -817,7 +847,7 @@ $("accBtn").addEventListener("click",()=>{if(!user)return needUser(()=>{});
   $("accGames").innerHTML=s.length?s.map(g=>`<div class="game"><em>${esc(g.tipo)}</em><span class="note">${esc(LOT[g.lot].nome)} · ${g.games.length} jogo(s) · ${esc(g.em)}</span></div>`).join(""):'<p class="note">Nenhum jogo salvo ainda.</p>';
   $("dlgAcc").showModal()});
 $("accOut").addEventListener("click",()=>{user=null;store.set("user",null);refreshAcc();$("dlgAcc").close()});
-$("accDel").addEventListener("click",()=>{user=null;try{localStorage.removeItem("lz_user");localStorage.removeItem("lz_games")}catch{}refreshAcc();$("dlgAcc").close();toast("Seus dados foram apagados deste aparelho")});
+$("accDel").addEventListener("click",()=>{user=null;try{localStorage.removeItem("lz_user");localStorage.removeItem("lz_games");localStorage.removeItem("lz_fila")}catch{}filaMemoria=null;refreshAcc();$("dlgAcc").close();toast("Seus dados foram apagados deste aparelho")});
 
 /* ===== gerador ===== */
 const seedOf=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^=h>>>16)>>>0}};
@@ -1148,25 +1178,25 @@ priv:()=>["Política de privacidade (LGPD)",[
 "• Ferramentas: nomes, datas e números digitados no gerador e nos outros geradores são usados só no seu aparelho para calcular as dezenas e não são enviados a ninguém.",
 "• Atendimento: se você nos chama no WhatsApp, recebemos seu número e as mensagens que você enviar.",
 "# Onde os dados ficam",
-CONFIG.leadEndpoint?"O cadastro é enviado à Loterias Zimmermann e também fica guardado no seu navegador.":"Hoje, o cadastro e os jogos salvos ficam guardados apenas no armazenamento local do seu navegador. Eles não são enviados à lotérica.",
+CONFIG.leadEndpoint?"O cadastro e os jogos salvos ficam guardados no armazenamento local do seu navegador. Se você marcar que quer receber mensagens, o cadastro (sem os jogos) também é enviado à Loterias Zimmermann e guardado em uma planilha do Google de acesso restrito à lotérica, com a data da autorização e a versão desta política. Se você não marcar, nada é enviado.":"Hoje, o cadastro e os jogos salvos ficam guardados apenas no armazenamento local do seu navegador. Eles não são enviados à lotérica.",
 "# Para que usamos e com que base legal",
 "• Criar sua conta e salvar seus jogos: execução do serviço que você pediu (art. 7º, V).",
 "• Enviar bolões, prêmios e resultados por WhatsApp e e-mail: somente com sua autorização, que é opcional e pode ser retirada a qualquer momento (art. 7º, I, e art. 8º, § 5º).",
 "• Cumprir obrigações legais e exercer direitos em processos, quando for o caso (art. 7º, II e VI).",
 "# Compartilhamento",
-"Não vendemos nem alugamos dados. Ao comprar no site oficial das loterias, os dados que você informa lá são tratados pela Caixa Econômica Federal, conforme a política dela. O WhatsApp é um serviço da Meta. Este site é hospedado por um provedor externo e carrega fontes do Google Fonts, que recebem o endereço IP de quem acessa.",
+"Não vendemos nem alugamos dados. "+(CONFIG.leadEndpoint?"A planilha dos cadastros usa serviços do Google, que guarda os dados em nosso nome e pode mantê-los em servidores fora do Brasil. ":"")+"Ao comprar no site oficial das loterias, os dados que você informa lá são tratados pela Caixa Econômica Federal, conforme a política dela. O WhatsApp é um serviço da Meta. Este site é hospedado por um provedor externo e carrega fontes do Google Fonts, que recebem o endereço IP de quem acessa.",
 "# Armazenamento local e cookies",
-"Usamos o armazenamento local do navegador só para lembrar a confirmação de idade, o cadastro e os jogos salvos. Não usamos cookies de publicidade nem ferramentas de rastreamento.",
+"Usamos o armazenamento local do navegador só para lembrar a confirmação de idade, o cadastro (inclusive o que ainda aguarda envio) e os jogos salvos. Não usamos cookies de publicidade nem ferramentas de rastreamento.",
 "# Por quanto tempo",
-"Enquanto sua conta existir, ou até você pedir a exclusão ou retirar a autorização, salvo quando a lei exigir guardar por mais tempo.",
+"Até você pedir a exclusão ou retirar a autorização, salvo quando a lei exigir guardar por mais tempo.",
 "# Seus direitos",
-"Pelo art. 18 da LGPD, você pode confirmar se tratamos seus dados, acessá-los, corrigi-los, pedir anonimização, bloqueio ou eliminação, portabilidade, saber com quem compartilhamos e retirar sua autorização. Faça o pedido pelo WhatsApp (47) 99289-3695. Para apagar o que está no seu aparelho, use Minha conta › Apagar meus dados. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).",
+"Pelo art. 18 da LGPD, você pode confirmar se tratamos seus dados, acessá-los, corrigi-los, pedir anonimização, bloqueio ou eliminação, portabilidade, saber com quem compartilhamos e retirar sua autorização. Faça o pedido pelo WhatsApp (47) 99289-3695. Para apagar o que está no seu aparelho, use Minha conta › Apagar meus dados; isso não apaga o cadastro já enviado à lotérica, que você pode excluir pelo WhatsApp. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).",
 "# Menores de idade",
 "O site não se destina a menores de 18 anos e não coleta dados deles de propósito. Se isso acontecer, os dados são apagados.",
 "# Segurança",
 "Adotamos medidas razoáveis para proteger os dados. Nunca pedimos senhas, códigos ou dados de cartão por mensagem.",
 "# Alterações",
-"Esta política pode mudar; a versão em vigor é sempre a publicada aqui. Versão de dezembro de 2026."]],
+"Esta política pode mudar; a versão em vigor é sempre a publicada aqui. Versão de "+(CONFIG.leadEndpoint?"23 de dezembro de 2026.":"dezembro de 2026.")]],
 resp:()=>["Jogo responsável",[
 "Loteria é diversão, não investimento nem fonte de renda. Nenhuma técnica garante prêmio: gerador, fechamentos e estatísticas não mudam a chance de cada jogo.",
 "# Dicas",
