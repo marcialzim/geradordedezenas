@@ -2,9 +2,9 @@ name: Atualizar resultados
 
 on:
   schedule:
-    # 10h17 e 22h17 de Brasília (horário em UTC)
-    - cron: "17 13 * * *"
-    - cron: "17 1 * * *"
+    # A cada 2 horas, porque o GitHub atrasa ou pula horários programados.
+    # Sem novidade na CAIXA, nada é gravado nem publicado.
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 permissions:
