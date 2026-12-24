@@ -1,3 +1,9 @@
 {
-  "boloes": []
+  "conferido": "2026-12-24",
+  "boloes": [
+    { "nome": "Mega da Virada", "loteria": "mega", "concurso": 3100, "jogos": [{ "quantidade": 10, "dezenas": 6 }], "cotas": 8, "precoCota": 10.16, "unidade": "13115", "encerra": "2027-01-01T09:00:00-03:00" },
+    { "nome": "Mega da Virada", "loteria": "mega", "concurso": 3100, "jogos": [{ "quantidade": 6, "dezenas": 7 }], "cotas": 17, "precoCota": 20.19, "unidade": "13115", "encerra": "2027-01-01T09:00:00-03:00" },
+    { "nome": "Mega da Virada", "loteria": "mega", "concurso": 3100, "jogos": [{ "quantidade": 4, "dezenas": 8 }], "cotas": 20, "precoCota": 45.36, "unidade": "13115", "encerra": "2027-01-01T09:00:00-03:00" },
+    { "nome": "Mega da Virada", "loteria": "mega", "concurso": 3100, "jogos": [{ "quantidade": 1, "dezenas": 10 }], "cotas": 25, "precoCota": 68.04, "unidade": "13115", "encerra": "2027-01-01T09:00:00-03:00" }
+  ]
 }

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import "../site/boloes.js";
 
-const { erros, avisos } = globalThis.Boloes;
+const { erros, avisos, conferido } = globalThis.Boloes;
 
 const arquivo = process.argv[2] || fileURLToPath(new URL("../site/data/boloes.json", import.meta.url));
 let dados;
@@ -12,6 +12,7 @@ catch (e) { console.error(`Não consegui ler ${arquivo}: ${e.message}`); process
 if (!Array.isArray(dados?.boloes)) { console.error('O arquivo precisa ter a lista "boloes".'); process.exit(1); }
 
 let falhas = 0;
+if (dados.boloes.length && !conferido(dados)) { falhas++; console.error('ERRO  conferido: informe o dia em que olhou os preços, como "2026-12-24"'); }
 dados.boloes.forEach((b, i) => {
   const e = erros(b);
   falhas += e.length;

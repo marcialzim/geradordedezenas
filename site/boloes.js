@@ -41,12 +41,19 @@
     return e;
   }
 
+  /** Dia em que os preços foram conferidos ("2026-12-24") como "24/12/2026", ou "" se faltar ou estiver errado. */
+  function conferido(dados) {
+    const s = dados?.conferido;
+    return typeof s === "string" && dataValida(s + "T00:00:00-03:00") ? s.split("-").reverse().join("/") : "";
+  }
+
   /** Sinais de erro de digitação no preço. Não escondem o bolão: só avisam quem edita. */
   function avisos(b) {
     const L = LOTERIAS[b.loteria];
     const parte = b.jogos.reduce((s, j) => s + j.quantidade * comb(j.dezenas, L.min) * L.preco, 0) / b.cotas;
     const esperado = parte * (1 + TARIFA);
-    if (Math.abs(b.precoCota - esperado) <= 0.05) return [];
+    // O site oficial arredonda as partes, então o preço real pode passar um pouco do cálculo (até 1%).
+    if (Math.abs(b.precoCota - esperado) <= Math.max(0.05, esperado * 0.01)) return [];
     const r = (v) => "R$ " + v.toFixed(2).replace(".", ",");
     return [`precoCota ${r(b.precoCota)} não bate com o cálculo: ${r(parte)} de aposta + 35% de tarifa = ${r(esperado)}`];
   }
@@ -58,5 +65,5 @@
       .sort((a, b) => Date.parse(a.encerra) - Date.parse(b.encerra));
   }
 
-  globalThis.Boloes = { erros, avisos, abertos };
+  globalThis.Boloes = { erros, avisos, abertos, conferido };
 })();

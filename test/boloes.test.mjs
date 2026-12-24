@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import "../site/boloes.js";
 
-const { erros, avisos, abertos } = globalThis.Boloes;
+const { erros, avisos, abertos, conferido } = globalThis.Boloes;
 
 const FIM = "2026-12-31T22:00:00-03:00";
 const ok = (x = {}) => ({ loteria: "mega", concurso: 3100, jogos: [{ quantidade: 10, dezenas: 8 }], cotas: 40, precoCota: 56.7, unidade: "13115", encerra: FIM, ...x });
@@ -26,8 +26,14 @@ test("recusa valores errados", () => {
 
 test("avisa quando o preço não bate com aposta + 35%", () => {
   assert.deepEqual(avisos(ok()), []);
+  assert.deepEqual(avisos(ok({ jogos: [{ quantidade: 6, dezenas: 7 }], cotas: 17, precoCota: 20.19 })), []); // arredondamento do site oficial
   assert.equal(avisos(ok({ precoCota: 65.7 })).length, 1);
   assert.equal(avisos(ok({ precoCota: 42 })).length, 1);
+});
+
+test("mostra o dia da conferência só quando a data é válida", () => {
+  assert.equal(conferido({ conferido: "2026-12-24" }), "24/12/2026");
+  for (const d of [null, {}, { conferido: "24/12/2026" }, { conferido: "2026-02-31" }, { conferido: 20261224 }]) assert.equal(conferido(d), "");
 });
 
 test("o bolão sai exatamente na hora de encerrar", () => {
