@@ -8,6 +8,14 @@
 <meta name="description" content="Bolões oficiais da Loterias Zimmermann, em Gaspar/SC: compre sua cota online no site oficial das loterias, veja prêmios, resultados e o calendário de sorteios. Proibido para menores de 18 anos.">
 <meta property="og:title" content="Loterias Zimmermann | Bolões oficiais em Gaspar/SC">
 <meta property="og:description" content="Compre sua cota de bolão online, no site oficial das loterias. Há 50 anos em Gaspar/SC. 18+">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://loteriaszimmermann.com.br/">
+<meta property="og:image" content="https://loteriaszimmermann.com.br/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Loterias Zimmermann: bolões oficiais, compre sua cota online. Proibido para menores de 18 anos.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#005ca9">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -53,7 +61,7 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
   <nav aria-label="Principal"><a href="#boloes">Bolões</a><a href="#como">Como comprar</a><a href="#resultados">Resultados</a><a href="#ferramentas">Ferramentas</a><a href="#duvidas">Dúvidas</a></nav>
   <button class="btn" id="accBtn" type="button">Entrar</button>
   <a class="btn wa" id="waTop" href="#" aria-label="WhatsApp da lotérica"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.8-4.2-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg><span>WhatsApp</span></a>
-  <a class="btn or" id="cxTop" href="#" data-cx="1">Comprar<span class="lg">bolão</span></a>
+  <a class="btn or" id="cxTop" href="#como" data-cx="1">Comprar<span class="lg">bolão</span></a>
 </div></header>
 
 <style>
@@ -73,17 +81,18 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
 .vir{background:#0d1b2a;color:#fff;border-bottom:3px solid #d4af37}
 .vir .w{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-block:14px}
 .vir b.t{font:800 clamp(18px,2.4vw,24px)/1.1 Poppins,sans-serif;color:#f3d37a}.vir p{margin:2px 0 0;font-size:14px;color:#cfd8e3}
-.vir .cd{display:flex;gap:8px}.vir .cd span{min-width:56px;text-align:center;background:#ffffff14;border-radius:8px;padding:4px 6px}
+.vir [hidden]{display:none!important}.vir .cd{display:flex;gap:8px}.vir .cd span{min-width:56px;text-align:center;background:#ffffff14;border-radius:8px;padding:4px 6px}
 .vir .cd b{display:block;font:800 24px/1.1 Poppins,sans-serif}.vir .cd small{font-size:12px;color:#cfd8e3}
 .vir .btn{min-height:44px;background:#d4af37;color:#0d1b2a}
+/* no celular a faixa fica baixa, para o botão de compra do topo aparecer sem rolar */
+@media(max-width:860px){.vir .w{flex-wrap:nowrap;gap:12px;padding-block:10px}.vir .btn{display:none}.vir b.t{font-size:16px}.vir p{font-size:13px;line-height:1.35}.vir .cd{gap:4px;flex:none}.vir .cd span{min-width:40px;padding:4px}.vir .cd b{font-size:18px}.vir .cd small{font-size:11px}}
 </style>
 <div id="age" hidden role="dialog" aria-modal="true" aria-labelledby="ageT"><div class="box"><div class="b18">18+</div><h2 id="ageT">Conteúdo para maiores de 18 anos</h2><p class="note" id="ageTxt" style="font-size:15px">Este site trata de loterias e bolões, proibidos para menores de 18 anos. Você tem 18 anos ou mais?</p><p class="note">Guardamos essa resposta só no seu navegador. Este site não usa cookies de publicidade.</p><div class="acts" id="ageBtns"><button class="btn" type="button" id="ageYes">Sim, tenho 18 anos ou mais</button><button class="btn gh" type="button" id="ageNo">Não</button></div></div></div>
 <aside class="vir" id="vir" hidden><div class="w">
-  <div><b class="t">Mega da Virada · concurso 3100</b><p>Apostas até 22h de 31/12. Sorteio em 1º de janeiro, às 11h. O prêmio principal não acumula.</p></div>
-  <div class="cd" id="cd" aria-label="Tempo para o fim das apostas"></div>
-  <div class="acts" style="margin:0"><a class="btn" href="#boloes">Bolões da Virada</a><a class="btn" href="#fechamentos" style="background:transparent;color:#f3d37a;border:2px solid #f3d37a">Fechamento</a></div>
+  <div><b class="t">Mega da Virada</b><p id="virTxt"></p></div>
+  <div class="cd" id="cd"></div>
+  <a class="btn" href="#como" data-cx="1">Ver bolões da Virada</a>
 </div></aside>
-<div class="tick"><a href="#mundo" aria-label="Mundo das Loterias: prêmios e curiosidades"><span id="tickTxt"></span></a></div>
 <style>
 #topo{background:linear-gradient(115deg,var(--blue) 0 60%,#1f78bf 60% 100%);color:#fff;padding:clamp(40px,6vw,76px) 0 clamp(48px,6vw,84px);overflow:hidden}
 #topo .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:center}
@@ -102,7 +111,7 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
 .vol{position:absolute;width:150px;height:200px;background:#fff;border-radius:10px;box-shadow:0 18px 40px #0005;padding:34px 12px 12px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-content:start}
 .vol b{position:absolute;top:0;left:0;right:0;height:26px;border-radius:10px 10px 0 0;color:#fff;font:800 12px/26px Poppins,sans-serif;text-align:center}
 .vol i{aspect-ratio:1;border:1.5px solid #c9d2de;border-radius:3px}.vol i.x{border:0}
-@media(max-width:860px){#topo .w{grid-template-columns:1fr}.vols{display:none}}
+@media(max-width:860px){#topo .w{grid-template-columns:1fr}.vols{display:none}#topo .prize{margin:10px 0 8px}#topo .when{margin-bottom:14px}#topo .intro{font-size:16px}.ctas{margin-top:18px}}
 </style>
 <section id="topo"><div class="w">
   <div>
@@ -110,12 +119,13 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
     <div class="prize" id="heroPrize">R$ 1 Bilhão</div>
     <p class="when"><span id="heroDate">Sorteio sexta-feira, 01/01</span><span class="cl" id="heroClose" hidden></span></p>
     <h1>Bolões oficiais, comprados online em poucos minutos</h1>
-    <p class="intro">Escolha um bolão da Loterias Zimmermann, pague no site oficial das loterias e receba a cota registrada no seu nome e CPF.</p>
-    <div class="ctas"><a class="btn or big" id="cxHero" href="#">Comprar cota online</a><a class="btn ghw big" href="#boloes">Ver bolões da semana</a></div>
+    <p class="intro">Escolha a sua cota, pague no site oficial das loterias e receba o recibo no seu CPF.</p>
+    <div class="ctas"><a class="btn or big" id="cxHero" href="#como" data-cx="1">Comprar cota online</a><a class="btn ghw big" href="#como">Primeira vez? Veja como</a></div>
     <ul class="ok3"><li>Venda no site oficial das loterias</li><li>Cota no seu nome e CPF</li><li>50 anos em Gaspar/SC</li></ul>
   </div>
   <div class="vols" id="vols" aria-hidden="true"></div>
 </div></section>
+<div class="tick"><a href="#mundo" aria-label="Mundo das Loterias: prêmios e curiosidades"><span id="tickTxt"></span></a></div>
 
 <style>
 .trust{background:var(--soft);border-bottom:1px solid var(--line);padding:22px 0}
@@ -145,7 +155,7 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
 #bolReal:empty{display:none}#bolReal{margin-bottom:16px}
 </style>
 <section id="boloes"><div class="w">
-  <div class="sh"><div><h2>Bolões da semana</h2><p class="sub">Prêmios estimados para os próximos sorteios. <span class="note" id="prizeStamp"></span></p></div><a class="btn or" href="#" data-cx="1">Ver todas as cotas</a></div>
+  <div class="sh"><div><h2>Bolões da semana</h2><p class="sub">Prêmios estimados para os próximos sorteios. <span class="note" id="prizeStamp"></span></p></div><a class="btn or" href="#como" data-cx="1">Ver cotas no site oficial</a></div>
   <div class="grid3" id="bolReal"></div>
   <div class="grid3" id="bolGrid"></div>
   <p class="note fine">Nos bolões organizados pela lotérica e vendidos pelo site oficial das loterias, a tarifa de serviço é de 35% sobre o valor da cota, conforme as regras das loterias federais, e o preço final aparece antes do pagamento. Prêmios são estimativas oficiais e podem mudar. Proibido para menores de 18 anos.</p>
@@ -163,11 +173,11 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
 <section id="como"><div class="w">
   <h2>Como comprar sua cota online</h2><p class="sub">Três passos, de qualquer lugar do Brasil, sempre no ambiente oficial das loterias.</p>
   <div class="steps">
-    <div class="card step"><div class="n">1</div><h3>Escolha o bolão</h3><p>Toque em <b>Comprar cota online</b> e escolha: a página de bolões da Loterias Zimmermann (unidade 13115) no site oficial das loterias, com jogos, cotas e preço, ou o nosso WhatsApp, se preferir ajuda para escolher.</p></div>
-    <div class="card step"><div class="n">2</div><h3>Entre na sua conta e pague</h3><p>Use a sua conta no site oficial das loterias, que é gratuita e exige CPF e 18 anos ou mais. O pagamento é feito no próprio site oficial.</p></div>
+    <div class="card step"><div class="n">1</div><h3>Escolha o bolão</h3><p>O botão <b>Comprar cota online</b> abre a página da Loterias Zimmermann (unidade 13115) no site oficial das loterias, com os bolões abertos, os jogos e o preço de cada cota.</p></div>
+    <div class="card step"><div class="n">2</div><h3>Entre na sua conta e pague</h3><p>A conta no site oficial das loterias é gratuita e exige CPF e 18 anos ou mais. Se for a sua primeira compra, crie a conta antes e não deixe para a última hora. O pagamento é feito lá mesmo.</p></div>
     <div class="card step"><div class="n">3</div><h3>Cota registrada no seu CPF</h3><p>O recibo eletrônico da cota fica na sua conta, em seu nome. Se o bolão for premiado, o pagamento segue as regras das loterias federais.</p></div>
   </div>
-  <div class="alt"><p><b>Prefere falar com a gente?</b> Pelo WhatsApp a equipe mostra os bolões abertos e ajuda a escolher a cota. Você conclui a compra no site oficial das loterias ou no balcão da lotérica.</p><a class="btn wa" id="waHelp" href="#">Falar com a lotérica</a></div>
+  <div class="alt"><p><b>Prefere falar com a gente?</b> Pelo WhatsApp a equipe envia o link da nossa página e tira dúvidas sobre a compra, que é feita no site oficial das loterias ou no balcão.</p><div class="acts" style="margin:0"><a class="btn or" href="#como" data-cx="1">Comprar cota online</a><a class="btn wa" id="waHelp" href="#">Tirar uma dúvida</a></div></div>
 </div></section>
 
 <style>
@@ -192,7 +202,7 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
       <li>Em troca, se o bolão ganhar, o prêmio é dividido entre as cotas.</li>
     </ul>
     <p class="note">A chance de prêmio continua pequena. Loteria é diversão: aposte só o que você pode perder.</p>
-    <div class="acts"><a class="btn or" href="#" data-cx="1">Escolher meu bolão</a></div>
+    <div class="acts"><a class="btn or" href="#como" data-cx="1">Escolher meu bolão</a></div>
   </div>
   <div class="card">
     <h3 style="font-size:19px">Mega-Sena: quantas combinações cada opção cobre</h3>
@@ -598,13 +608,13 @@ textarea{width:100%;font:16px/1.45 "Nunito Sans",sans-serif;padding:10px 12px;bo
   <p class="sub">Tudo sobre bolões, compra online e prêmios. Não achou sua dúvida? Chame no WhatsApp (47) 99289-3695.</p>
   <div class="faqs">
     <details class="faq"><summary>O que é um bolão oficial?</summary><p>É uma aposta em grupo registrada no sistema oficial das loterias. O valor dos jogos é dividido em cotas, e cada cota tem o próprio recibo. Se o bolão for premiado, o prêmio é dividido entre as cotas, na proporção de cada uma.</p></details>
-    <details class="faq"><summary>Como compro uma cota pela internet?</summary><p>Toque em Comprar cota online e escolha entre a nossa página de bolões no site oficial das loterias (unidade 13115) e o WhatsApp, onde a equipe ajuda a escolher a cota. Para pagar, entre na sua conta do site oficial, que é gratuita e exige CPF e 18 anos ou mais. A cota fica registrada em seu nome.</p></details>
-    <details class="faq"><summary>Posso escolher minha cota pelo WhatsApp?</summary><p>Pode. Pelo WhatsApp (47) 99289-3695 a equipe mostra os bolões abertos e ajuda você a escolher a cota. A compra é concluída num canal oficial: o site oficial das loterias ou o balcão da lotérica. Nunca pedimos senha nem pagamento em conta de pessoa física.</p></details>
+    <details class="faq"><summary>Como compro uma cota pela internet?</summary><p>Toque em Comprar cota online para abrir a nossa página de bolões no site oficial das loterias (unidade 13115) e escolha a cota. Para pagar, entre na sua conta do site oficial, que é gratuita e exige CPF e 18 anos ou mais. A cota fica registrada em seu nome.</p></details>
+    <details class="faq"><summary>Posso comprar pelo WhatsApp?</summary><p>A compra é feita no site oficial das loterias ou no balcão da lotérica. Pelo WhatsApp (47) 99289-3695 a equipe envia o link da nossa página e tira suas dúvidas. Nunca pedimos senha nem pagamento em conta de pessoa física.</p></details>
     <details class="faq"><summary>Quanto custa a cota? Existe tarifa de serviço?</summary><p>O valor da cota é a sua parte nas apostas mais a tarifa de serviço autorizada pelas regras oficiais. Nos bolões vendidos pelo site oficial das loterias, essa tarifa é de 35% sobre o valor da cota. O preço final aparece antes do pagamento.</p></details>
     <details class="faq"><summary>Entrar num bolão aumenta minha chance?</summary><p>Com o mesmo dinheiro, você participa de muito mais combinações do que num jogo simples, porque divide jogos maiores com outras pessoas. Em troca, se o bolão ganhar, o prêmio é dividido entre as cotas. A chance continua pequena: jogue por diversão.</p></details>
     <details class="faq"><summary>Como recebo o prêmio se meu bolão ganhar?</summary><p>Na compra pelo site oficial das loterias, o prêmio da sua cota é pago conforme as regras do canal online oficial, e o recibo fica na sua conta. Prêmios de valor mais alto são pagos numa agência bancária autorizada, com documento com foto e CPF.</p></details>
     <details class="faq"><summary>Qual é o prazo para retirar o prêmio?</summary><p>90 dias corridos a partir da data do sorteio. Depois desse prazo, o valor não retirado é repassado ao Fies, o financiamento estudantil.</p></details>
-    <details class="faq"><summary>Até que horas posso comprar?</summary><p>Em geral, as apostas encerram uma hora antes do sorteio. Em datas especiais, como a véspera de Natal e a Mega da Virada, os horários mudam. Veja o calendário Sorteios da semana nesta página.</p></details>
+    <details class="faq"><summary>Até que horas posso comprar?</summary><p>Em geral, as apostas encerram uma hora antes do sorteio. Na Mega da Virada de 2026, as apostas vão até 22h de 31/12, e as cotas de bolão no site oficial, até 9h de 1º de janeiro. Outras datas especiais também mudam os horários. Veja o calendário Sorteios da semana nesta página.</p></details>
     <details class="faq"><summary>Em quais dias tem sorteio?</summary><p>A Lotofácil, a Quina e o Dia de Sorte têm sorteio quase todos os dias. A Mega-Sena sorteia às terças, quintas e domingos. Desde julho de 2026 não há sorteios aos sábados: eles passaram para o domingo, às 11h. O calendário completo da semana está nesta página.</p></details>
     <details class="faq"><summary>Jogar nas dezenas mais sorteadas aumenta a chance?</summary><p>Não. Em cada sorteio, todas as dezenas têm exatamente a mesma chance de sair. As estatísticas mostram só o histórico; servem como curiosidade, não como vantagem.</p></details>
     <details class="faq"><summary>O que é um fechamento? Ele garante prêmio?</summary><p>É um conjunto de jogos montado a partir de mais dezenas do que cabem num jogo. Exemplo: com 10 dezenas na Mega-Sena, 3 jogos garantem pelo menos uma quadra, se as 6 sorteadas estiverem entre as suas 10. Se alguma ficar de fora, não há garantia.</p></details>
@@ -613,7 +623,7 @@ textarea{width:100%;font:16px/1.45 "Nunito Sans",sans-serif;padding:10px 12px;bo
     <details class="faq"><summary>Quem pode apostar?</summary><p>Somente maiores de 18 anos. Jogue com responsabilidade: aposte apenas o que você pode perder.</p></details>
   </div>
 </div></section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que é um bolão oficial?", "acceptedAnswer": {"@type": "Answer", "text": "É uma aposta em grupo registrada no sistema oficial das loterias. O valor dos jogos é dividido em cotas, e cada cota tem o próprio recibo. Se o bolão for premiado, o prêmio é dividido entre as cotas, na proporção de cada uma."}}, {"@type": "Question", "name": "Como compro uma cota pela internet?", "acceptedAnswer": {"@type": "Answer", "text": "Toque em Comprar cota online e escolha entre a nossa página de bolões no site oficial das loterias (unidade 13115) e o WhatsApp, onde a equipe ajuda a escolher a cota. Para pagar, entre na sua conta do site oficial, que é gratuita e exige CPF e 18 anos ou mais. A cota fica registrada em seu nome."}}, {"@type": "Question", "name": "Posso escolher minha cota pelo WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Pelo WhatsApp (47) 99289-3695 a equipe mostra os bolões abertos e ajuda você a escolher a cota. A compra é concluída num canal oficial: o site oficial das loterias ou o balcão da lotérica. Nunca pedimos senha nem pagamento em conta de pessoa física."}}, {"@type": "Question", "name": "Quanto custa a cota? Existe tarifa de serviço?", "acceptedAnswer": {"@type": "Answer", "text": "O valor da cota é a sua parte nas apostas mais a tarifa de serviço autorizada pelas regras oficiais. Nos bolões vendidos pelo site oficial das loterias, essa tarifa é de 35% sobre o valor da cota. O preço final aparece antes do pagamento."}}, {"@type": "Question", "name": "Entrar num bolão aumenta minha chance?", "acceptedAnswer": {"@type": "Answer", "text": "Com o mesmo dinheiro, você participa de muito mais combinações do que num jogo simples, porque divide jogos maiores com outras pessoas. Em troca, se o bolão ganhar, o prêmio é dividido entre as cotas. A chance continua pequena: jogue por diversão."}}, {"@type": "Question", "name": "Como recebo o prêmio se meu bolão ganhar?", "acceptedAnswer": {"@type": "Answer", "text": "Na compra pelo site oficial das loterias, o prêmio da sua cota é pago conforme as regras do canal online oficial, e o recibo fica na sua conta. Prêmios de valor mais alto são pagos numa agência bancária autorizada, com documento com foto e CPF."}}, {"@type": "Question", "name": "Qual é o prazo para retirar o prêmio?", "acceptedAnswer": {"@type": "Answer", "text": "90 dias corridos a partir da data do sorteio. Depois desse prazo, o valor não retirado é repassado ao Fies, o financiamento estudantil."}}, {"@type": "Question", "name": "Até que horas posso comprar?", "acceptedAnswer": {"@type": "Answer", "text": "Em geral, as apostas encerram uma hora antes do sorteio. Em datas especiais, como a véspera de Natal e a Mega da Virada, os horários mudam. Veja o calendário Sorteios da semana nesta página."}}, {"@type": "Question", "name": "Em quais dias tem sorteio?", "acceptedAnswer": {"@type": "Answer", "text": "A Lotofácil, a Quina e o Dia de Sorte têm sorteio quase todos os dias. A Mega-Sena sorteia às terças, quintas e domingos. Desde julho de 2026 não há sorteios aos sábados: eles passaram para o domingo, às 11h. O calendário completo da semana está nesta página."}}, {"@type": "Question", "name": "Jogar nas dezenas mais sorteadas aumenta a chance?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Em cada sorteio, todas as dezenas têm exatamente a mesma chance de sair. As estatísticas mostram só o histórico; servem como curiosidade, não como vantagem."}}, {"@type": "Question", "name": "O que é um fechamento? Ele garante prêmio?", "acceptedAnswer": {"@type": "Answer", "text": "É um conjunto de jogos montado a partir de mais dezenas do que cabem num jogo. Exemplo: com 10 dezenas na Mega-Sena, 3 jogos garantem pelo menos uma quadra, se as 6 sorteadas estiverem entre as suas 10. Se alguma ficar de fora, não há garantia."}}, {"@type": "Question", "name": "Posso montar um bolão com a minha família ou empresa?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Use o Bolão da turma nesta página para calcular quanto cada um paga e convidar a turma. O bolão organizado pelo próprio grupo é registrado no balcão de uma das nossas unidades, sem tarifa de serviço, e cada participante recebe o próprio recibo de cota."}}, {"@type": "Question", "name": "O que vocês fazem com os meus dados?", "acceptedAnswer": {"@type": "Answer", "text": "O cadastro é opcional e serve para salvar seus jogos. Mensagens com bolões e resultados só são enviadas se você autorizar, e você pode cancelar quando quiser. Veja a Política de privacidade no rodapé."}}, {"@type": "Question", "name": "Quem pode apostar?", "acceptedAnswer": {"@type": "Answer", "text": "Somente maiores de 18 anos. Jogue com responsabilidade: aposte apenas o que você pode perder."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que é um bolão oficial?", "acceptedAnswer": {"@type": "Answer", "text": "É uma aposta em grupo registrada no sistema oficial das loterias. O valor dos jogos é dividido em cotas, e cada cota tem o próprio recibo. Se o bolão for premiado, o prêmio é dividido entre as cotas, na proporção de cada uma."}}, {"@type": "Question", "name": "Como compro uma cota pela internet?", "acceptedAnswer": {"@type": "Answer", "text": "Toque em Comprar cota online para abrir a nossa página de bolões no site oficial das loterias (unidade 13115) e escolha a cota. Para pagar, entre na sua conta do site oficial, que é gratuita e exige CPF e 18 anos ou mais. A cota fica registrada em seu nome."}}, {"@type": "Question", "name": "Posso comprar pelo WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "A compra é feita no site oficial das loterias ou no balcão da lotérica. Pelo WhatsApp (47) 99289-3695 a equipe envia o link da nossa página e tira suas dúvidas. Nunca pedimos senha nem pagamento em conta de pessoa física."}}, {"@type": "Question", "name": "Quanto custa a cota? Existe tarifa de serviço?", "acceptedAnswer": {"@type": "Answer", "text": "O valor da cota é a sua parte nas apostas mais a tarifa de serviço autorizada pelas regras oficiais. Nos bolões vendidos pelo site oficial das loterias, essa tarifa é de 35% sobre o valor da cota. O preço final aparece antes do pagamento."}}, {"@type": "Question", "name": "Entrar num bolão aumenta minha chance?", "acceptedAnswer": {"@type": "Answer", "text": "Com o mesmo dinheiro, você participa de muito mais combinações do que num jogo simples, porque divide jogos maiores com outras pessoas. Em troca, se o bolão ganhar, o prêmio é dividido entre as cotas. A chance continua pequena: jogue por diversão."}}, {"@type": "Question", "name": "Como recebo o prêmio se meu bolão ganhar?", "acceptedAnswer": {"@type": "Answer", "text": "Na compra pelo site oficial das loterias, o prêmio da sua cota é pago conforme as regras do canal online oficial, e o recibo fica na sua conta. Prêmios de valor mais alto são pagos numa agência bancária autorizada, com documento com foto e CPF."}}, {"@type": "Question", "name": "Qual é o prazo para retirar o prêmio?", "acceptedAnswer": {"@type": "Answer", "text": "90 dias corridos a partir da data do sorteio. Depois desse prazo, o valor não retirado é repassado ao Fies, o financiamento estudantil."}}, {"@type": "Question", "name": "Até que horas posso comprar?", "acceptedAnswer": {"@type": "Answer", "text": "Em geral, as apostas encerram uma hora antes do sorteio. Na Mega da Virada de 2026, as apostas vão até 22h de 31/12, e as cotas de bolão no site oficial, até 9h de 1º de janeiro. Outras datas especiais também mudam os horários. Veja o calendário Sorteios da semana nesta página."}}, {"@type": "Question", "name": "Em quais dias tem sorteio?", "acceptedAnswer": {"@type": "Answer", "text": "A Lotofácil, a Quina e o Dia de Sorte têm sorteio quase todos os dias. A Mega-Sena sorteia às terças, quintas e domingos. Desde julho de 2026 não há sorteios aos sábados: eles passaram para o domingo, às 11h. O calendário completo da semana está nesta página."}}, {"@type": "Question", "name": "Jogar nas dezenas mais sorteadas aumenta a chance?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Em cada sorteio, todas as dezenas têm exatamente a mesma chance de sair. As estatísticas mostram só o histórico; servem como curiosidade, não como vantagem."}}, {"@type": "Question", "name": "O que é um fechamento? Ele garante prêmio?", "acceptedAnswer": {"@type": "Answer", "text": "É um conjunto de jogos montado a partir de mais dezenas do que cabem num jogo. Exemplo: com 10 dezenas na Mega-Sena, 3 jogos garantem pelo menos uma quadra, se as 6 sorteadas estiverem entre as suas 10. Se alguma ficar de fora, não há garantia."}}, {"@type": "Question", "name": "Posso montar um bolão com a minha família ou empresa?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Use o Bolão da turma nesta página para calcular quanto cada um paga e convidar a turma. O bolão organizado pelo próprio grupo é registrado no balcão de uma das nossas unidades, sem tarifa de serviço, e cada participante recebe o próprio recibo de cota."}}, {"@type": "Question", "name": "O que vocês fazem com os meus dados?", "acceptedAnswer": {"@type": "Answer", "text": "O cadastro é opcional e serve para salvar seus jogos. Mensagens com bolões e resultados só são enviadas se você autorizar, e você pode cancelar quando quiser. Veja a Política de privacidade no rodapé."}}, {"@type": "Question", "name": "Quem pode apostar?", "acceptedAnswer": {"@type": "Answer", "text": "Somente maiores de 18 anos. Jogue com responsabilidade: aposte apenas o que você pode perder."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Loterias Zimmermann", "description": "Casa lotérica credenciada, com bolões oficiais.", "telephone": "+55 47 99289-3695", "address": {"@type": "PostalAddress", "addressLocality": "Gaspar", "addressRegion": "SC", "addressCountry": "BR"}}</script>
 <style>
 .final{background:var(--blue);color:#fff;text-align:center}
@@ -629,7 +639,7 @@ footer .r{display:flex;gap:16px;align-items:flex-start;border-top:1px solid #fff
 </style>
 <section class="final"><div class="w">
   <h2>Escolha seu bolão e jogue pelo site oficial das loterias</h2><p>Cotas limitadas em cada bolão. As vendas encerram antes de cada sorteio.</p>
-  <div class="ctas"><a class="btn or big" id="cxEnd" href="#">Comprar cota online</a><a class="btn wa big" id="waEnd" href="#">Tirar dúvidas no WhatsApp</a></div>
+  <div class="ctas"><a class="btn or big" id="cxEnd" href="#como" data-cx="1">Comprar cota online</a><a class="btn wa big" id="waEnd" href="#">Tirar dúvidas no WhatsApp</a></div>
 </div></section>
 <footer><div class="w">
   <div class="fg">
@@ -675,7 +685,7 @@ dialog form,.dlg{padding:24px}dialog h3{font-size:22px;margin-bottom:4px}
   <p class="note">"Apagar meus dados" remove o cadastro e os jogos salvos neste aparelho. Para outros pedidos sobre seus dados, chame no WhatsApp (47) 99289-3695.</p>
 </div></dialog>
 <dialog id="dlgDoc"><div class="dlg"><button class="x" type="button" data-close aria-label="Fechar">×</button><h3 id="docT"></h3><div id="docB"></div></div></dialog>
-<dialog id="dlgCx"><div class="dlg"><button class="x" type="button" data-close aria-label="Fechar">×</button><h3>Comprar bolão</h3><p class="note">Compre direto no site oficial das loterias ou escolha sua cota com a nossa equipe no WhatsApp:</p><div id="cxList" style="display:grid;gap:10px"></div><p class="note" style="margin-top:14px">No site, a compra usa a sua conta do site oficial, gratuita e com CPF. Proibido para menores de 18 anos. O valor da cota já inclui a tarifa de serviço de 35% e aparece antes do pagamento.</p></div></dialog>
+<dialog id="dlgCx"><div class="dlg"><button class="x" type="button" data-close aria-label="Fechar">×</button><h3>Comprar bolão</h3><p class="note">A compra é feita na nossa página no site oficial das loterias. Se tiver dúvida, chame a equipe no WhatsApp.</p><div id="cxList" style="display:grid;gap:10px"></div><p class="note" style="margin-top:14px">Para pagar, use a sua conta do site oficial, gratuita e com CPF. Proibido para menores de 18 anos. O valor da cota já inclui a tarifa de serviço de 35% e aparece antes do pagamento.</p></div></dialog>
 
 <style>
 #bolBar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:40;width:min(720px,calc(100% - 24px));display:flex;align-items:center;gap:12px;background:#132c52;color:#fff;border:2px solid var(--orange);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #0006}
@@ -687,7 +697,7 @@ dialog form,.dlg{padding:24px}dialog h3{font-size:22px;margin-bottom:4px}
 body.hasBar{padding-bottom:110px}
 @media(max-width:520px){#bolBar{gap:8px;padding:10px}#bolBar .bb b{font-size:15px}#bolBar .bb small{font-size:13px}}
 </style>
-<div id="bolBar" hidden role="region" aria-label="Bolões em destaque"><div class="bb"><b><span class="tg">BOLÕES</span>Jogue com mais dezenas pagando só a sua cota</b><small>Compra no site oficial das loterias · 18+</small></div><a class="btn" href="#" data-cx="1">Comprar</a><button class="x" type="button" id="bbX" aria-label="Fechar">×</button></div>
+<div id="bolBar" hidden role="region" aria-label="Bolões em destaque"><div class="bb"><b><span class="tg">BOLÕES</span>Compre sua cota online</b><small>No site oficial das loterias · 18+</small></div><a class="btn" href="#como" data-cx="1">Comprar</a><button class="x" type="button" id="bbX" aria-label="Fechar">×</button></div>
 <div class="toast" id="toast"></div>
 <style>
 /* acabamento geral */
@@ -698,6 +708,7 @@ h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.01em}
 .btn{transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
 .btn.or{color:#1d1200}
 #topo,#ferramentas,.final{padding-block:clamp(44px,6vw,80px)}
+@media(max-width:860px){#topo{padding-top:24px}}
 #loja,#duvidas{background:var(--soft)}
 #bolBar .btn{color:#1d1200}
 .fr{scroll-margin-top:80px}
@@ -722,6 +733,8 @@ const CONFIG={
   especial:{"2026-12-23":["mais","lf","quina","lmania","dupla","dia","sete","fed"],"2026-12-24":["lf","quina","time","dia"],"2026-12-25":[],"2026-12-26":[],"2026-12-27":["lf","quina","time","dia"],"2026-12-28":["mais","lf","quina","lmania","dupla","dia","sete"],"2026-12-29":["lf","quina","time","dia"],"2026-12-30":["mais","lf","quina","lmania","dupla","dia","sete"],"2026-12-31":[],"2027-01-01":["mega"]},
   horarioEspecial:{"2026-12-24":"17h","2027-01-01":"11h"},
   notaEspecial:{"2026-12-25":"Feriado de Natal","2026-12-31":"Apostas da Mega da Virada até 22h","2027-01-01":"Mega da Virada","2026-12-23":"Federal especial de Natal"},
+  // Mega da Virada: a faixa do topo aparece até 2 horas depois do sorteio. As cotas de bolão no site oficial encerram depois das outras apostas
+  virada:{concurso:3100,apostas:"2026-12-31T22:00:00-03:00",boloes:"2027-01-01T09:00:00-03:00",sorteio:"2027-01-01T11:00:00-03:00"},
   prizesUpdated:"atualizado em 23/12/2026",
   prizes:[["mega","R$ 1 Bilhão","Sorteio sex, 01/01"],["lf","R$ 2 Milhões","Sorteio qui, 24/12"],["quina","R$ 5,6 Milhões","Sorteio qui, 24/12"],["mais","R$ 130 Milhões","Sorteio dom, 27/12"],["time","R$ 1,2 Milhão","Sorteio qui, 24/12"],["dupla","R$ 1,1 Milhão","Sorteio seg, 28/12"]],
   resultsUpdated:"concursos de 15 a 23/12/2026",
@@ -756,10 +769,7 @@ const wa=t=>"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t);
 /* links e textos */
 [["waTop","Olá! Vim pelo site da Loterias Zimmermann e tenho uma dúvida."],["waHelp","Olá! Tenho uma dúvida sobre como comprar um bolão online."],["waList","Olá! Quero receber os bolões da semana."],["waEmp","Olá! Quero organizar um bolão do meu grupo para registrar no balcão."],["waEnd","Olá! Tenho uma dúvida sobre os bolões."]].forEach(([id,t])=>{const e=$(id);if(e)e.href=wa(t)});
 const cxUrl=c=>CONFIG.caixaBase+c;
-$("cxList").innerHTML=`<a class="btn or big" href="${esc(cxUrl(CONFIG.caixaUnits[0][0]))}"><span>Comprar no site oficial</span><span aria-hidden="true">→</span></a><a class="btn wa big" href="${esc(wa("Olá! Vim pelo site e quero uma cota de bolão. Quais estão abertos?"))}"><span>Escolher pelo WhatsApp</span><span aria-hidden="true">→</span></a>`;
-/* todo botão de compra abre a escolha entre o site oficial das loterias e o WhatsApp */
-document.addEventListener("click",e=>{const a=e.target.closest("[data-cx]");if(a){e.preventDefault();$("dlgCx").showModal()}});
-["cxHero","cxEnd"].forEach(id=>$(id).dataset.cx="1");
+$("cxList").innerHTML=`<a class="btn or big" href="${esc(cxUrl(CONFIG.caixaUnits[0][0]))}"><span>Comprar no site oficial</span><span aria-hidden="true">→</span></a><a class="btn wa big" href="${esc(wa("Olá! Vim pelo site e tenho uma dúvida sobre a compra no site oficial das loterias."))}"><span>Tirar dúvida no WhatsApp</span><span aria-hidden="true">→</span></a>`;
 $("legal").textContent=CONFIG.legal;$("legal2").textContent=[CONFIG.cnpj&&"CNPJ "+CONFIG.cnpj,CONFIG.email&&"E-mail: "+CONFIG.email].filter(Boolean).join(" · ");
 const H=CONFIG.hero;$("heroTag").textContent=LOT[H.lot].nome.toUpperCase()+" · PRÊMIO ESTIMADO";$("heroPrize").textContent=H.prize;$("heroDate").textContent=H.date;
 $("prizeStamp").textContent="("+CONFIG.prizesUpdated+")";
@@ -772,9 +782,11 @@ $("prizeStamp").textContent="("+CONFIG.prizesUpdated+")";
     const hs=CONFIG.horarioEspecial?.[k],drawH=hs?parseInt(hs):(dt.getDay()===0?11:21);
     const pn=/até (\d+)h/.exec(CONFIG.notaEspecial?.[iso(prev)]||"");
     const fim=pn?Date.parse(`${iso(prev)}T${pad(+pn[1])}:00:00-03:00`):Date.parse(`${k}T${pad(drawH-1)}:00:00-03:00`);
-    const upd=()=>{const ms=fim-Date.now(),e=$("heroClose");if(!(ms>0)){e.hidden=true;return}
+    const V=CONFIG.virada,vir=H.lot==="mega"&&V.sorteio.startsWith(k);if(vir)$("heroTag").textContent="MEGA DA VIRADA · PRÊMIO ESTIMADO";
+    const upd=()=>{const e=$("heroClose"),soBolao=vir&&Date.now()>=fim;let ms=fim-Date.now();if(soBolao)ms=Date.parse(V.boloes)-Date.now();
+      if(!(ms>0)){e.hidden=!vir;e.textContent="Apostas encerradas";return}
       const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),mi=Math.floor(ms%36e5/6e4);
-      e.textContent="Apostas encerram em "+(d?d+(d===1?" dia e ":" dias e ")+h+" h":h?h+" h "+mi+" min":mi+" min");e.hidden=false};
+      e.textContent=(soBolao?"Cotas de bolão no site oficial encerram em ":"Apostas encerram em ")+(d?d+(d===1?" dia e ":" dias e ")+h+" h":h?h+" h "+mi+" min":mi+" min");e.hidden=false};
     upd();setInterval(upd,30000)}
 }$("resStamp").textContent="("+CONFIG.resultsUpdated+")";
 
@@ -783,7 +795,7 @@ const pos=[[0,70,-14,"lf"],[95,40,-6,"quina"],[190,25,5,"dupla"],[280,55,14,"meg
 $("vols").innerHTML=pos.map(([l,t,r,k],j)=>`<div class="vol" style="left:${l}px;top:${t}px;transform:rotate(${r}deg)"><b style="background:${LOT[k].c}">${LOT[k].nome.toUpperCase()}</b>${Array.from({length:25},(_,i)=>`<i style="${(i*7+j*3)%9===0?`background:${LOT[k].c};border-color:${LOT[k].c}`:""}"></i>`).join("")}</div>`).join("");
 
 const BLURB={mega:"6 dezenas de 60. A loteria dos maiores prêmios do Brasil.",lf:"15 dezenas de 25. Prêmios a partir de 11 acertos.",quina:"5 dezenas de 80. Prêmios a partir de 2 acertos.",mais:"6 dezenas de 50 e 2 trevos. Prêmios a partir de 2 acertos.",time:"10 dezenas de 80, mais o Time do Coração.",dupla:"Dois sorteios por concurso, com o mesmo jogo."};
-$("bolGrid").innerHTML=CONFIG.prizes.map(([k,v,d])=>{const L=LOT[k];return `<article class="card bk" style="--c:${L.c}"><div class="hd"><span class="tag">${esc(L.nome.toUpperCase())}</span><span class="dt">${esc(d)}</span></div><strong>${esc(v)}</strong><span class="note">prêmio estimado</span><p>${esc(BLURB[k]||"")}</p><a class="btn or" href="#" data-cx="1">Ver bolões de ${esc(L.nome)}</a></article>`}).join("");
+$("bolGrid").innerHTML=CONFIG.prizes.map(([k,v,d])=>{const L=LOT[k];return `<article class="card bk" style="--c:${L.c}"><div class="hd"><span class="tag">${esc(L.nome.toUpperCase())}</span><span class="dt">${esc(d)}</span></div><strong>${esc(v)}</strong><span class="note">prêmio estimado</span><p>${esc(BLURB[k]||"")}</p><a class="btn or" href="#como" data-cx="1">Ver bolões abertos</a></article>`}).join("");
 $("resGrid").innerHTML=CONFIG.results.map(r=>{const c=LOT[r.lot].c;return `<div class="card res" style="--c:${c}"><div class="hd"><span class="tag">${esc(LOT[r.lot].nome.toUpperCase())}</span><span>Concurso ${esc(r.conc)}</span></div><div>${r.n.map(x=>ball(x,c)).join("")}</div>${r.n2?`<div class="note">2º sorteio</div><div>${r.n2.map(x=>ball(x,c)).join("")}</div>`:""}${r.extra?`<div class="note">${esc(r.extra)}</div>`:""}<p style="color:${/Acumul/.test(r.msg)?"#d35400":c}">${esc(r.msg)}</p></div>`}).join("");
 $("bolReal").innerHTML=(CONFIG.boloes||[]).map(b=>{const L=LOT[b.lot];return `<article class="card bk real" style="--c:${L.c}"><div class="hd"><span class="tag">BOLÃO EM DESTAQUE · ${esc(L.nome.toUpperCase())}</span><span class="dt">${esc(b.conc)}</span></div><strong>${esc(b.val)} <span class="note">por cota</span></strong><div class="row"><span>Jogos</span><b>${esc(b.jogos)}</b></div><div class="row"><span>Cotas</span><b>${esc(b.cotas)}</b></div><a class="btn or" href="#" data-cx="1">Comprar no site oficial</a></article>`}).join("");
 /* comparação do bolão */
@@ -877,7 +889,7 @@ let lastF=null;
 const renderF=()=>{const f=lastF,L=LOT[f.lot];
   if(!user){$("fOut").innerHTML=`<div class="lock"><div><b>Fechamento pronto: ${f.games.length} jogos</b><br>Faça o cadastro grátis para ver as apostas.</div><button class="btn" type="button" id="unlockF">Ver meu fechamento</button></div>`;$("unlockF").onclick=()=>needUser(renderF);return}
   $("fInfo").textContent=L.nome+" · garantia "+f.garName;
-  $("fOut").innerHTML=`<div class="sum"><div><span class="note">Dezenas</span><b>${f.nums.length}</b></div><div><span class="note">Jogos</span><b>${f.games.length}</b></div><div><span class="note">Custo ref.</span><b>${brl(f.games.length*L.price)}</b></div></div><div class="note" style="margin-bottom:6px">Desdobramento completo das ${f.nums.length} dezenas: ${comb(f.nums.length,L.k).toLocaleString("pt-BR")} jogos.</div><div class="games">${f.games.map((x,i)=>`<div class="game"><em>Jogo ${i+1}</em>${x.map(n=>ball(n,L.c)).join("")}</div>`).join("")}</div><div class="acts"><button class="btn" id="fSave" type="button">Salvar na minha conta</button><button class="btn gh" id="fCopy" type="button">Copiar jogos</button><a class="btn wa" href="${wa("Olá! Quero registrar este fechamento de "+L.nome+" ("+f.games.length+" jogos):\n"+f.games.map(x=>x.map(pad).join(" ")).join("\n"))}">Registrar pelo WhatsApp</a></div><p class="note">Custo calculado com o valor de referência da aposta simples; confira na lotérica.</p>`;
+  $("fOut").innerHTML=`<div class="sum"><div><span class="note">Dezenas</span><b>${f.nums.length}</b></div><div><span class="note">Jogos</span><b>${f.games.length}</b></div><div><span class="note">Custo ref.</span><b>${brl(f.games.length*L.price)}</b></div></div><div class="note" style="margin-bottom:6px">Desdobramento completo das ${f.nums.length} dezenas: ${comb(f.nums.length,L.k).toLocaleString("pt-BR")} jogos.</div><div class="games">${f.games.map((x,i)=>`<div class="game"><em>Jogo ${i+1}</em>${x.map(n=>ball(n,L.c)).join("")}</div>`).join("")}</div><div class="acts"><button class="btn" id="fSave" type="button">Salvar na minha conta</button><button class="btn gh" id="fCopy" type="button">Copiar jogos</button><a class="btn or" href="https://www.loteriasonline.caixa.gov.br">Apostar no site oficial</a></div><p class="note">Custo calculado com o valor de referência da aposta simples; confira na lotérica.</p>`;
   $("fSave").onclick=()=>saveGames("Fechamento",f.lot,f.games);
   $("fCopy").onclick=()=>navigator.clipboard.writeText(f.games.map(x=>x.map(pad).join(" ")).join("\n")).then(()=>toast("Copiado!"),()=>toast("Não deu para copiar"))};
 $("fRun").addEventListener("click",()=>{const lot=$("fLot").value,L=LOT[lot],t=+$("fGar").value,nums=[...sel].sort((a,b)=>a-b);
@@ -917,13 +929,17 @@ fetch("megasena.json").then(r=>r.json()).then(d=>{DRAWS=d;statRun();drawMundo();
 /* ===== 18+ e Mega da Virada ===== */
 if(!store.get("18",false))$("age").hidden=false;
 $("ageYes").onclick=()=>{store.set("18",true);$("age").hidden=true;if(location.hash==="#comprar")$("dlgCx").showModal()};
+/* botões de compra: vão direto à nossa página no site oficial das loterias */
+document.querySelectorAll("[data-cx]").forEach(a=>{a.href=cxUrl(CONFIG.caixaUnits[0][0])});
 /* link da bio: #comprar abre a escolha entre site e WhatsApp */
 const openCx=()=>{if(location.hash==="#comprar"&&$("age").hidden&&!$("dlgCx").open)$("dlgCx").showModal()};openCx();addEventListener("hashchange",openCx);
 $("ageNo").onclick=()=>{$("ageTxt").textContent="Este conteúdo é só para maiores de 18 anos. Volte quando tiver 18 anos ou mais.";$("ageBtns").hidden=true};
 {
-  const FIM=Date.parse("2026-12-31T22:00:00-03:00"),SORT=Date.parse("2027-01-01T13:00:00-03:00");
-  const tick=()=>{const now=Date.now();if(now>SORT){$("vir").hidden=true;return}$("vir").hidden=false;const ms=Math.max(0,FIM-now);
-    if(!ms){$("cd").innerHTML="<span><b>Apostas</b><small>encerradas</small></span>";return}
+  const V=CONFIG.virada,[FIM,BOL,SORT]=[V.apostas,V.boloes,V.sorteio].map(x=>Date.parse(x));
+  const tick=()=>{const now=Date.now(),e=$("vir");if(now>SORT+2*36e5){e.hidden=true;return}e.hidden=false;
+    const so=now>=FIM,ms=(so?BOL:FIM)-now;
+    $("virTxt").textContent=!so?"Apostas até 22h de 31/12. Bolões no site oficial até 9h de 1º/01. Sorteio às 11h.":ms>0?"Agora só cotas de bolão, no site oficial, até 9h de 1º/01. Sorteio às 11h.":"Apostas encerradas. Sorteio em 1º de janeiro, às 11h.";
+    $("cd").hidden=!(ms>0);e.querySelector(".btn").hidden=!(ms>0);if(!(ms>0))return;
     const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
     $("cd").innerHTML=[[d,d===1?"dia":"dias"],[h,h===1?"hora":"horas"],[m,"min"]].map(([v,l])=>`<span><b>${v}</b><small>${l}</small></span>`).join("")};
   tick();setInterval(tick,30000);
