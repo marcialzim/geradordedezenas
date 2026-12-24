@@ -707,7 +707,6 @@ h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.01em}
 .fr{scroll-margin-top:80px}
 </style>
 
-<script src="comprar.js"></script>
 <script src="boloes.js"></script>
 <script>
 {
@@ -761,8 +760,8 @@ const wa=t=>"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t);
 /* links e textos */
 [["waTop","Olá! Vim pelo site da Loterias Zimmermann e tenho uma dúvida."],["waHelp","Olá! Tenho uma dúvida sobre como comprar um bolão online."],["waList","Olá! Quero receber os bolões da semana."],["waEmp","Olá! Quero organizar um bolão do meu grupo para registrar no balcão."],["waEnd","Olá! Tenho uma dúvida sobre os bolões."]].forEach(([id,t])=>{const e=$(id);if(e)e.href=wa(t)});
 const cxUrl=c=>CONFIG.caixaBase+c;
-/* todo botão de compra e o endereço #comprar abrem os bolões da 13115; no celular, comprar.js evita o aplicativo */
-const irComprar=()=>{location.href=enderecoCompra(cxUrl(CONFIG.caixaUnits[0][0]))};
+/* todo botão de compra e o endereço #comprar abrem direto os bolões da 13115 */
+const irComprar=()=>{location.href=cxUrl(CONFIG.caixaUnits[0][0])};
 ["cxHero","cxEnd"].forEach(id=>$(id).dataset.cx="1");
 $("legal").textContent=CONFIG.legal;$("legal2").textContent=[CONFIG.cnpj&&"CNPJ "+CONFIG.cnpj,CONFIG.email&&"E-mail: "+CONFIG.email].filter(Boolean).join(" · ");
 const H=CONFIG.hero;$("heroTag").textContent=LOT[H.lot].nome.toUpperCase()+" · PRÊMIO ESTIMADO";$("heroPrize").textContent=H.prize;$("heroDate").textContent=H.date;
