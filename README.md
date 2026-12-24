@@ -11,7 +11,7 @@ Este repositório guarda duas páginas separadas:
 - `scripts/atualizar.mjs`: lê a API da CAIXA, valida e atualiza prêmios, resultados e `site/megasena.json`.
 - `site/data/boloes.json`: bolões em destaque. Veja [como editar](docs/boloes.md).
 - `cloudflare/worker.js`: serve o site e repassa à rotina os dados da CAIXA.
-- `.github/workflows/atualizar.yml`: roda o script todos os dias às 10h17 e às 22h17 de Brasília. Também dá para rodar na aba **Actions**, em **Run workflow**.
+- `.github/workflows/atualizar.yml`: roda o script a cada 2 horas (o GitHub pode atrasar) e só grava quando há novidade. Também dá para rodar na aba **Actions**, em **Run workflow**.
 
 Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualizar -- --dry-run`, que não grava nada.
 
@@ -21,6 +21,10 @@ Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualiza
 - Se uma loteria falhar, o site mantém o último dado dela, as outras são atualizadas e a execução aparece com erro no GitHub.
 - Prêmios são arredondados para baixo.
 - O script só mexe em `hero`, `prizes`, `prizesUpdated`, `results` e `resultsUpdated`, dentro do `CONFIG`. O calendário (`semana`, `especial`) e os cartões "Mundo das Loterias" continuam manuais.
+
+## Contagem de visitas
+
+`site/contar.js` avisa cada visita e cada clique em comprar bolão, e `cloudflare/contador.js` soma tudo por dia, sem guardar nada que identifique a pessoa. Os números aparecem em `/painel`, que só abre com o link que tem a chave. Para trocar a chave, veja o começo de `cloudflare/contador.js`.
 
 ## Hospedagem na Cloudflare
 

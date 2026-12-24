@@ -7,7 +7,13 @@
   // A CAIXA só responde a acessos do Brasil: roda o código perto de São Paulo,
   // mesmo quando quem chama é o GitHub, nos EUA
   "placement": { "region": "aws:sa-east-1" },
-  "previews": { "placement": { "region": "aws:sa-east-1" } },
+  // Contagem de visitas e cliques (cloudflare/contador.js). As prévias têm uma contagem separada
+  "durable_objects": { "bindings": [{ "name": "CONTADOR", "class_name": "Contador" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Contador"] }],
+  "previews": {
+    "placement": { "region": "aws:sa-east-1" },
+    "durable_objects": { "bindings": [{ "name": "CONTADOR", "class_name": "Contador" }] }
+  },
   // A rotina do GitHub usa o endereço workers.dev
   "workers_dev": true,
   "preview_urls": false
