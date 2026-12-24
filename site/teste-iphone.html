@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Teste do iPhone</title>
+<!-- Página temporária: descobrir qual caminho abre a 13115 no Safari sem cair no aplicativo. Apagar depois do teste. -->
+<style>*{box-sizing:border-box;margin:0}body{font:18px/1.5 system-ui,sans-serif;color:#1b2533;padding:24px 18px;max-width:480px;margin:auto}h1{font-size:26px;margin-bottom:8px}button{display:block;width:100%;border:0;border-radius:12px;padding:20px;margin-top:18px;font:800 20px system-ui;background:#f39200;color:#1d1200}p{margin-top:8px}</style></head>
+<body><h1>Teste do iPhone</h1><p>Toque em um botão, espere 5 segundos sem mexer e veja onde abriu. Depois volte para cá e teste o próximo.</p>
+<button id="a">Teste A</button><button id="b">Teste B</button><button id="c">Teste C</button>
+<script>
+const P="/silce-web/#/bolao-caixa/013115",W="https://www.loteriasonline.caixa.gov.br",$=i=>document.getElementById(i);
+// A: abre antes um endereço comum do mesmo site; a troca dentro do mesmo site não chama o aplicativo
+$("a").onclick=()=>{const w=open(W+"/favicon.ico","cx");setTimeout(()=>{if(w)w.location.href=W+P},1500)};
+// B: endereço sem www, que o aplicativo pode não reconhecer
+$("b").onclick=()=>{location.href="https://loteriasonline.caixa.gov.br"+P};
+// C: o caminho direto, para comparar
+$("c").onclick=()=>{location.href=W+P};
+</script></body></html>

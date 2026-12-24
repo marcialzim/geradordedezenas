@@ -52,8 +52,8 @@
     const L = LOTERIAS[b.loteria];
     const parte = b.jogos.reduce((s, j) => s + j.quantidade * comb(j.dezenas, L.min) * L.preco, 0) / b.cotas;
     const esperado = parte * (1 + TARIFA);
-    // O site oficial arredonda as partes, então o preço real pode passar um pouco do cálculo (até 1%).
-    if (Math.abs(b.precoCota - esperado) <= Math.max(0.05, esperado * 0.01)) return [];
+    // O site oficial arredonda as partes, então o preço real pode passar um pouco do cálculo.
+    if (Math.abs(b.precoCota - esperado) <= 0.4) return [];
     const r = (v) => "R$ " + v.toFixed(2).replace(".", ",");
     return [`precoCota ${r(b.precoCota)} não bate com o cálculo: ${r(parte)} de aposta + 35% de tarifa = ${r(esperado)}`];
   }

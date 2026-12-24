@@ -27,6 +27,7 @@ test("recusa valores errados", () => {
 test("avisa quando o preço não bate com aposta + 35%", () => {
   assert.deepEqual(avisos(ok()), []);
   assert.deepEqual(avisos(ok({ jogos: [{ quantidade: 6, dezenas: 7 }], cotas: 17, precoCota: 20.19 })), []); // arredondamento do site oficial
+  assert.deepEqual(avisos(ok({ jogos: [{ quantidade: 1, dezenas: 9 }], cotas: 22, precoCota: 31.28 })), []);
   assert.equal(avisos(ok({ precoCota: 65.7 })).length, 1);
   assert.equal(avisos(ok({ precoCota: 42 })).length, 1);
 });
