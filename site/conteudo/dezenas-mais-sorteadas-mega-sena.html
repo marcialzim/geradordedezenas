@@ -68,5 +68,6 @@ $("per").addEventListener("change",run);$("sf").addEventListener("submit",e=>{e.
 fetch("../megasena.json").then(r=>r.json()).then(d=>{D=d;run()}).catch(()=>{$("info").textContent="Não foi possível carregar os concursos."});
 }
 </script>
+<script src="../contar.js" defer></script>
 </body>
 </html>

@@ -1147,6 +1147,7 @@ priv:()=>["Política de privacidade (LGPD)",[
 "• Cadastro (opcional, para salvar jogos): nome, WhatsApp, e-mail, cidade, confirmação de idade e suas escolhas de autorização, com data e hora.",
 "• Ferramentas: nomes, datas e números digitados no gerador e nos outros geradores são usados só no seu aparelho para calcular as dezenas e não são enviados a ninguém.",
 "• Atendimento: se você nos chama no WhatsApp, recebemos seu número e as mensagens que você enviar.",
+"• Contagem de acessos: somamos, por dia, quantas visitas o site recebe e quantos cliques há nos botões de compra. Guardamos só os totais, sem nome, endereço IP ou outro dado que identifique você.",
 "# Onde os dados ficam",
 CONFIG.leadEndpoint?"O cadastro é enviado à Loterias Zimmermann e também fica guardado no seu navegador.":"Hoje, o cadastro e os jogos salvos ficam guardados apenas no armazenamento local do seu navegador. Eles não são enviados à lotérica.",
 "# Para que usamos e com que base legal",
@@ -1156,7 +1157,7 @@ CONFIG.leadEndpoint?"O cadastro é enviado à Loterias Zimmermann e também fica
 "# Compartilhamento",
 "Não vendemos nem alugamos dados. Ao comprar no site oficial das loterias, os dados que você informa lá são tratados pela Caixa Econômica Federal, conforme a política dela. O WhatsApp é um serviço da Meta. Este site é hospedado por um provedor externo e carrega fontes do Google Fonts, que recebem o endereço IP de quem acessa.",
 "# Armazenamento local e cookies",
-"Usamos o armazenamento local do navegador só para lembrar a confirmação de idade, o cadastro e os jogos salvos. Não usamos cookies de publicidade nem ferramentas de rastreamento.",
+"Usamos o armazenamento local do navegador só para lembrar a confirmação de idade, o cadastro, os jogos salvos e o dia da sua última visita e do seu último clique em comprar, para não contar o mesmo aparelho duas vezes no dia. Não usamos cookies de publicidade nem ferramentas de rastreamento de outras empresas.",
 "# Por quanto tempo",
 "Enquanto sua conta existir, ou até você pedir a exclusão ou retirar a autorização, salvo quando a lei exigir guardar por mais tempo.",
 "# Seus direitos",
@@ -1304,5 +1305,6 @@ $("ganWa").href=wa("Olá! Acho que ganhei na loteria. Como faço para receber o 
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script src="contar.js" defer></script>
 </body>
 </html>
