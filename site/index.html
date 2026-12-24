@@ -675,7 +675,7 @@ dialog form,.dlg{padding:24px}dialog h3{font-size:22px;margin-bottom:4px}
   <p class="note">"Apagar meus dados" remove o cadastro e os jogos salvos neste aparelho. Para outros pedidos sobre seus dados, chame no WhatsApp (47) 99289-3695.</p>
 </div></dialog>
 <dialog id="dlgDoc"><div class="dlg"><button class="x" type="button" data-close aria-label="Fechar">×</button><h3 id="docT"></h3><div id="docB"></div></div></dialog>
-<dialog id="dlgCx"><div class="dlg"><button class="x" type="button" data-close aria-label="Fechar">×</button><h3>Comprar bolão</h3><p class="note">Compre direto no site oficial das loterias ou escolha sua cota com a nossa equipe no WhatsApp:</p><div id="cxList" style="display:grid;gap:10px"></div><p class="note" style="margin-top:14px">No site, a compra usa a sua conta do site oficial, gratuita e com CPF. Proibido para menores de 18 anos. O valor da cota já inclui a tarifa de serviço de 35% e aparece antes do pagamento.</p></div></dialog>
+<dialog id="dlgCx"><div class="dlg"><button class="x" type="button" data-close aria-label="Fechar">×</button><h3>Comprar bolão</h3><p class="note">Veja os bolões da Loterias Zimmermann, unidade 13115, ou escolha sua cota com a nossa equipe no WhatsApp:</p><div id="cxList" style="display:grid;gap:10px"></div><p class="note" style="margin-top:14px">O botão abre a página da nossa lotérica dentro do site oficial das loterias, onde o pagamento é feito com a sua conta, gratuita e com CPF. Proibido para menores de 18 anos. O valor da cota já inclui a tarifa de serviço de 35% e aparece antes do pagamento.</p></div></dialog>
 
 <style>
 #bolBar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:40;width:min(720px,calc(100% - 24px));display:flex;align-items:center;gap:12px;background:#132c52;color:#fff;border:2px solid var(--orange);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #0006}
@@ -756,7 +756,7 @@ const wa=t=>"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t);
 /* links e textos */
 [["waTop","Olá! Vim pelo site da Loterias Zimmermann e tenho uma dúvida."],["waHelp","Olá! Tenho uma dúvida sobre como comprar um bolão online."],["waList","Olá! Quero receber os bolões da semana."],["waEmp","Olá! Quero organizar um bolão do meu grupo para registrar no balcão."],["waEnd","Olá! Tenho uma dúvida sobre os bolões."]].forEach(([id,t])=>{const e=$(id);if(e)e.href=wa(t)});
 const cxUrl=c=>CONFIG.caixaBase+c;
-$("cxList").innerHTML=`<a class="btn or big" href="${esc(cxUrl(CONFIG.caixaUnits[0][0]))}"><span>Comprar no site oficial</span><span aria-hidden="true">→</span></a><a class="btn wa big" href="${esc(wa("Olá! Vim pelo site e quero uma cota de bolão. Quais estão abertos?"))}"><span>Escolher pelo WhatsApp</span><span aria-hidden="true">→</span></a>`;
+$("cxList").innerHTML=`<a class="btn or big" href="${esc(cxUrl(CONFIG.caixaUnits[0][0]))}"><span>Bolões da nossa lotérica (13115)</span><span aria-hidden="true">→</span></a><a class="btn wa big" href="${esc(wa("Olá! Vim pelo site e quero uma cota de bolão. Quais estão abertos?"))}"><span>Escolher pelo WhatsApp</span><span aria-hidden="true">→</span></a>`;
 /* todo botão de compra abre a escolha entre o site oficial das loterias e o WhatsApp */
 document.addEventListener("click",e=>{const a=e.target.closest("[data-cx]");if(a){e.preventDefault();$("dlgCx").showModal()}});
 ["cxHero","cxEnd"].forEach(id=>$(id).dataset.cx="1");
@@ -836,7 +836,7 @@ const renderGen=()=>{const g=lastGen,L=LOT[g.lot];if(!user){
     $("unlockG").onclick=()=>needUser(renderGen);return}
   const cost=g.games.length*L.price*comb(g.size,L.k);
   $("gInfo").textContent=L.nome+" · "+g.games.length+" jogo(s)";
-  $("genOut").innerHTML=g.games.map((x,i)=>`<div class="game"><em>Jogo ${i+1}</em>${x.map(n=>ball(n,L.c)).join("")}</div>`).join("")+`<p class="note">Custo de referência: ${brl(cost)} (confira o valor na lotérica).</p><div class="acts"><button class="btn" id="gSave" type="button">Salvar na minha conta</button><button class="btn gh" id="gCopy" type="button">Copiar dezenas</button><a class="btn or" href="https://www.loteriasonline.caixa.gov.br">Apostar no site oficial</a><button class="btn gh" id="gToF" type="button">Usar no fechamento</button></div>`;
+  $("genOut").innerHTML=g.games.map((x,i)=>`<div class="game"><em>Jogo ${i+1}</em>${x.map(n=>ball(n,L.c)).join("")}</div>`).join("")+`<p class="note">Custo de referência: ${brl(cost)} (confira o valor na lotérica).</p><div class="acts"><button class="btn" id="gSave" type="button">Salvar na minha conta</button><button class="btn gh" id="gCopy" type="button">Copiar dezenas</button><a class="btn or" href="${esc(cxUrl(CONFIG.caixaUnits[0][0]))}">Ver bolões da nossa lotérica</a><button class="btn gh" id="gToF" type="button">Usar no fechamento</button></div>`;
   $("gSave").onclick=()=>saveGames("Gerador",g.lot,g.games);
   $("gCopy").onclick=()=>navigator.clipboard.writeText(g.games.map(x=>x.map(pad).join(" ")).join("\n")).then(()=>toast("Copiado!"),()=>toast("Não deu para copiar"));
   $("gToF").onclick=()=>{$("fLot").value=g.lot;setF();sel=new Set(g.games[0]);drawNums();location.hash="fechamentos"}};
@@ -964,7 +964,7 @@ const renderO=()=>{const g=lastO,L=LOT[g.lot];$("oTit").textContent=g.title;$("o
   if(g.extra)out+=g.extra;
   if(!user){out+=`<div class="acts" style="align-items:center"><button class="btn" type="button" id="oUnl">Liberar ${h===1?"a última dezena":"as "+h+" dezenas restantes"}</button><span class="note">Cadastro grátis e rápido.</span></div>`;$("oOut").innerHTML=out;$("oUnl").onclick=()=>needUser(renderO);return}
   const flat=g.games.map(x=>x.map(y=>y[0]));
-  out+=`<p class="note">Custo de referência: ${brl(g.games.length*comb(g.size,L.k)*L.price)}.</p><div class="acts"><button class="btn" type="button" id="oSave">Salvar na minha conta</button><button class="btn gh" type="button" id="oCopy">Copiar</button><a class="btn or" href="https://www.loteriasonline.caixa.gov.br">Apostar no site oficial</a><button class="btn gh" type="button" id="oToF">Usar no fechamento</button></div>`;
+  out+=`<p class="note">Custo de referência: ${brl(g.games.length*comb(g.size,L.k)*L.price)}.</p><div class="acts"><button class="btn" type="button" id="oSave">Salvar na minha conta</button><button class="btn gh" type="button" id="oCopy">Copiar</button><a class="btn or" href="${esc(cxUrl(CONFIG.caixaUnits[0][0]))}">Ver bolões da nossa lotérica</a><button class="btn gh" type="button" id="oToF">Usar no fechamento</button></div>`;
   $("oOut").innerHTML=out;
   $("oSave").onclick=()=>saveGames(g.title,g.lot,flat);
   $("oCopy").onclick=()=>navigator.clipboard.writeText(flat.map(x=>x.map(pad).join(" ")).join("\n")).then(()=>toast("Copiado!"),()=>toast("Não deu para copiar"));
