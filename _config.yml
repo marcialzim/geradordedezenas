@@ -1,0 +1,12 @@
+# O GitHub Pages publica só a página "Dezenas da Sorte" (index.html da raiz).
+# O site da Loterias Zimmermann é publicado pela Cloudflare, a partir de site/.
+exclude:
+  - site/
+  - cadastros/
+  - cloudflare/
+  - scripts/
+  - test/
+  - README.md
+  - package.json
+  - wrangler.jsonc
+  - node_modules/
