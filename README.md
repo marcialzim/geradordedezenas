@@ -26,6 +26,6 @@ Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualiza
 
 A CAIXA recusa servidores de fora do Brasil (HTTP 403), então a rotina do GitHub lê os dados por meio do próprio site, em `/api/caixa/`.
 
-1. Em [dash.cloudflare.com](https://dash.cloudflare.com), crie um Worker importando este repositório, com o nome `loterias-zimmermann`. O arquivo `wrangler.jsonc` já traz a configuração, e cada mudança em `main` publica o site de novo.
+1. Em [dash.cloudflare.com](https://dash.cloudflare.com), crie um Worker importando este repositório, com o nome `geradordedezenas`. O arquivo `wrangler.jsonc` já traz a configuração, e cada mudança em `main` publica o site de novo.
 2. No GitHub, em **Settings > Secrets and variables > Actions > Variables**, crie `CAIXA_API_BASE` com o valor `https://ENDERECO-DO-SITE/api/caixa`.
 3. Em **Actions > Atualizar resultados**, clique em **Run workflow** e confira se terminou sem erro.
