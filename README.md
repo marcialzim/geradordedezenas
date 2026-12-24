@@ -9,9 +9,10 @@ Este repositório guarda duas páginas separadas:
 
 - `site/`: o site (página principal, histórico da Mega-Sena e guias).
 - `scripts/atualizar.mjs`: lê a API da CAIXA, valida e atualiza prêmios, resultados e `site/megasena.json`.
+- `site/data/boloes.json`: bolões em destaque. Veja [como editar](docs/boloes.md).
 - `cloudflare/worker.js`: serve o site e repassa à rotina os dados da CAIXA.
 - `cadastros/`: recebe os cadastros do site numa planilha do Google ([como configurar](cadastros/LEIA-ME.md)).
-- `.github/workflows/atualizar.yml`: roda o script todos os dias às 10h17 e às 22h17 de Brasília. Também dá para rodar na aba **Actions**, em **Run workflow**.
+- `.github/workflows/atualizar.yml`: roda o script a cada 2 horas (o GitHub pode atrasar) e só grava quando há novidade. Também dá para rodar na aba **Actions**, em **Run workflow**.
 
 Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualizar -- --dry-run`, que não grava nada.
 
@@ -22,10 +23,14 @@ Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualiza
 - Prêmios são arredondados para baixo.
 - O script só mexe em `hero`, `prizes`, `prizesUpdated`, `results` e `resultsUpdated`, dentro do `CONFIG`. O calendário (`semana`, `especial`) e os cartões "Mundo das Loterias" continuam manuais.
 
+## Contagem de visitas
+
+`site/contar.js` avisa cada visita e cada clique em comprar bolão, e `cloudflare/contador.js` soma tudo por dia, sem guardar nada que identifique a pessoa. Os números aparecem em `/painel`, que só abre com o link que tem a chave. Para trocar a chave, veja o começo de `cloudflare/contador.js`.
+
 ## Hospedagem na Cloudflare
 
 A CAIXA recusa servidores de fora do Brasil (HTTP 403), então a rotina do GitHub lê os dados por meio do próprio site, em `/api/caixa/`.
 
-1. Em [dash.cloudflare.com](https://dash.cloudflare.com), crie um Worker importando este repositório, com o nome `loterias-zimmermann`. O arquivo `wrangler.jsonc` já traz a configuração, e cada mudança em `main` publica o site de novo.
+1. Em [dash.cloudflare.com](https://dash.cloudflare.com), crie um Worker importando este repositório, com o nome `geradordedezenas`. O arquivo `wrangler.jsonc` já traz a configuração, e cada mudança em `main` publica o site de novo.
 2. No GitHub, em **Settings > Secrets and variables > Actions > Variables**, crie `CAIXA_API_BASE` com o valor `https://ENDERECO-DO-SITE/api/caixa`.
 3. Em **Actions > Atualizar resultados**, clique em **Run workflow** e confira se terminou sem erro.
