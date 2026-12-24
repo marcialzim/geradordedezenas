@@ -20,20 +20,26 @@ h1{font-size:25px;line-height:1.2;margin-bottom:8px}h2{font-size:18px;margin:24p
 <body>
 <main>
 <div class="lg"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#005ca9"/><circle cx="22" cy="10" r="7" fill="#f39200"/><circle cx="10" cy="22" r="7" fill="#f39200"/><circle cx="22" cy="22" r="7" fill="#005ca9"/><circle cx="16" cy="16" r="4" fill="#fff"/></svg>Loterias Zimmermann</div>
-<h1 role="status">Abrindo os bolões da nossa lotérica…</h1>
-<p>Aguarde um instante, sem tocar na tela.</p>
-<h2>Abriu o aplicativo ou outra lotérica?</h2>
-<p>No aplicativo, mostre só os nossos bolões:</p>
-<ol><li>Toque no <b>funil</b>, no alto da tela.</li><li>Em <b>Lotéricas</b>, deixe <b class="cod">013115</b> LOTERIAS ZIMMERMANN. Se estiver vazio, digite o código e escolha o nosso nome.</li><li>Toque em <b>Aplicar</b>.</li></ol>
-<p>Ou tente abrir no navegador:</p>
+<h1 role="status" id="titulo">Abrindo os bolões da nossa lotérica…</h1>
+<p id="espera">Aguarde uns segundos, sem tocar na tela.</p>
 <button class="b" type="button" id="de-novo">Abrir de novo</button>
+<h2>Abriu o aplicativo ou deu erro?</h2>
+<p>Toque e <b>segure</b> o botão abaixo e escolha <b>Abrir em nova aba</b>:</p>
+<a class="b" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115">Bolões da 13115</a>
+<p class="n">Se preferir o aplicativo: toque no <b>funil</b>, no alto da tela, deixe <b class="cod">013115</b> em <b>Lotéricas</b> e toque em <b>Aplicar</b>.</p>
 <a class="b wa" href="https://wa.me/5547992893695?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20uma%20cota%20de%20bol%C3%A3o.%20Quais%20est%C3%A3o%20abertos%3F">Escolher pelo WhatsApp</a>
-<noscript><p><a href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115">Ver os bolões da 13115</a></p></noscript>
 <p class="n">Compra e pagamento no site oficial das loterias. Jogue com responsabilidade · Proibido para menores de 18 anos.</p>
 </main>
 <script>
-document.getElementById("de-novo").onclick=()=>location.reload();
-location.replace("https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115");
+const $=i=>document.getElementById(i);
+const parado=()=>{$("titulo").textContent="Bolões da nossa lotérica";$("espera").textContent="Toque abaixo para ver os bolões abertos."};
+// A pausa separa a abertura do toque anterior: aberta por um toque, a página iria para o aplicativo. Não reduza nem troque por link direto.
+const abrir=()=>setTimeout(()=>{location.href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115"},2500);
+$("de-novo").onclick=()=>location.reload();
+// Quem volta do site oficial ou do aplicativo não é mandado para lá de novo
+if(performance.getEntriesByType("navigation")[0]?.type==="back_forward")parado();else abrir();
+addEventListener("pageshow",e=>{if(e.persisted)parado()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)parado()});
 </script>
 </body>
 </html>
