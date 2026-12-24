@@ -18,7 +18,7 @@
   addEventListener("click", (e) => {
     const a = e.target.closest?.("a,[data-cx]");
     if (!a) return;
-    const vaiAoSite = (a.getAttribute("href") ?? "").includes("/bolao-caixa/");
+    const vaiAoSite = /\/bolao-caixa\/|bolao\.html/.test(a.getAttribute("href") ?? "");
     if (vaiAoSite && jaContou && a.closest("#dlgCx")) jaContou = false;
     else if (vaiAoSite) contar("clique");
     else if (a.hasAttribute("data-cx")) { jaContou = true; contar("clique"); }

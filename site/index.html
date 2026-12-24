@@ -125,7 +125,7 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
 .ul{color:light-dark(#005ca9,#7fb8ff);font-weight:700}
 </style>
 <div class="trust"><div class="w">
-  <div><b>Lotérica credenciada</b><span>bolões online pela unidade <a class="ul" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115">13115 (matriz)</a></span></div>
+  <div><b>Lotérica credenciada</b><span>bolões online pela unidade <a class="ul" href="bolao.html">13115 (matriz)</a></span></div>
   <div><b>50 anos</b><span>de lotérica na mesma família</span></div>
   <div><b>+ R$ 30 milhões</b><span>em prêmios máximos pagos, em valores atualizados</span></div>
   <div><b>18+</b><span>proibido para menores · jogue com responsabilidade</span></div>
@@ -755,7 +755,7 @@ const wa=t=>"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t);
 
 /* links e textos */
 [["waTop","Olá! Vim pelo site da Loterias Zimmermann e tenho uma dúvida."],["waHelp","Olá! Tenho uma dúvida sobre como comprar um bolão online."],["waList","Olá! Quero receber os bolões da semana."],["waEmp","Olá! Quero organizar um bolão do meu grupo para registrar no balcão."],["waEnd","Olá! Tenho uma dúvida sobre os bolões."]].forEach(([id,t])=>{const e=$(id);if(e)e.href=wa(t)});
-const cxUrl=c=>CONFIG.caixaBase+c;
+const cxUrl=c=>c==="13115"?"bolao.html":CONFIG.caixaBase+c; // bolao.html evita que o celular abra o aplicativo, que mostra outras lotéricas
 $("cxList").innerHTML=`<a class="btn or big" href="${esc(cxUrl(CONFIG.caixaUnits[0][0]))}"><span>Bolões da nossa lotérica (13115)</span><span aria-hidden="true">→</span></a><a class="btn wa big" href="${esc(wa("Olá! Vim pelo site e quero uma cota de bolão. Quais estão abertos?"))}"><span>Escolher pelo WhatsApp</span><span aria-hidden="true">→</span></a>`;
 /* todo botão de compra abre a escolha entre o site oficial das loterias e o WhatsApp */
 document.addEventListener("click",e=>{const a=e.target.closest("[data-cx]");if(a){e.preventDefault();$("dlgCx").showModal()}});
