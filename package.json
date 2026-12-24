@@ -5,6 +5,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test",
+    "boloes": "node scripts/validar-boloes.mjs",
     "atualizar": "node scripts/atualizar.mjs"
   }
 }

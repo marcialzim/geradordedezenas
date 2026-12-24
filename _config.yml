@@ -4,6 +4,7 @@ exclude:
   - site/
   - cadastros/
   - cloudflare/
+  - docs/
   - scripts/
   - test/
   - README.md

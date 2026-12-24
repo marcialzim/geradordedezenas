@@ -140,13 +140,18 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
 .bk strong{font:800 clamp(28px,3vw,34px)/1.1 Poppins,sans-serif;margin-top:8px}
 .bk p{margin:4px 0 10px;color:var(--mute);font-size:15px}.bk .btn{margin-top:auto}
 .bk.real{border-top-width:6px;outline:2px solid var(--c);outline-offset:-2px}
+.bk .btn+.btn{margin-top:0}
+.bk .row b{text-align:right;color:var(--ink)}
 .bk .row{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);border-bottom:1px dashed var(--line);padding-bottom:6px}
 .fine{margin-top:18px;max-width:880px}
-#bolReal:empty{display:none}#bolReal{margin-bottom:16px}
+/* quatro cartões: 2 + 2, para não sobrar um sozinho */
+@media(min-width:900px){#bolReal:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}}
+#bolReal:empty{display:none}#bolReal{margin-bottom:16px}#bolNota{margin:0 0 24px}
 </style>
 <section id="boloes"><div class="w">
   <div class="sh"><div><h2>Bolões da semana</h2><p class="sub">Prêmios estimados para os próximos sorteios. <span class="note" id="prizeStamp"></span></p></div><a class="btn or" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115" data-cx="1">Ver todas as cotas</a></div>
   <div class="grid3" id="bolReal"></div>
+  <p class="note fine" id="bolNota" hidden></p>
   <div class="grid3" id="bolGrid"></div>
   <p class="note fine">Nos bolões organizados pela lotérica e vendidos pelo site oficial das loterias, a tarifa de serviço é de 35% sobre o valor da cota, conforme as regras das loterias federais, e o preço final aparece antes do pagamento. Prêmios são estimativas oficiais e podem mudar. Proibido para menores de 18 anos.</p>
 </div></section>
@@ -702,6 +707,7 @@ h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.01em}
 .fr{scroll-margin-top:80px}
 </style>
 
+<script src="boloes.js"></script>
 <script>
 {
 /* ===== CONFIGURAÇÃO: a lotérica edita só este bloco ===== */
@@ -732,14 +738,7 @@ const CONFIG={
     {lot:"time",conc:"2484 · 22/12/2026",n:[8,28,32,36,53,54,55],extra:"Time do Coração: BRASIL DE PELOTAS/RS",msg:"Acumulou!"},
     {lot:"dupla",conc:"3048 · 23/12/2026",n:[13,32,35,36,38,48],n2:[18,21,25,28,39,44],msg:"Acumulou!"}],
   // Bolões em destaque (opcional). Só inclua bolões reais, abertos no site oficial das loterias. Vazio = mostra só os cartões de cada loteria.
-  // Formato: {lot:"mega",conc:"Concurso 3101",jogos:"10 jogos de 8 dezenas",cotas:"40 cotas",val:"R$ 56,70"}
-  // bolões reais da 13115. "ate" = quando o destaque some sozinho; confira preço e cotas no site oficial antes de mudar
-  boloesVistos:"24/12",
-  boloes:[
-    {lot:"mega",conc:"Virada · 3100",val:"R$ 10,16",jogos:"10 de 6 dezenas",cotas:"8 no bolão",ate:"2026-12-31T22:00:00-03:00"},
-    {lot:"mega",conc:"Virada · 3100",val:"R$ 31,28",jogos:"1 de 9 dezenas",cotas:"22 no bolão",ate:"2026-12-31T22:00:00-03:00"},
-    {lot:"mega",conc:"Virada · 3100",val:"R$ 68,04",jogos:"1 de 10 dezenas",cotas:"25 no bolão",ate:"2026-12-31T22:00:00-03:00"}
-  ],
+  // A lista fica em data/boloes.json (veja docs/boloes.md).
   units:[["Matriz · unidade 13115","Rua Coronel Aristiliano Ramos, 521 · Centro · Gaspar/SC · CEP 89110-064 · CNPJ 03.419.190/0001-74","Seg a sex 8h–19h · Sáb 8h–12h"]]
 };
 /* ===== fim da configuração ===== */
@@ -789,8 +788,14 @@ $("vols").innerHTML=pos.map(([l,t,r,k],j)=>`<div class="vol" style="left:${l}px;
 const BLURB={mega:"6 dezenas de 60. A loteria dos maiores prêmios do Brasil.",lf:"15 dezenas de 25. Prêmios a partir de 11 acertos.",quina:"5 dezenas de 80. Prêmios a partir de 2 acertos.",mais:"6 dezenas de 50 e 2 trevos. Prêmios a partir de 2 acertos.",time:"10 dezenas de 80, mais o Time do Coração.",dupla:"Dois sorteios por concurso, com o mesmo jogo."};
 $("bolGrid").innerHTML=CONFIG.prizes.map(([k,v,d])=>{const L=LOT[k];return `<article class="card bk" style="--c:${L.c}"><div class="hd"><span class="tag">${esc(L.nome.toUpperCase())}</span><span class="dt">${esc(d)}</span></div><strong>${esc(v)}</strong><span class="note">prêmio estimado</span><p>${esc(BLURB[k]||"")}</p><a class="btn or" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115" data-cx="1">Ver bolões de ${esc(L.nome)}</a></article>`}).join("");
 $("resGrid").innerHTML=CONFIG.results.map(r=>{const c=LOT[r.lot].c;return `<div class="card res" style="--c:${c}"><div class="hd"><span class="tag">${esc(LOT[r.lot].nome.toUpperCase())}</span><span>Concurso ${esc(r.conc)}</span></div><div>${r.n.map(x=>ball(x,c)).join("")}</div>${r.n2?`<div class="note">2º sorteio</div><div>${r.n2.map(x=>ball(x,c)).join("")}</div>`:""}${r.extra?`<div class="note">${esc(r.extra)}</div>`:""}<p style="color:${/Acumul/.test(r.msg)?"#d35400":c}">${esc(r.msg)}</p></div>`}).join("");
-const abertos=(CONFIG.boloes||[]).filter(b=>!b.ate||Date.now()<Date.parse(b.ate));
-$("bolReal").innerHTML=abertos.map(b=>{const L=LOT[b.lot];return `<article class="card bk real" style="--c:${L.c}"><div class="hd"><span class="tag">BOLÃO EM DESTAQUE · ${esc(L.nome.toUpperCase())}</span><span class="dt">${esc(b.conc)}</span></div><strong>${esc(b.val)} <span class="note">por cota</span></strong><div class="row"><span>Jogos</span><b>${esc(b.jogos)}</b></div><div class="row"><span>Cotas</span><b>${esc(b.cotas)}</b></div><a class="btn or" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115" data-cx="1">Comprar no site oficial</a></article>`}).join("")+(abertos.length?`<p class="note" style="grid-column:1/-1">Preço final por cota, visto em ${esc(CONFIG.boloesVistos)}. Sujeito à disponibilidade no site oficial das loterias.</p>`:"");
+/* bolões em destaque: lê data/boloes.json e tira cada um do ar quando as apostas encerram */
+{
+  let dados=null,visto="";
+  const quando=s=>{const[d,h]=s.split("T"),[,m,dia]=d.split("-");return `${dia}/${m} às ${h.slice(0,5).replace(/^0/,"").replace(":00","h").replace(":","h")}`};
+  const card=b=>{const L=LOT[b.loteria];return `<article class="card bk real" style="--c:${L.c}"><div class="hd"><span class="tag">BOLÃO · ${esc((b.nome||L.nome).toUpperCase())}</span><span class="dt">Concurso ${b.concurso}</span></div><strong>${esc(brl(b.precoCota))} <span class="note">por cota</span></strong><span class="note">já com a tarifa de serviço de 35%</span><div class="row"><span>Jogos</span><b>${b.jogos.map(j=>`${j.quantidade} ${j.quantidade===1?"jogo":"jogos"} de ${j.dezenas} dezenas`).join("<br>")}</b></div><div class="row"><span>Cotas</span><b>${b.cotas} por bolão</b></div><div class="row"><span>Cotas à venda até</span><b>${quando(b.encerra)}</b></div><div class="row"><span>Unidade</span><b>${esc(b.unidade)}</b></div><a class="btn or" href="${esc(cxUrl(b.unidade))}">Comprar no site oficial</a><a class="btn wa" href="${esc(wa(`Olá! Vim pelo site e tenho uma dúvida sobre este bolão: ${b.nome||L.nome}, concurso ${b.concurso}, ${b.jogos.map(j=>`${j.quantidade}x${j.dezenas} dezenas`).join(" + ")}, ${brl(b.precoCota)} por cota, unidade ${b.unidade}.`))}">Tirar dúvida no WhatsApp</a><span class="note">Proibido para menores de 18 anos.</span></article>`};
+  const mostrar=()=>{const html=Boloes.abertos(dados,Date.now()).map(card).join("");if(html!==visto){visto=html;$("bolReal").innerHTML=html;$("bolNota").hidden=!html}};
+  fetch("data/boloes.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{dados=d;const dia=Boloes.conferido(d);$("bolNota").textContent=(dia?`Preços conferidos em ${dia} no site oficial das loterias. `:"")+"As cotas podem acabar a qualquer momento: veja as disponíveis no site oficial antes de comprar.";mostrar();setInterval(mostrar,30000);document.addEventListener("visibilitychange",mostrar)}).catch(e=>console.warn("Bolões em destaque indisponíveis:",e));
+}
 /* comparação do bolão */
 {
   const P=LOT.mega.price,C=(n,k)=>{let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return Math.round(r)},c8=C(8,6),tot=50063860;

@@ -9,6 +9,7 @@ Este repositório guarda duas páginas separadas:
 
 - `site/`: o site (página principal, histórico da Mega-Sena e guias).
 - `scripts/atualizar.mjs`: lê a API da CAIXA, valida e atualiza prêmios, resultados e `site/megasena.json`.
+- `site/data/boloes.json`: bolões em destaque. Veja [como editar](docs/boloes.md).
 - `cloudflare/worker.js`: serve o site e repassa à rotina os dados da CAIXA.
 - `.github/workflows/atualizar.yml`: roda o script a cada 2 horas (o GitHub pode atrasar) e só grava quando há novidade. Também dá para rodar na aba **Actions**, em **Run workflow**.
 
