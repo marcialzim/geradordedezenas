@@ -16,7 +16,7 @@ O exemplo abaixo mostra o formato. Os números são fictícios.
       "cotas": 40,
       "precoCota": 56.70,
       "unidade": "13115",
-      "encerra": "2026-12-31T22:00:00-03:00"
+      "encerra": "2027-01-01T09:00:00-03:00"
     }
   ]
 }
@@ -27,7 +27,7 @@ O exemplo abaixo mostra o formato. Os números são fictícios.
 - `jogos`: se o bolão mistura tamanhos, inclua um item para cada um.
 - `precoCota`: preço final da cota, já com a tarifa de 35%. Use ponto, não vírgula.
 - `unidade`: `13115`, `13114` ou `13116`. O botão leva à página dessa unidade no site oficial das loterias.
-- `encerra`: fim das apostas no horário de Brasília. Nessa hora o bolão sai do site sozinho.
+- `encerra`: fim da venda de cotas no site oficial das loterias, no horário de Brasília. Nessa hora o bolão sai do site sozinho. Na Mega da Virada de 2026, as apostas comuns vão até 22h de 31/12, e as cotas de bolão no site oficial, até 9h de 01/01.
 
 As cotas acabaram antes? Apague o bolão da lista.
 
