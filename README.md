@@ -21,6 +21,10 @@ Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualiza
 - Prêmios são arredondados para baixo.
 - O script só mexe em `hero`, `prizes`, `prizesUpdated`, `results` e `resultsUpdated`, dentro do `CONFIG`. O calendário (`semana`, `especial`) e os cartões "Mundo das Loterias" continuam manuais.
 
+## Contagem de visitas
+
+`site/contar.js` avisa cada visita e cada clique em comprar bolão, e `cloudflare/contador.js` soma tudo por dia, sem guardar nada que identifique a pessoa. Os números aparecem em `/painel`, que só abre com o link que tem a chave. Para trocar a chave, veja o começo de `cloudflare/contador.js`.
+
 ## Hospedagem na Cloudflare
 
 A CAIXA recusa servidores de fora do Brasil (HTTP 403), então a rotina do GitHub lê os dados por meio do próprio site, em `/api/caixa/`.
