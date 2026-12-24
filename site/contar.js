@@ -13,14 +13,10 @@
   };
   contar("visita");
 
-  // Botão que só abre a janela de compra conta uma vez; o clique seguinte, dentro da janela, não conta de novo.
-  let jaContou = false;
+  // O endereço #comprar (bio e stories) leva direto à compra, sem clique no site.
+  if (location.hash === "#comprar") contar("clique");
   addEventListener("click", (e) => {
     const a = e.target.closest?.("a,[data-cx]");
-    if (!a) return;
-    const vaiAoSite = /\/bolao-caixa\/|bolao\.html/.test(a.getAttribute("href") ?? "");
-    if (vaiAoSite && jaContou && a.closest("#dlgCx")) jaContou = false;
-    else if (vaiAoSite) contar("clique");
-    else if (a.hasAttribute("data-cx")) { jaContou = true; contar("clique"); }
+    if (a && (a.hasAttribute("data-cx") || /\/bolao-caixa\/|bolao\.html/.test(a.getAttribute("href") ?? ""))) contar("clique");
   }, true);
 })();

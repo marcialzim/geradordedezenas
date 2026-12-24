@@ -34,7 +34,8 @@ h1{font-size:25px;line-height:1.2;margin-bottom:8px}h2{font-size:18px;margin:24p
 <script>
 document.getElementById("de-novo").onclick=()=>location.reload();
 // a espera separa a abertura do toque anterior; sem ela o celular pode abrir o aplicativo
-setTimeout(()=>{location.href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115"},1500);
+// quem volta do site oficial não é mandado para lá de novo
+if(performance.getEntriesByType("navigation")[0]?.type!=="back_forward")setTimeout(()=>{location.href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115"},1200);
 </script>
 </body>
 </html>

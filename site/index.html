@@ -163,7 +163,7 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
 <section id="como"><div class="w">
   <h2>Como comprar sua cota online</h2><p class="sub">Três passos, de qualquer lugar do Brasil, sempre no ambiente oficial das loterias.</p>
   <div class="steps">
-    <div class="card step"><div class="n">1</div><h3>Escolha o bolão</h3><p>Toque em <b>Comprar cota online</b> e escolha: a página de bolões da Loterias Zimmermann (unidade 13115) no site oficial das loterias, com jogos, cotas e preço, ou o nosso WhatsApp, se preferir ajuda para escolher.</p></div>
+    <div class="card step"><div class="n">1</div><h3>Escolha o bolão</h3><p>Toque em <b>Comprar cota online</b> para abrir a página de bolões da Loterias Zimmermann (unidade 13115) no site oficial das loterias, com jogos, cotas e preço. Se preferir ajuda para escolher, chame no nosso WhatsApp.</p></div>
     <div class="card step"><div class="n">2</div><h3>Entre na sua conta e pague</h3><p>Use a sua conta no site oficial das loterias, que é gratuita e exige CPF e 18 anos ou mais. O pagamento é feito no próprio site oficial.</p></div>
     <div class="card step"><div class="n">3</div><h3>Cota registrada no seu CPF</h3><p>O recibo eletrônico da cota fica na sua conta, em seu nome. Se o bolão for premiado, o pagamento segue as regras das loterias federais.</p></div>
   </div>
@@ -652,7 +652,7 @@ dialog form,.dlg{padding:24px}dialog h3{font-size:22px;margin-bottom:4px}
 .err{color:#d23;font-weight:700;font-size:14px;min-height:20px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1b2533;color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:50}
 .toast.on{opacity:1}
-#cxList .btn{justify-content:space-between}
+
 </style>
 <dialog id="dlgCad"><form id="cadForm" method="dialog">
   <button class="x" type="button" data-close aria-label="Fechar">×</button>
@@ -675,7 +675,6 @@ dialog form,.dlg{padding:24px}dialog h3{font-size:22px;margin-bottom:4px}
   <p class="note">"Apagar meus dados" remove o cadastro e os jogos salvos neste aparelho. Para outros pedidos sobre seus dados, chame no WhatsApp (47) 99289-3695.</p>
 </div></dialog>
 <dialog id="dlgDoc"><div class="dlg"><button class="x" type="button" data-close aria-label="Fechar">×</button><h3 id="docT"></h3><div id="docB"></div></div></dialog>
-<dialog id="dlgCx"><div class="dlg"><button class="x" type="button" data-close aria-label="Fechar">×</button><h3>Comprar bolão</h3><p class="note">Veja os bolões da Loterias Zimmermann, unidade 13115, ou escolha sua cota com a nossa equipe no WhatsApp:</p><div id="cxList" style="display:grid;gap:10px"></div><p class="note" style="margin-top:14px">O botão abre a página da nossa lotérica dentro do site oficial das loterias, onde o pagamento é feito com a sua conta, gratuita e com CPF. Proibido para menores de 18 anos. O valor da cota já inclui a tarifa de serviço de 35% e aparece antes do pagamento.</p></div></dialog>
 
 <style>
 #bolBar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:40;width:min(720px,calc(100% - 24px));display:flex;align-items:center;gap:12px;background:#132c52;color:#fff;border:2px solid var(--orange);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #0006}
@@ -709,7 +708,7 @@ h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.01em}
 const CONFIG={
   whatsapp:"5547992893695",            // número do WhatsApp Business (só dígitos, com 55 e DDD)
   caixaBase:"https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/0", // + código da unidade = página no Marketplace
-  caixaUnits:[["13115","Matriz"]],   // todos os botões de compra e o #comprar (link da bio do Instagram) vão para a 13115
+  caixaUnits:[["13115","Matriz"]],   // todos os botões de compra e o #comprar (link da bio do Instagram) abrem direto a 13115
   siteUrl:"https://loteriaszimmermann.com.br",  // endereço do site para os convites (ex.: https://loteriaszimmermann.com.br). Vazio = endereço atual
   leadEndpoint:"",                      // URL que recebe os cadastros (ex.: Google Apps Script). Vazio = só no navegador
   legal:"Loterias Zimmermann – Casa lotérica credenciada – unidades 13115 (matriz), 13114 e 13116 – Gaspar/SC",
@@ -756,9 +755,9 @@ const wa=t=>"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t);
 /* links e textos */
 [["waTop","Olá! Vim pelo site da Loterias Zimmermann e tenho uma dúvida."],["waHelp","Olá! Tenho uma dúvida sobre como comprar um bolão online."],["waList","Olá! Quero receber os bolões da semana."],["waEmp","Olá! Quero organizar um bolão do meu grupo para registrar no balcão."],["waEnd","Olá! Tenho uma dúvida sobre os bolões."]].forEach(([id,t])=>{const e=$(id);if(e)e.href=wa(t)});
 const cxUrl=c=>c==="13115"?"bolao.html":CONFIG.caixaBase+c; // bolao.html evita que o celular abra o aplicativo, que mostra outras lotéricas
-$("cxList").innerHTML=`<a class="btn or big" href="${esc(cxUrl(CONFIG.caixaUnits[0][0]))}"><span>Bolões da nossa lotérica (13115)</span><span aria-hidden="true">→</span></a><a class="btn wa big" href="${esc(wa("Olá! Vim pelo site e quero uma cota de bolão. Quais estão abertos?"))}"><span>Escolher pelo WhatsApp</span><span aria-hidden="true">→</span></a>`;
-/* todo botão de compra abre a escolha entre o site oficial das loterias e o WhatsApp */
-document.addEventListener("click",e=>{const a=e.target.closest("[data-cx]");if(a){e.preventDefault();$("dlgCx").showModal()}});
+/* todo botão de compra e o endereço #comprar abrem direto os bolões da 13115 */
+const irComprar=()=>{location.href=cxUrl(CONFIG.caixaUnits[0][0])};
+document.addEventListener("click",e=>{const a=e.target.closest("[data-cx]");if(a){e.preventDefault();irComprar()}});
 ["cxHero","cxEnd"].forEach(id=>$(id).dataset.cx="1");
 $("legal").textContent=CONFIG.legal;$("legal2").textContent=[CONFIG.cnpj&&"CNPJ "+CONFIG.cnpj,CONFIG.email&&"E-mail: "+CONFIG.email].filter(Boolean).join(" · ");
 const H=CONFIG.hero;$("heroTag").textContent=LOT[H.lot].nome.toUpperCase()+" · PRÊMIO ESTIMADO";$("heroPrize").textContent=H.prize;$("heroDate").textContent=H.date;
@@ -916,9 +915,9 @@ fetch("megasena.json").then(r=>r.json()).then(d=>{DRAWS=d;statRun();drawMundo();
 
 /* ===== 18+ e Mega da Virada ===== */
 if(!store.get("18",false))$("age").hidden=false;
-$("ageYes").onclick=()=>{store.set("18",true);$("age").hidden=true;if(location.hash==="#comprar")$("dlgCx").showModal()};
+$("ageYes").onclick=()=>{store.set("18",true);$("age").hidden=true;if(location.hash==="#comprar")openCx()};
 /* link da bio: #comprar abre a escolha entre site e WhatsApp */
-const openCx=()=>{if(location.hash==="#comprar"&&$("age").hidden&&!$("dlgCx").open)$("dlgCx").showModal()};openCx();addEventListener("hashchange",openCx);
+const openCx=()=>{if(location.hash==="#comprar"&&$("age").hidden){history.replaceState(null,"",location.pathname);irComprar()}};addEventListener("load",openCx);addEventListener("hashchange",openCx);
 $("ageNo").onclick=()=>{$("ageTxt").textContent="Este conteúdo é só para maiores de 18 anos. Volte quando tiver 18 anos ou mais.";$("ageBtns").hidden=true};
 {
   const FIM=Date.parse("2026-12-31T22:00:00-03:00"),SORT=Date.parse("2027-01-01T13:00:00-03:00");
