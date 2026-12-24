@@ -1,0 +1,45 @@
+name: Atualizar resultados
+
+on:
+  schedule:
+    # 10h17 e 22h17 de Brasília (horário em UTC)
+    - cron: "17 13 * * *"
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: atualizar-resultados
+
+jobs:
+  atualizar:
+    # O horário só começa a valer depois que CAIXA_API_BASE for criada (veja o README)
+    if: vars.CAIXA_API_BASE != '' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Buscar na CAIXA e validar
+        id: buscar
+        continue-on-error: true
+        env:
+          # Endereço do site + /api/caixa, tentado antes dos servidores da CAIXA
+          CAIXA_API_BASE: ${{ vars.CAIXA_API_BASE }}
+        run: node scripts/atualizar.mjs
+      - name: Testar
+        run: npm test
+      - name: Gravar mudanças
+        run: |
+          git add site/index.html site/megasena.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza resultados e prêmios"
+          git push
+      - name: Avisar se alguma loteria falhou
+        if: steps.buscar.outcome == 'failure'
+        run: exit 1

@@ -1,0 +1,7 @@
+{
+  "name": "loterias-zimmermann",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  // Só a pasta site/ é publicada
+  "assets": { "directory": "./site" }
+}

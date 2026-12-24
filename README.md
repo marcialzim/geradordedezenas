@@ -1,0 +1,30 @@
+# Loterias Zimmermann
+
+Este repositório guarda duas páginas separadas:
+
+- `index.html`, na raiz: "Dezenas da Sorte", publicada pelo GitHub Pages. O `_config.yml` impede que o resto do repositório seja publicado junto.
+- `site/`: o site da lotérica, publicado pela Cloudflare. O restante deste texto trata dele.
+
+## Arquivos
+
+- `site/`: o site (página principal, histórico da Mega-Sena e guias).
+- `scripts/atualizar.mjs`: lê a API da CAIXA, valida e atualiza prêmios, resultados e `site/megasena.json`.
+- `cloudflare/worker.js`: serve o site e repassa à rotina os dados da CAIXA.
+- `.github/workflows/atualizar.yml`: roda o script todos os dias às 10h17 e às 22h17 de Brasília. Também dá para rodar na aba **Actions**, em **Run workflow**.
+
+Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualizar -- --dry-run`, que não grava nada.
+
+## Regras dos dados
+
+- Só entram dezenas distintas dentro da faixa de cada loteria. O histórico da Mega-Sena nunca fica com lacuna.
+- Se uma loteria falhar, o site mantém o último dado dela, as outras são atualizadas e a execução aparece com erro no GitHub.
+- Prêmios são arredondados para baixo.
+- O script só mexe em `hero`, `prizes`, `prizesUpdated`, `results` e `resultsUpdated`, dentro do `CONFIG`. O calendário (`semana`, `especial`) e os cartões "Mundo das Loterias" continuam manuais.
+
+## Hospedagem na Cloudflare
+
+A CAIXA recusa servidores de fora do Brasil (HTTP 403), então a rotina do GitHub lê os dados por meio do próprio site, em `/api/caixa/`.
+
+1. Em [dash.cloudflare.com](https://dash.cloudflare.com), crie um Worker importando este repositório, com o nome `loterias-zimmermann`. O arquivo `wrangler.jsonc` já traz a configuração, e cada mudança em `main` publica o site de novo.
+2. No GitHub, em **Settings > Secrets and variables > Actions > Variables**, crie `CAIXA_API_BASE` com o valor `https://ENDERECO-DO-SITE/api/caixa`.
+3. Em **Actions > Atualizar resultados**, clique em **Run workflow** e confira se terminou sem erro.

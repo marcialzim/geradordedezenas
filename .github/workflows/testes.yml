@@ -1,0 +1,30 @@
+name: Testes
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+
+  # Mostra se a CAIXA responde aos servidores do GitHub. Não grava nada.
+  api-caixa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/atualizar.mjs --dry-run
+        continue-on-error: true
+        env:
+          CAIXA_API_BASE: ${{ vars.CAIXA_API_BASE }}
