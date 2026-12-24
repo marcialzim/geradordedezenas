@@ -1,7 +1,14 @@
 {
-  "name": "loterias-zimmermann",
+  "name": "geradordedezenas",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-01",
   // Só a pasta site/ é publicada
-  "assets": { "directory": "./site" }
+  "assets": { "directory": "./site" },
+  // A CAIXA só responde a acessos do Brasil: roda o código perto de São Paulo,
+  // mesmo quando quem chama é o GitHub, nos EUA
+  "placement": { "region": "aws:sa-east-1" },
+  "previews": { "placement": { "region": "aws:sa-east-1" } },
+  // A rotina do GitHub usa o endereço workers.dev
+  "workers_dev": true,
+  "preview_urls": false
 }
