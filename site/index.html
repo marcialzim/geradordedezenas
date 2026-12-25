@@ -7,6 +7,11 @@
 <meta name="claude:search" content="Site de vendas de bolões de uma lotérica, com prêmios estimados, resultados, calendário de sorteios e botão para comprar a cota no site oficial das loterias. Traz comparação de quanto o bolão cobre, gerador de dezenas, fechamentos, conferidor, área para salvar os próprios números e conferir no último sorteio e políticas de privacidade e jogo responsável. Parecido com a vitrine online de uma casa lotérica.">
 <meta name="description" content="Bolões oficiais da Loterias Zimmermann, em Gaspar/SC: compre sua cota online no site oficial das loterias, veja prêmios, resultados e o calendário de sorteios. Proibido para menores de 18 anos.">
 <meta property="og:title" content="Loterias Zimmermann | Bolões oficiais em Gaspar/SC">
+<meta property="og:image" content="https://loteriaszimmermann.com.br/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Loterias Zimmermann, 50 anos em Gaspar/SC. Bolões online. Proibido para menores de 18 anos.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="Compre sua cota de bolão online, no site oficial das loterias. Há 50 anos em Gaspar/SC. 18+">
 <meta name="theme-color" content="#005ca9">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,6 +114,7 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
     <span class="pill" id="heroTag">MEGA-SENA · PRÊMIO ESTIMADO</span>
     <div class="prize" id="heroPrize">R$ 1 Bilhão</div>
     <p class="when"><span id="heroDate">Sorteio sexta-feira, 01/01</span><span class="cl" id="heroClose" hidden></span></p>
+    <a class="desde" id="heroDesde" href="#boloes" hidden></a>
     <h1>Bolões oficiais, comprados online em poucos minutos</h1>
     <p class="intro">Escolha um bolão da Loterias Zimmermann, pague no site oficial das loterias e receba a cota registrada no seu nome e CPF.</p>
     <div class="ctas"><a class="btn or big" id="cxHero" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115">Comprar cota online</a><a class="btn ghw big" href="#boloes">Ver bolões da semana</a></div>
@@ -146,10 +152,12 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
 .fine{margin-top:18px;max-width:880px}
 /* quatro cartões: 2 + 2, para não sobrar um sozinho */
 @media(min-width:900px){#bolReal:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}}
+.desde{display:inline-block;margin:0 0 18px;padding:12px 16px;border-radius:12px;background:#fff;color:#0a3d73;font-weight:700;font-size:17px;line-height:1.3;text-decoration:none}.desde[hidden]{display:none}.desde b{font-size:21px;white-space:nowrap}
+.bk.real .so{margin:10px 0 4px;font-size:15px;line-height:1.45}
 #bolReal:empty{display:none}#bolReal{margin-bottom:16px}#bolNota{margin:0 0 24px}
 </style>
 <section id="boloes"><div class="w">
-  <div class="sh"><div><h2>Bolões da semana</h2><p class="sub">Prêmios estimados para os próximos sorteios. <span class="note" id="prizeStamp"></span></p></div><a class="btn or" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115" data-cx="1">Ver todas as cotas</a></div>
+  <div class="sh"><div><h2 id="bolTit">Bolões da semana</h2><p class="sub">Prêmios estimados para os próximos sorteios. <span class="note" id="prizeStamp"></span></p></div><a class="btn or" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115" data-cx="1">Ver todas as cotas</a></div>
   <div class="grid3" id="bolReal"></div>
   <p class="note fine" id="bolNota" hidden></p>
   <div class="grid3" id="bolGrid"></div>
@@ -793,8 +801,14 @@ $("resGrid").innerHTML=CONFIG.results.map(r=>{const c=LOT[r.lot].c;return `<div 
 {
   let dados=null,visto="";
   const quando=s=>{const[d,h]=s.split("T"),[,m,dia]=d.split("-");return `${dia}/${m} às ${h.slice(0,5).replace(/^0/,"").replace(":00","h").replace(":","h")}`};
-  const card=b=>{const L=LOT[b.loteria];return `<article class="card bk real" style="--c:${L.c}"><div class="hd"><span class="tag">BOLÃO · ${esc((b.nome||L.nome).toUpperCase())}</span><span class="dt">Concurso ${b.concurso}</span></div><strong>${esc(brl(b.precoCota))} <span class="note">por cota</span></strong><span class="note">já com a tarifa de serviço de 35%</span><div class="row"><span>Jogos</span><b>${b.jogos.map(j=>`${j.quantidade} ${j.quantidade===1?"jogo":"jogos"} de ${j.dezenas} dezenas`).join("<br>")}</b></div><div class="row"><span>Cotas</span><b>${b.cotas} por bolão</b></div><div class="row"><span>Cotas à venda até</span><b>${quando(b.encerra)}</b></div><div class="row"><span>Unidade</span><b>${esc(b.unidade)}</b></div><a class="btn or" href="${esc(cxUrl(b.unidade))}">Comprar no site oficial</a><a class="btn wa" href="${esc(wa(`Olá! Vim pelo site e tenho uma dúvida sobre este bolão: ${b.nome||L.nome}, concurso ${b.concurso}, ${b.jogos.map(j=>`${j.quantidade}x${j.dezenas} dezenas`).join(" + ")}, ${brl(b.precoCota)} por cota, unidade ${b.unidade}.`))}">Tirar dúvida no WhatsApp</a><span class="note">Proibido para menores de 18 anos.</span></article>`};
-  const mostrar=()=>{const html=Boloes.abertos(dados,Date.now()).map(card).join("");if(html!==visto){visto=html;$("bolReal").innerHTML=html;$("bolNota").hidden=!html}};
+  const jogosTxt=b=>b.jogos.map(j=>`${j.quantidade} ${j.quantidade===1?"jogo":"jogos"} de ${j.dezenas} dezenas`).join(" + ");
+  /* preço das mesmas apostas feitas por uma pessoa só, sem tarifa */
+  const sozinho=b=>{const L=LOT[b.loteria],n=b.jogos.reduce((t,j)=>t+j.quantidade*comb(j.dezenas,L.k),0),um=b.jogos.reduce((t,j)=>t+j.quantidade,0)===1;return `${um?"Este jogo, feito":"Estes jogos, feitos"} por uma pessoa só: <b>${esc(brl(n*L.price))}</b>. No bolão, você paga uma cota, e o prêmio é dividido entre as cotas.`};
+  const convite=b=>"https://wa.me/?text="+encodeURIComponent(`Olha este bolão da ${b.nome||LOT[b.loteria].nome} na Loterias Zimmermann, de Gaspar: ${jogosTxt(b)}, ${brl(b.precoCota)} por cota, enquanto houver cotas.\n${CONFIG.siteUrl}/#boloes\nJogue com responsabilidade · Proibido para menores de 18 anos`);
+  const card=b=>{const L=LOT[b.loteria];return `<article class="card bk real" style="--c:${L.c}"><div class="hd"><span class="tag">BOLÃO · ${esc((b.nome||L.nome).toUpperCase())}</span><span class="dt">Concurso ${b.concurso}</span></div><strong>${esc(brl(b.precoCota))} <span class="note">por cota</span></strong><span class="note">já com a tarifa de serviço de 35%</span><div class="row"><span>Jogos</span><b>${b.jogos.map(j=>`${j.quantidade} ${j.quantidade===1?"jogo":"jogos"} de ${j.dezenas} dezenas`).join("<br>")}</b></div><div class="row"><span>Cotas</span><b>${b.cotas} por bolão</b></div><div class="row"><span>Cotas à venda até</span><b>${quando(b.encerra)}</b></div><div class="row"><span>Unidade</span><b>${esc(b.unidade)}</b></div><p class="so">${sozinho(b)}</p><a class="btn or" href="${esc(cxUrl(b.unidade))}">Comprar no site oficial</a><a class="btn wa" href="${esc(wa(`Olá! Vim pelo site e tenho uma dúvida sobre este bolão: ${b.nome||L.nome}, concurso ${b.concurso}, ${b.jogos.map(j=>`${j.quantidade}x${j.dezenas} dezenas`).join(" + ")}, ${brl(b.precoCota)} por cota, unidade ${b.unidade}.`))}">Tirar dúvida no WhatsApp</a><a class="btn gh" target="_blank" rel="noopener" href="${esc(convite(b))}">Mandar para um amigo</a><span class="note">Proibido para menores de 18 anos.</span></article>`};
+  const mostrar=()=>{const l=Boloes.abertos(dados,Date.now()),html=l.map(card).join("");if(html===visto)return;visto=html;$("bolReal").innerHTML=html;$("bolNota").hidden=!html;
+    const vir=l.length&&l.every(b=>/virada/i.test(b.nome||"")),d=$("heroDesde");$("bolTit").textContent=vir?"Bolões da Mega da Virada":"Bolões da semana";
+    d.hidden=!l.length;if(l.length)d.innerHTML=`Bolões${vir?" da Virada":""} a partir de <b>${esc(brl(Math.min(...l.map(b=>b.precoCota))))}</b> por cota`};
   fetch("data/boloes.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{dados=d;const dia=Boloes.conferido(d);$("bolNota").textContent=(dia?`Preços conferidos em ${dia} no site oficial das loterias. `:"")+"As cotas podem acabar a qualquer momento: veja as disponíveis no site oficial antes de comprar.";mostrar();setInterval(mostrar,30000);document.addEventListener("visibilitychange",mostrar)}).catch(e=>console.warn("Bolões em destaque indisponíveis:",e));
 }
 /* comparação do bolão */
