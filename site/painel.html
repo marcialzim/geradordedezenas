@@ -35,11 +35,12 @@ th{font-size:13px;color:var(--mute);vertical-align:bottom}th:first-child,td:firs
   <div class="nums">
     <div><span>Entraram no site</span><b id="pessoas"></b><small id="visitas"></small></div>
     <div><span>Clicaram em comprar</span><b id="clicaram"></b><small id="cliques"></small></div>
+    <div><span>Vieram pelos stories</span><b id="dosStories"></b><small id="stories"></small></div>
   </div>
   <p id="taxa"></p>
   <p class="note">Cada aparelho conta uma vez por dia. Quem volta em outro dia conta de novo na soma do período. O clique mostra interesse: a compra termina no site oficial das loterias e não aparece aqui.</p>
   <h2>Dia a dia</h2>
-  <div class="scroll"><table><thead><tr><th>Dia</th><th>Entraram</th><th>Clicaram em comprar</th></tr></thead><tbody id="dias"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Dia</th><th>Entraram</th><th>Clicaram em comprar</th><th>Vieram pelos stories</th></tr></thead><tbody id="dias"></tbody></table></div>
 </div>
 </main>
 <script>
@@ -62,8 +63,10 @@ const mostrar = () => {
   $("visitas").textContent = plural(soma("visitas"), "página aberta", "páginas abertas");
   $("clicaram").textContent = n(clicaram);
   $("cliques").textContent = plural(soma("cliques"), "clique no total", "cliques no total");
+  $("dosStories").textContent = n(soma("dos_stories"));
+  $("stories").textContent = plural(soma("stories"), "toque no total", "toques no total");
   $("taxa").textContent = pessoas ? `De cada 100 que entraram, ${n(Math.round(100 * clicaram / pessoas))} clicaram em comprar.` : "Ninguém entrou neste período ainda.";
-  $("dias").innerHTML = dias.map((d) => `<tr><td>${d.dia.split("-").reverse().join("/")}</td><td>${n(d.pessoas)}</td><td>${n(d.clicaram)}</td></tr>`).join("");
+  $("dias").innerHTML = dias.map((d) => `<tr><td>${d.dia.split("-").reverse().join("/")}</td><td>${n(d.pessoas)}</td><td>${n(d.clicaram)}</td><td>${n(d.dos_stories)}</td></tr>`).join("");
   for (const b of $("per").children) b.setAttribute("aria-pressed", +b.dataset.n === periodo);
 };
 $("per").addEventListener("click", (e) => { if (e.target.dataset.n) { periodo = +e.target.dataset.n; mostrar(); } });
