@@ -40,9 +40,15 @@
     d.id = "avisoApp";
     d.style.cssText = "border:0;border-radius:18px;padding:22px;max-width:min(420px,calc(100vw - 32px));box-sizing:border-box;background:#fff;color:#1b2533;font-size:17px;line-height:1.5";
     d.innerHTML = `<b style="font-size:21px;line-height:1.25;display:block;margin-bottom:8px">O aplicativo abriu com erro?</b>Compre pelo navegador: toque e <b>segure</b> o botão laranja e escolha <b>Abrir em nova ${android ? "guia" : "aba"}</b>.
-<a style="${b}background:#f39200;color:#1d1200">Ver os bolões</a><a href="https://wa.me/5547992893695?text=${encodeURIComponent("Olá! Tentei comprar um bolão pelo site e o aplicativo deu erro. Podem me ajudar?")}" style="${b}background:#25d366;color:#06331a">Pedir ajuda no WhatsApp</a><button type="button" style="${b}background:#e6eaf0;color:#1b2533">Fechar</button>`;
+<a style="${b}background:#f39200;color:#1d1200">Ver os bolões</a><button type="button" style="${b}background:#005ca9;color:#fff">Copiar o link</button><a href="https://wa.me/5547992893695?text=${encodeURIComponent("Olá! Tentei comprar um bolão pelo site e o aplicativo deu erro. Podem me ajudar?")}" style="${b}background:#25d366;color:#06331a">Pedir ajuda no WhatsApp</a><button type="button" style="${b}background:#e6eaf0;color:#1b2533">Fechar</button>`;
     d.querySelector("a").href = url;
-    d.querySelector("button").onclick = () => d.remove();
+    const [copiar, fechar] = d.querySelectorAll("button");
+    // Endereço colado na barra do navegador abre a página web, não o aplicativo
+    copiar.onclick = async () => {
+      try { await navigator.clipboard.writeText(url); copiar.textContent = "Copiado! Cole na barra de endereço"; }
+      catch { prompt("Copie o link e cole na barra de endereço:", url); }
+    };
+    fechar.onclick = () => d.remove();
     document.body.append(d);
     d.showModal();
   };
