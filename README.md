@@ -25,7 +25,7 @@ Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualiza
 
 ## Contagem de visitas
 
-`site/contar.js` avisa cada visita e cada clique em comprar bolão, e `cloudflare/contador.js` soma tudo por dia, sem guardar nada que identifique a pessoa. Os números aparecem em `/painel`, que só abre com o link que tem a chave. Para trocar a chave, veja o começo de `cloudflare/contador.js`.
+`site/contar.js` avisa cada visita, cada clique em comprar bolão e quem chegou pelos stories (link `https://loteriaszimmermann.com.br/?de=story#comprar`), e `cloudflare/contador.js` soma tudo por dia, sem guardar nada que identifique a pessoa. Os números aparecem em `/painel`, que só abre com o link que tem a chave. Para trocar a chave, veja o começo de `cloudflare/contador.js`.
 
 ## Hospedagem na Cloudflare
 

@@ -1,4 +1,4 @@
-/* Conta visitas e cliques em comprar bolão. Só envia "visita" ou "clique" e se é a primeira vez do dia
+/* Conta visitas e cliques em comprar bolão. Só envia "visita", "clique" ou "story" e se é a primeira vez do dia
    neste aparelho; nada que identifique a pessoa. Os números aparecem em /painel. */
 (() => {
   if (navigator.webdriver) return; // robôs
@@ -12,6 +12,9 @@
     navigator.sendBeacon?.("/api/contar", tipo + " " + primeira);
   };
   contar("visita");
+
+  // Link dos stories: /?de=story#comprar. A compra continua igual; a marca só separa a contagem.
+  if (new URLSearchParams(location.search).get("de") === "story") contar("story");
 
   // O endereço #comprar (bio e stories) leva direto à compra, sem clique no site.
   if (location.hash === "#comprar") contar("clique");

@@ -5,7 +5,7 @@
 // Para trocar: gere uma chave longa e aleatória e ponha aqui o SHA-256 dela.
 export const CHAVE_SHA256 = "85c0800d975f0ce76e3b05c951cf039cb40f7c3987acbdd5be23131f2b118951";
 
-const EVENTO = /^(visita|clique) ([01])$/;
+const EVENTO = /^(visita|clique|story) ([01])$/;
 const hoje = () => new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }); // AAAA-MM-DD
 
 export class Contador {
@@ -17,12 +17,16 @@ export class Contador {
       pessoas INTEGER NOT NULL DEFAULT 0,
       cliques INTEGER NOT NULL DEFAULT 0,
       clicaram INTEGER NOT NULL DEFAULT 0)`);
+    // Colunas criadas depois da primeira versão: quem já tem a tabela ganha as que faltam, com zero.
+    const tem = this.sql.exec("PRAGMA table_info(dias)").toArray().map((c) => c.name);
+    for (const c of ["stories", "dos_stories"])
+      if (!tem.includes(c)) this.sql.exec(`ALTER TABLE dias ADD COLUMN ${c} INTEGER NOT NULL DEFAULT 0`);
   }
 
   async fetch(req) {
     if (req.method === "POST") {
       const [, tipo, primeira] = EVENTO.exec(await req.text());
-      const [total, unicos] = tipo === "visita" ? ["visitas", "pessoas"] : ["cliques", "clicaram"];
+      const [total, unicos] = { visita: ["visitas", "pessoas"], clique: ["cliques", "clicaram"], story: ["stories", "dos_stories"] }[tipo];
       this.sql.exec(
         `INSERT INTO dias (dia, ${total}, ${unicos}) VALUES (?, 1, ?)
          ON CONFLICT (dia) DO UPDATE SET ${total} = ${total} + 1, ${unicos} = ${unicos} + excluded.${unicos}`,
@@ -35,7 +39,7 @@ export class Contador {
 
 const contador = (env) => env.CONTADOR.get(env.CONTADOR.idFromName("site"));
 
-// POST /api/contar: chamado por site/contar.js, com o texto "visita 1" ou "clique 0"
+// POST /api/contar: chamado por site/contar.js, com o texto "visita 1", "clique 0" ou "story 1"
 // (1 = primeira vez deste aparelho no dia).
 export async function contar(req, env) {
   if (req.method !== "POST") return new Response(null, { status: 405, headers: { allow: "POST" } });
