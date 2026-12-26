@@ -1,3 +1,24 @@
+/* Botões gerais de compra (data-alterna): um clique abre a 13115, o seguinte a 13114, e assim por diante.
+   A primeira vez no aparelho é sorteada, para as duas unidades receberem clientes por igual.
+   Links de um bolão ou de uma unidade específica não levam data-alterna: o bolão só existe na unidade dele. */
+(() => {
+  const UNIDADES = ["13115", "13114"], CHAVE = "lz_unidade";
+  let vez = Math.random() < 0.5 ? 0 : 1;
+  const ler = () => { try { const i = UNIDADES.indexOf(localStorage.getItem(CHAVE)); if (i >= 0) vez = i; } catch {} };
+  const alvo = (e) => e.target.closest?.("a[data-alterna]");
+  const apontar = (a) => { ler(); a.href = a.href.replace(/\d+$/, "0" + UNIDADES[vez]); };
+
+  // Já ao encostar, para valer também ao segurar o botão e abrir em nova aba.
+  addEventListener("pointerdown", (e) => { const a = alvo(e); if (a) apontar(a); }, true);
+  addEventListener("click", (e) => {
+    const a = alvo(e);
+    if (!a) return;
+    apontar(a);
+    vez = 1 - vez;
+    try { localStorage.setItem(CHAVE, UNIDADES[vez]); } catch {}
+  }, true);
+})();
+
 /* Compra no celular sem cair no aplicativo oficial.
    O site oficial liga o aplicativo dele a todas as suas páginas (/.well-known/apple-app-site-association e assetlinks.json,
    lidos em 24/12/2026): no iPhone e no Android, tocar em qualquer link de lá abre o aplicativo, se estiver instalado.
