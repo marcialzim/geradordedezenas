@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Painel de visitas | Loterias Zimmermann</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1622);--soft:light-dark(#f2f4f7,#16243a);--ink:light-dark(#1b2533,#e8edf3);--mute:light-dark(#566275,#a9b4c3);--line:light-dark(#dfe3ea,#26364d);--blue:#005ca9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:22px 16px 48px}
+h1{font-size:24px;margin:0 0 16px}h2{font-size:19px;margin:32px 0 6px}
+.per{display:flex;gap:6px;margin-bottom:14px}
+.per button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer}
+.per button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nums div{background:var(--soft);border-radius:14px;padding:16px}
+.nums b{display:block;font-size:40px;line-height:1.1}
+.nums small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.note{color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+th{font-size:13px;color:var(--mute);vertical-align:bottom}th:first-child,td:first-child{text-align:left}
+</style>
+</head>
+<body>
+<main>
+<h1>Visitas e cliques em comprar</h1>
+<p id="aviso" role="status">Carregando…</p>
+<div id="painel" hidden>
+  <div class="per" id="per"><button type="button" data-n="1">Hoje</button><button type="button" data-n="7">7 dias</button><button type="button" data-n="30">30 dias</button><button type="button" data-n="0">Tudo</button></div>
+  <div class="nums">
+    <div><span>Entraram no site</span><b id="pessoas"></b><small id="visitas"></small></div>
+    <div><span>Clicaram em comprar</span><b id="clicaram"></b><small id="cliques"></small></div>
+    <div><span>Vieram pelos stories</span><b id="dosStories"></b><small id="stories"></small></div>
+  </div>
+  <p id="taxa"></p>
+  <p class="note">Cada aparelho conta uma vez por dia. Quem volta em outro dia conta de novo na soma do período. O clique mostra interesse: a compra termina no site oficial das loterias e não aparece aqui.</p>
+  <h2>Dia a dia</h2>
+  <div class="scroll"><table><thead><tr><th>Dia</th><th>Entraram</th><th>Clicaram em comprar</th><th>Vieram pelos stories</th></tr></thead><tbody id="dias"></tbody></table></div>
+</div>
+</main>
+<script>
+{
+const $ = (i) => document.getElementById(i), n = (x) => x.toLocaleString("pt-BR");
+const plural = (x, um, varios) => n(x) + " " + (x === 1 ? um : varios);
+// A chave vem no link (depois do #) e fica guardada neste aparelho.
+let chave = location.hash.slice(1);
+try { if (chave) localStorage.setItem("lz_painel", chave); else chave = localStorage.getItem("lz_painel") ?? ""; } catch {}
+let dados, periodo = 1;
+
+const mostrar = () => {
+  const ini = new Date(dados.hoje + "T00:00:00Z");
+  ini.setUTCDate(ini.getUTCDate() - periodo + 1);
+  const de = periodo ? ini.toISOString().slice(0, 10) : "";
+  const dias = dados.dias.filter((d) => d.dia >= de);
+  const soma = (c) => dias.reduce((t, d) => t + d[c], 0);
+  const pessoas = soma("pessoas"), clicaram = soma("clicaram");
+  $("pessoas").textContent = n(pessoas);
+  $("visitas").textContent = plural(soma("visitas"), "página aberta", "páginas abertas");
+  $("clicaram").textContent = n(clicaram);
+  $("cliques").textContent = plural(soma("cliques"), "clique no total", "cliques no total");
+  $("dosStories").textContent = n(soma("dos_stories"));
+  $("stories").textContent = plural(soma("stories"), "toque no total", "toques no total");
+  $("taxa").textContent = pessoas ? `De cada 100 que entraram, ${n(Math.round(100 * clicaram / pessoas))} clicaram em comprar.` : "Ninguém entrou neste período ainda.";
+  $("dias").innerHTML = dias.map((d) => `<tr><td>${d.dia.split("-").reverse().join("/")}</td><td>${n(d.pessoas)}</td><td>${n(d.clicaram)}</td><td>${n(d.dos_stories)}</td></tr>`).join("");
+  for (const b of $("per").children) b.setAttribute("aria-pressed", +b.dataset.n === periodo);
+};
+$("per").addEventListener("click", (e) => { if (e.target.dataset.n) { periodo = +e.target.dataset.n; mostrar(); } });
+
+const carregar = async () => {
+  try {
+    const r = await fetch("/api/numeros", { headers: { authorization: "Bearer " + chave } });
+    if (r.status === 401) { $("painel").hidden = true; $("aviso").hidden = false; $("aviso").textContent = "Abra o painel pelo link completo que você recebeu."; return; }
+    if (!r.ok) throw new Error(r.status);
+    dados = await r.json();
+    $("aviso").hidden = true; $("painel").hidden = false; mostrar();
+  } catch {
+    $("aviso").hidden = false; $("aviso").textContent = "Não deu para carregar os números agora. Tente de novo em alguns minutos.";
+  }
+};
+carregar();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) carregar(); });
+}
+</script>
+</body>
+</html>
