@@ -11,6 +11,7 @@ Este repositório guarda duas páginas separadas:
 - `scripts/atualizar.mjs`: lê a API da CAIXA, valida e atualiza prêmios, resultados e `site/megasena.json`.
 - `site/data/boloes.json`: bolões em destaque. Veja [como editar](docs/boloes.md).
 - `cloudflare/worker.js`: serve o site e repassa à rotina os dados da CAIXA.
+- `cadastros/`: recebe os cadastros do site numa planilha do Google ([como configurar](cadastros/LEIA-ME.md)).
 - `.github/workflows/atualizar.yml`: roda o script a cada 2 horas (o GitHub pode atrasar) e só grava quando há novidade. Também dá para rodar na aba **Actions**, em **Run workflow**.
 
 Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualizar -- --dry-run`, que não grava nada.
