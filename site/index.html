@@ -753,7 +753,9 @@ const CONFIG={
     {lot:"dupla",conc:"3048 · 23/12/2026",n:[13,32,35,36,38,48],n2:[18,21,25,28,39,44],msg:"Acumulou!"}],
   // Bolões em destaque (opcional). Só inclua bolões reais, abertos no site oficial das loterias. Vazio = mostra só os cartões de cada loteria.
   // A lista fica em data/boloes.json (veja docs/boloes.md).
-  units:[["Matriz · unidade 13115","Rua Coronel Aristiliano Ramos, 521 · Centro · Gaspar/SC · CEP 89110-064 · CNPJ 03.419.190/0001-74","Seg a sex 8h30–17h30 · Sáb 8h30–12h"]]
+  units:[["Matriz · unidade 13115","Rua Coronel Aristiliano Ramos, 521 · Centro · Gaspar/SC · CEP 89110-064 · CNPJ 03.419.190/0001-74","Seg a sex 8h30–17h30 · Sáb 8h30–12h"]],
+  // Aviso de horário especial junto do horário; some sozinho na data de "ate"
+  avisoHorario:{texto:"31/12: aberta até 13h · 01/01: fechada",ate:"2027-01-02T00:00:00-03:00"}
 };
 /* ===== fim da configuração ===== */
 
@@ -827,7 +829,7 @@ $("resGrid").innerHTML=CONFIG.results.map(r=>{const c=LOT[r.lot].c;return `<div 
   $("cota").innerHTML=[["Sua cota, com 40 cotas no bolão",brl(parte+tar),1],["Parte da aposta",brl(parte)],["Tarifa de serviço (35%)",brl(tar)],["Chance da sena do bolão","1 em "+Math.round(tot/(10*c8)).toLocaleString("pt-BR")]].map(([a,b,h])=>`<div class="${h?"hl":""}"><b>${b}</b><span>${a}</span></div>`).join("");
 }
 const fill=s=>s&&!/a preencher/i.test(s);
-$("units").innerHTML=CONFIG.units.map(([a,b,c],i)=>{b=fill(b)?b:"Gaspar/SC";c=fill(c)?c:"";const code=(CONFIG.caixaUnits[i]||[])[0];return `<div class="card"><h3>${code?esc(a).replace(code,`<a class="ul" href="${esc(cxUrl(code))}">${esc(code)}</a>`):esc(a)}</h3><p>${esc(b)}</p>${c?`<p>${esc(c)}</p>`:""}${code?`<p><a class="ul" href="${esc(cxUrl(code))}">Bolões desta unidade no site oficial →</a></p>`:""}</div>`}).join("");
+$("units").innerHTML=CONFIG.units.map(([a,b,c],i)=>{b=fill(b)?b:"Gaspar/SC";c=fill(c)?c:"";const code=(CONFIG.caixaUnits[i]||[])[0];return `<div class="card"><h3>${code?esc(a).replace(code,`<a class="ul" href="${esc(cxUrl(code))}">${esc(code)}</a>`):esc(a)}</h3><p>${esc(b)}</p>${c?`<p>${esc(c)}</p>`:""}${Date.now()<Date.parse(CONFIG.avisoHorario.ate)?`<p><b>${esc(CONFIG.avisoHorario.texto)}</b></p>`:""}${code?`<p><a class="ul" href="${esc(cxUrl(code))}">Bolões desta unidade no site oficial →</a></p>`:""}</div>`}).join("");
 
 /* ===== envio dos cadastros à lotérica =====
    Só vai quem autorizou mensagens. Cada cadastro fica na fila deste aparelho até a planilha
