@@ -723,7 +723,7 @@ h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.01em}
 const CONFIG={
   whatsapp:"5547992893695",            // número do WhatsApp Business (só dígitos, com 55 e DDD)
   caixaBase:"https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/0", // + código da unidade = página no Marketplace
-  caixaUnits:[["13115","Matriz"]],   // o #comprar (link da bio e dos stories) abre direto a 13115; os botões gerais alternam 13115 e 13114 (comprar.js)
+  caixaUnits:[["13115","Matriz"]],   // os botões gerais e o #comprar (link da bio e dos stories) alternam 13115 e 13114 (comprar.js)
   siteUrl:"https://loteriaszimmermann.com.br",  // endereço do site para os convites (ex.: https://loteriaszimmermann.com.br). Vazio = endereço atual
   leadEndpoint:"https://script.google.com/macros/s/AKfycbx7A2J9eF0wGSKJjlxkdB99ORokHB0oQy584O0iMSC8WzlPBIOKdc6t4T74UaFmqWJHFQ/exec", // URL do Google Apps Script que recebe os cadastros (veja cadastros/LEIA-ME.md). Vazio = só no navegador
   legal:"Loterias Zimmermann – Casa lotérica credenciada – unidades 13115 (matriz), 13114 e 13116 – Gaspar/SC",
@@ -769,8 +769,8 @@ const wa=t=>"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t);
 /* links e textos */
 [["waTop","Olá! Vim pelo site da Loterias Zimmermann e tenho uma dúvida."],["waHelp","Olá! Tenho uma dúvida sobre como comprar um bolão online."],["waList","Olá! Quero receber os bolões da semana."],["waEmp","Olá! Quero organizar um bolão do meu grupo para registrar no balcão."],["waEnd","Olá! Tenho uma dúvida sobre os bolões."]].forEach(([id,t])=>{const e=$(id);if(e)e.href=wa(t)});
 const cxUrl=c=>CONFIG.caixaBase+c;
-/* o endereço #comprar abre sempre a 13115, a unidade anunciada nas postagens; os botões com data-alterna alternam (comprar.js) */
-const irComprar=()=>{abrirCompra(cxUrl(CONFIG.caixaUnits[0][0]))};
+/* o endereço #comprar e os botões com data-alterna alternam entre a 13115 e a 13114 (comprar.js) */
+const irComprar=()=>{abrirCompra(alternarCompra(cxUrl(CONFIG.caixaUnits[0][0])))};
 ["cxHero","cxEnd"].forEach(id=>$(id).dataset.cx="1");
 $("legal").textContent=CONFIG.legal;$("legal2").textContent=[CONFIG.cnpj&&"CNPJ "+CONFIG.cnpj,CONFIG.email&&"E-mail: "+CONFIG.email].filter(Boolean).join(" · ");
 const H=CONFIG.hero;$("heroTag").textContent=LOT[H.lot].nome.toUpperCase()+" · PRÊMIO ESTIMADO";$("heroPrize").textContent=H.prize;$("heroDate").textContent=H.date;

@@ -1,4 +1,4 @@
-/* Botões gerais de compra (data-alterna): um clique abre a 13115, o seguinte a 13114, e assim por diante.
+/* Botões gerais de compra (data-alterna) e o endereço #comprar (bio e stories): um clique abre a 13115, o seguinte a 13114, e assim por diante.
    A primeira vez no aparelho é sorteada, para as duas unidades receberem clientes por igual.
    Links de um bolão ou de uma unidade específica não levam data-alterna: o bolão só existe na unidade dele. */
 (() => {
@@ -6,7 +6,12 @@
   let vez = Math.random() < 0.5 ? 0 : 1;
   const ler = () => { try { const i = UNIDADES.indexOf(localStorage.getItem(CHAVE)); if (i >= 0) vez = i; } catch {} };
   const alvo = (e) => e.target.closest?.("a[data-alterna]");
-  const apontar = (a) => { ler(); a.href = a.href.replace(/\d+$/, "0" + UNIDADES[vez]); };
+  const trocar = (url) => { ler(); return url.replace(/\d+$/, "0" + UNIDADES[vez]); };
+  const passar = () => { vez = 1 - vez; try { localStorage.setItem(CHAVE, UNIDADES[vez]); } catch {} };
+  const apontar = (a) => { a.href = trocar(a.href); };
+
+  /** Endereço da unidade da vez, já passando a vez à outra; usado pelo endereço #comprar. */
+  globalThis.alternarCompra = (url) => { const u = trocar(url); passar(); return u; };
 
   // Já ao encostar, para valer também ao segurar o botão e abrir em nova aba.
   addEventListener("pointerdown", (e) => { const a = alvo(e); if (a) apontar(a); }, true);
@@ -14,8 +19,7 @@
     const a = alvo(e);
     if (!a) return;
     apontar(a);
-    vez = 1 - vez;
-    try { localStorage.setItem(CHAVE, UNIDADES[vez]); } catch {}
+    passar();
   }, true);
 })();
 
