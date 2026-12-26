@@ -103,7 +103,7 @@ test("Apagar meus dados também tira o cadastro da fila", async () => {
 test("a Política de privacidade acompanha o destino configurado", async () => {
   const ler = async () => { const pg = await abrir(); await pg.click('footer [data-doc="priv"]'); return pg.textContent("#docB"); };
   const com = await ler();
-  assert.match(com, /planilha do Google/); assert.match(com, /fora do Brasil/); assert.match(com, /23 de dezembro de 2026/);
+  assert.match(com, /planilha do Google/); assert.match(com, /fora do Brasil/); assert.match(com, /26 de dezembro de 2026/);
   comEndereco = false;
   const sem = await ler(); comEndereco = true;
   assert.match(sem, /não são enviados à lotérica/); assert.doesNotMatch(sem, /planilha do Google/);

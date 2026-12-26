@@ -725,7 +725,7 @@ const CONFIG={
   caixaBase:"https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/0", // + código da unidade = página no Marketplace
   caixaUnits:[["13115","Matriz"]],   // todos os botões de compra e o #comprar (link da bio do Instagram) abrem direto a 13115
   siteUrl:"https://loteriaszimmermann.com.br",  // endereço do site para os convites (ex.: https://loteriaszimmermann.com.br). Vazio = endereço atual
-  leadEndpoint:"",                      // URL do Google Apps Script que recebe os cadastros (veja cadastros/LEIA-ME.md). Vazio = só no navegador
+  leadEndpoint:"https://script.google.com/macros/s/AKfycbx7A2J9eF0wGSKJjlxkdB99ORokHB0oQy584O0iMSC8WzlPBIOKdc6t4T74UaFmqWJHFQ/exec", // URL do Google Apps Script que recebe os cadastros (veja cadastros/LEIA-ME.md). Vazio = só no navegador
   legal:"Loterias Zimmermann – Casa lotérica credenciada – unidades 13115 (matriz), 13114 e 13116 – Gaspar/SC",
   cnpj:"03.419.190/0001-74",            // CNPJ da lotérica (aparece no rodapé quando preenchido)
   email:"",                             // e-mail de atendimento e de pedidos sobre dados pessoais (LGPD), se houver
@@ -825,7 +825,7 @@ $("units").innerHTML=CONFIG.units.map(([a,b,c],i)=>{b=fill(b)?b:"Gaspar/SC";c=fi
 /* ===== envio dos cadastros à lotérica =====
    Só vai quem autorizou mensagens. Cada cadastro fica na fila deste aparelho até a planilha
    confirmar que gravou; sem confirmação, o site tenta de novo mais tarde. */
-const VERSAO_POLITICA=CONFIG.leadEndpoint?"23/12/2026":"dez/2026";
+const VERSAO_POLITICA=CONFIG.leadEndpoint?"26/12/2026":"dez/2026";
 let filaMemoria=null,enviando=false; // filaMemoria só é usada quando o navegador não deixa guardar dados
 const novoId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
 const lerFila=()=>filaMemoria||store.get("fila",[]);
@@ -1222,7 +1222,7 @@ CONFIG.leadEndpoint?"O cadastro e os jogos salvos ficam guardados no armazenamen
 "# Segurança",
 "Adotamos medidas razoáveis para proteger os dados. Nunca pedimos senhas, códigos ou dados de cartão por mensagem.",
 "# Alterações",
-"Esta política pode mudar; a versão em vigor é sempre a publicada aqui. Versão de "+(CONFIG.leadEndpoint?"23 de dezembro de 2026.":"dezembro de 2026.")]],
+"Esta política pode mudar; a versão em vigor é sempre a publicada aqui. Versão de "+(CONFIG.leadEndpoint?"26 de dezembro de 2026.":"dezembro de 2026.")]],
 resp:()=>["Jogo responsável",[
 "Loteria é diversão, não investimento nem fonte de renda. Nenhuma técnica garante prêmio: gerador, fechamentos e estatísticas não mudam a chance de cada jogo.",
 "# Dicas",
