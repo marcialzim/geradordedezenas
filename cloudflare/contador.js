@@ -5,7 +5,10 @@
 // Para trocar: gere uma chave longa e aleatória e ponha aqui o SHA-256 dela.
 export const CHAVE_SHA256 = "85c0800d975f0ce76e3b05c951cf039cb40f7c3987acbdd5be23131f2b118951";
 
-const EVENTO = /^(visita|clique|story|google|insta|clique_insta) ([01])$/;
+const REDES = "instagram|facebook|whatsapp|google|tiktok|youtube|x|outros|direto";
+const EVENTO = new RegExp(`^(visita|clique|story|google|insta|clique_insta|(rede|clique_rede):(${REDES})) ([01])$`);
+// Avisos da versão anterior de site/contar.js, que ainda pode estar guardada no navegador de alguém
+const ANTIGOS = { google: ["rede", "google"], insta: ["rede", "instagram"], clique_insta: ["clique_rede", "instagram"] };
 const hoje = () => new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }); // AAAA-MM-DD
 
 export class Contador {
@@ -21,26 +24,48 @@ export class Contador {
     const tem = this.sql.exec("PRAGMA table_info(dias)").toArray().map((c) => c.name);
     for (const c of ["stories", "dos_stories", "google", "do_google", "insta", "do_insta", "insta_cliques", "insta_clicaram"])
       if (!tem.includes(c)) this.sql.exec(`ALTER TABLE dias ADD COLUMN ${c} INTEGER NOT NULL DEFAULT 0`);
+    // Por rede social: uma linha por dia e rede. Começa com o que as colunas google e insta já tinham.
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS redes (
+      dia TEXT NOT NULL,
+      rede TEXT NOT NULL,
+      visitas INTEGER NOT NULL DEFAULT 0,
+      pessoas INTEGER NOT NULL DEFAULT 0,
+      cliques INTEGER NOT NULL DEFAULT 0,
+      clicaram INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (dia, rede))`);
+    this.sql.exec("INSERT OR IGNORE INTO redes SELECT dia, 'google', google, do_google, 0, 0 FROM dias WHERE google > 0");
+    this.sql.exec("INSERT OR IGNORE INTO redes SELECT dia, 'instagram', insta, do_insta, insta_cliques, insta_clicaram FROM dias WHERE insta > 0 OR insta_cliques > 0");
+  }
+
+  somar(tabela, chave, [total, unicos], primeira) {
+    const nomes = Object.keys(chave).join(", ");
+    this.sql.exec(
+      `INSERT INTO ${tabela} (${nomes}, ${total}, ${unicos}) VALUES (${Object.keys(chave).map(() => "?").join(", ")}, 1, ?)
+       ON CONFLICT (${nomes}) DO UPDATE SET ${total} = ${total} + 1, ${unicos} = ${unicos} + excluded.${unicos}`,
+      ...Object.values(chave), primeira);
   }
 
   async fetch(req) {
     if (req.method === "POST") {
-      const [, tipo, primeira] = EVENTO.exec(await req.text());
-      const [total, unicos] = { visita: ["visitas", "pessoas"], clique: ["cliques", "clicaram"], story: ["stories", "dos_stories"], google: ["google", "do_google"], insta: ["insta", "do_insta"], clique_insta: ["insta_cliques", "insta_clicaram"] }[tipo];
-      this.sql.exec(
-        `INSERT INTO dias (dia, ${total}, ${unicos}) VALUES (?, 1, ?)
-         ON CONFLICT (dia) DO UPDATE SET ${total} = ${total} + 1, ${unicos} = ${unicos} + excluded.${unicos}`,
-        hoje(), Number(primeira));
+      const [, evento, tipoRede, nomeRede, n] = EVENTO.exec(await req.text());
+      const dia = hoje(), primeira = Number(n), [tipo, rede] = ANTIGOS[evento] ?? [tipoRede ?? evento, nomeRede];
+      const colunas = { visita: ["visitas", "pessoas"], rede: ["visitas", "pessoas"], clique: ["cliques", "clicaram"], clique_rede: ["cliques", "clicaram"], story: ["stories", "dos_stories"] }[tipo];
+      if (rede) this.somar("redes", { dia, rede }, colunas, primeira);
+      else this.somar("dias", { dia }, colunas, primeira);
       return new Response(null, { status: 204 });
     }
-    return Response.json({ hoje: hoje(), dias: this.sql.exec("SELECT * FROM dias ORDER BY dia DESC").toArray() });
+    return Response.json({
+      hoje: hoje(),
+      dias: this.sql.exec("SELECT dia, visitas, pessoas, cliques, clicaram, stories, dos_stories FROM dias ORDER BY dia DESC").toArray(),
+      redes: this.sql.exec("SELECT * FROM redes ORDER BY dia DESC, pessoas DESC, rede").toArray(),
+    });
   }
 }
 
 const contador = (env) => env.CONTADOR.get(env.CONTADOR.idFromName("site"));
 
-// POST /api/contar: chamado por site/contar.js, com o texto "visita 1", "clique 0", "story 1", "google 1",
-// "insta 1" ou "clique_insta 1" (clique de quem veio do Instagram hoje; vai junto com "clique").
+// POST /api/contar: chamado por site/contar.js, com o texto "visita 1", "clique 0", "story 1",
+// "rede:facebook 1" (de onde veio) ou "clique_rede:facebook 1" (clique de quem veio de lá hoje; vai junto com "clique").
 // (1 = primeira vez deste aparelho no dia).
 export async function contar(req, env) {
   if (req.method !== "POST") return new Response(null, { status: 405, headers: { allow: "POST" } });

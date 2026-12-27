@@ -36,16 +36,15 @@ th{font-size:13px;color:var(--mute);vertical-align:bottom}th:first-child,td:firs
   <div class="nums">
     <div><span>Entraram no site</span><b id="pessoas"></b><small id="visitas"></small></div>
     <div><span>Clicaram em comprar</span><b id="clicaram"></b><small id="cliques"></small></div>
-    <div><span>Vieram do Instagram</span><b id="doInsta"></b><small id="insta"></small></div>
-    <div><span>Do Instagram, clicaram em comprar</span><b id="instaClicaram"></b><small id="instaCliques"></small></div>
-    <div><span>Vieram pelos stories</span><b id="dosStories"></b><small id="stories"></small></div>
-    <div><span>Vieram pelo Google</span><b id="doGoogle"></b><small id="google"></small></div>
   </div>
   <p id="taxa"></p>
   <p class="note">Cada aparelho conta uma vez por dia. Quem volta em outro dia conta de novo na soma do período. O clique mostra interesse: a compra termina no site oficial das loterias e não aparece aqui.</p>
-  <p class="note">O Instagram inclui bio, stories, posts e mensagens, e é contado desde 27/12/2026. Quem vem pelos stories do Instagram aparece nos dois números.</p>
+  <h2>De onde vieram</h2>
+  <table><thead><tr><th>Rede</th><th>Entraram</th><th>Clicaram em comprar</th></tr></thead><tbody id="redes"></tbody></table>
+  <p class="note" id="notaStories"></p>
+  <p class="note">A divisão por rede começou em 27/12/2026. "Sem origem" é quem digitou o endereço, usou o QR code ou veio de um link sem marca. No WhatsApp, use sempre este link: <b>loteriaszimmermann.com.br/?de=whatsapp#comprar</b></p>
   <h2>Dia a dia</h2>
-  <div class="scroll"><table><thead><tr><th>Dia</th><th>Entraram</th><th>Clicaram em comprar</th><th>Do Instagram</th><th>Do Instagram, clicaram</th><th>Vieram pelos stories</th><th>Vieram pelo Google</th></tr></thead><tbody id="dias"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Dia</th><th>Entraram</th><th>Clicaram em comprar</th></tr></thead><tbody id="dias"></tbody></table></div>
   <h2>Este aparelho</h2>
   <p id="esteAparelho"></p>
   <button type="button" class="bt" id="trocar"></button>
@@ -58,7 +57,8 @@ const plural = (x, um, varios) => n(x) + " " + (x === 1 ? um : varios);
 // A chave vem no link (depois do #) e fica guardada neste aparelho.
 let chave = location.hash.slice(1);
 try { if (chave) localStorage.setItem("lz_painel", chave); else chave = localStorage.getItem("lz_painel") ?? ""; } catch {}
-const INSTA_DESDE = "2026-12-27"; // antes disso o Instagram não era contado
+const REDES = { instagram: "Instagram", facebook: "Facebook", whatsapp: "WhatsApp", google: "Google", tiktok: "TikTok", youtube: "YouTube", x: "X (Twitter)", outros: "Outros sites", direto: "Sem origem" };
+const SEMPRE = ["instagram", "facebook", "whatsapp", "google"]; // aparecem mesmo com zero
 let dados, periodo = 1;
 
 const mostrar = () => {
@@ -72,16 +72,14 @@ const mostrar = () => {
   $("visitas").textContent = plural(soma("visitas"), "página aberta", "páginas abertas");
   $("clicaram").textContent = n(clicaram);
   $("cliques").textContent = plural(soma("cliques"), "clique no total", "cliques no total");
-  $("doInsta").textContent = n(soma("do_insta"));
-  $("insta").textContent = plural(soma("insta"), "visita no total", "visitas no total");
-  $("instaClicaram").textContent = n(soma("insta_clicaram"));
-  $("instaCliques").textContent = plural(soma("insta_cliques"), "clique no total", "cliques no total");
-  $("dosStories").textContent = n(soma("dos_stories"));
-  $("stories").textContent = plural(soma("stories"), "toque no total", "toques no total");
-  $("doGoogle").textContent = n(soma("do_google"));
-  $("google").textContent = plural(soma("google"), "visita no total", "visitas no total");
+  const redes = Object.keys(REDES).map((r) => {
+    const l = dados.redes.filter((x) => x.rede === r && x.dia >= de);
+    return { r, pessoas: l.reduce((t, x) => t + x.pessoas, 0), clicaram: l.reduce((t, x) => t + x.clicaram, 0) };
+  }).filter((x) => SEMPRE.includes(x.r) || x.pessoas || x.clicaram);
+  $("redes").innerHTML = redes.map((x) => `<tr><td>${REDES[x.r]}</td><td>${n(x.pessoas)}</td><td>${n(x.clicaram)}</td></tr>`).join("");
+  $("notaStories").textContent = `Pelo link dos stories: ${plural(soma("dos_stories"), "pessoa", "pessoas")}, já dentro da rede de cada uma.`;
   $("taxa").textContent = pessoas ? `De cada 100 que entraram, ${n(Math.round(100 * clicaram / pessoas))} clicaram em comprar.` : "Ninguém entrou neste período ainda.";
-  $("dias").innerHTML = dias.map((d) => `<tr><td>${d.dia.slice(2).split("-").reverse().join("/")}</td><td>${n(d.pessoas)}</td><td>${n(d.clicaram)}</td>${["do_insta", "insta_clicaram"].map((c) => `<td>${d.dia < INSTA_DESDE ? "–" : n(d[c])}</td>`).join("")}<td>${n(d.dos_stories)}</td><td>${n(d.do_google)}</td></tr>`).join("");
+  $("dias").innerHTML = dias.map((d) => `<tr><td>${d.dia.slice(2).split("-").reverse().join("/")}</td><td>${n(d.pessoas)}</td><td>${n(d.clicaram)}</td></tr>`).join("");
   for (const b of $("per").children) b.setAttribute("aria-pressed", +b.dataset.n === periodo);
 };
 $("per").addEventListener("click", (e) => { if (e.target.dataset.n) { periodo = +e.target.dataset.n; mostrar(); } });

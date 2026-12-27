@@ -1,5 +1,5 @@
-/* Conta visitas e cliques em comprar bolão. Só envia "visita", "clique", "story", "google", "insta" ou "clique_insta" e se é a primeira vez do dia
-   neste aparelho; nada que identifique a pessoa. Os números aparecem em /painel. */
+/* Conta visitas e cliques em comprar bolão. Só envia "visita", "clique", "story" e a rede de onde a pessoa veio ("rede:facebook"),
+   e se é a primeira vez do dia neste aparelho; nada que identifique a pessoa. Os números aparecem em /painel. */
 (() => {
   if (navigator.webdriver) return; // robôs
 
@@ -28,21 +28,31 @@
   const de = url.get("de");
   if (de === "story") contar("story");
 
-  // Quem veio da busca do Google ou do perfil no mapa (o link de lá é /loterica-em-gaspar?de=google).
+  // De onde a pessoa veio. Vale nesta ordem: a marca do link (?de=whatsapp), o navegador de dentro do aplicativo
+  // (Instagram, Facebook e TikTok se identificam) e o endereço de origem. O WhatsApp quase nunca diz a origem:
+  // só conta como WhatsApp quem usa um link com ?de=whatsapp.
+  const REDES = {
+    instagram: /(^|\.)instagram\.com$/, facebook: /(^|\.)(facebook|fb|messenger)\.com$/, whatsapp: /(^|\.)whatsapp\.com$/,
+    google: /^(www\.)?google\.(com|[a-z]{2})(\.[a-z]{2})?$/, tiktok: /(^|\.)tiktok\.com$/, youtube: /(^|\.)(youtube\.com|youtu\.be)$/, x: /^(t\.co|(.+\.)?(x|twitter)\.com)$/,
+  };
+  const ua = navigator.userAgent;
   let origem = "";
   try { origem = new URL(document.referrer).hostname; } catch {}
-  if (de === "google" || /^(www\.)?google\.(com|[a-z]{2})(\.[a-z]{2})?$/.test(origem)) contar("google");
-
-  // Quem veio do Instagram: o navegador de dentro do aplicativo se identifica, e nos outros o endereço de origem é do Instagram.
-  // Vale para bio, stories, posts e mensagens, sem precisar de link especial.
-  const doInsta = /Instagram/.test(navigator.userAgent) || /(^|\.)instagram\.com$/.test(origem);
-  if (doInsta && origem !== location.hostname) contar("insta"); // passar de uma página nossa para outra não é nova chegada
-  const clicou = () => {
-    let veio = doInsta;
-    try { veio ||= localStorage.getItem("lz_insta") === dia; } catch {}
-    contar("clique");
-    if (veio) contar("clique_insta");
+  const lembrada = () => { try { const [d, r] = (localStorage.getItem("lz_rede") ?? "").split(" "); return d === dia ? r : ""; } catch { return ""; } };
+  const achar = () => {
+    if (Object.hasOwn(REDES, de ?? "")) return de;
+    if (/Instagram/.test(ua)) return "instagram";
+    if (/FBAN|FBAV|FB_IAB/.test(ua)) return "facebook";
+    if (/musical_ly|BytedanceWebview|TikTok/i.test(ua)) return "tiktok";
+    if (!origem || origem === location.hostname) return "";
+    return Object.keys(REDES).find((r) => REDES[r].test(origem)) ?? "outros";
   };
+  const achada = achar();
+  // Quem volta direto no mesmo dia continua na rede por onde chegou.
+  const rede = achada || lembrada() || "direto";
+  if (achada) try { localStorage.setItem("lz_rede", dia + " " + achada); } catch {}
+  if (origem !== location.hostname) contar("rede:" + rede); // passar de uma página nossa para outra não é nova chegada
+  const clicou = () => { contar("clique"); contar("clique_rede:" + rede); };
 
   // O endereço #comprar (bio e stories) leva direto à compra, sem clique no site.
   if (location.hash === "#comprar") clicou();
