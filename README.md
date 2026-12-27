@@ -25,7 +25,13 @@ Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualiza
 
 ## Contagem de visitas
 
-`site/contar.js` avisa cada visita, cada clique em comprar bolão e quem chegou pelos stories (link `https://loteriaszimmermann.com.br/?de=story#comprar`), e `cloudflare/contador.js` soma tudo por dia, sem guardar nada que identifique a pessoa. Os números aparecem em `/painel`, que só abre com o link que tem a chave. Para trocar a chave, veja o começo de `cloudflare/contador.js`.
+`site/contar.js` avisa cada visita, cada clique em comprar bolão, quem veio do Google (pela busca ou pelo link do perfil no mapa, `https://loteriaszimmermann.com.br/loterica-em-gaspar?de=google`) e quem chegou pelos stories (link `https://loteriaszimmermann.com.br/?de=story#comprar`), e `cloudflare/contador.js` soma tudo por dia, sem guardar nada que identifique a pessoa. Os números aparecem em `/painel`, que só abre com o link que tem a chave. Para trocar a chave, veja o começo de `cloudflare/contador.js`.
+
+## Busca do Google
+
+- Página pública nova: ponha `canonical` nela e o endereço, sem `.html`, em `site/sitemap.xml`. `npm test` confere os dois.
+- A marca `google-site-verification` em `site/index.html` prova ao Search Console que o site é da lotérica. Não retire.
+- O endereço e o horário da matriz aparecem em quatro lugares: `CONFIG.units` e os dados estruturados (`"@type": "Store"`) de `site/index.html`, e o texto e os dados estruturados de `site/loterica-em-gaspar.html`. Mude todos juntos, e também o Perfil da Empresa no Google.
 
 ## Hospedagem na Cloudflare
 
