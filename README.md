@@ -10,6 +10,7 @@ Este repositório guarda duas páginas separadas:
 - `site/`: o site (página principal, histórico da Mega-Sena e guias).
 - `scripts/atualizar.mjs`: lê a API da CAIXA, valida e atualiza prêmios, resultados e `site/megasena.json`.
 - `site/data/boloes.json`: bolões em destaque. Veja [como editar](docs/boloes.md).
+- `site/anuncio.js`: pixel do Meta, desligado até ter um número. Veja [Pixel do Meta](#pixel-do-meta).
 - `cloudflare/worker.js`: serve o site e repassa à rotina os dados da CAIXA.
 - `cadastros/`: recebe os cadastros do site numa planilha do Google ([como configurar](cadastros/LEIA-ME.md)).
 - `.github/workflows/atualizar.yml`: roda o script a cada 2 horas (o GitHub pode atrasar) e só grava quando há novidade. Também dá para rodar na aba **Actions**, em **Run workflow**.
@@ -26,6 +27,19 @@ Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualiza
 ## Contagem de visitas
 
 `site/contar.js` avisa cada visita, cada clique em comprar bolão e quem chegou pelos stories (link `https://loteriaszimmermann.com.br/?de=story#comprar`), e `cloudflare/contador.js` soma tudo por dia, sem guardar nada que identifique a pessoa. Os números aparecem em `/painel`, que só abre com o link que tem a chave. Para trocar a chave, veja o começo de `cloudflare/contador.js`.
+
+## Pixel do Meta
+
+`site/anuncio.js` avisa o Meta sobre a visita (`PageView`) e o toque em Comprar (`InitiateCheckout`), só para quem aceitar. A compra em si acontece no site oficial e não é medida. Está desligado: com `PIXEL_META` vazio, nada é carregado e o site fica como sempre foi.
+
+Para ligar:
+
+1. Ponha em `PIXEL_META` o número do pixel. O aviso de cookies e os trechos da Política de privacidade aparecem junto.
+2. Atualize a data da versão da Política de privacidade em `site/index.html`.
+3. No Gerenciador de Eventos do Meta, deixe desligadas a correspondência avançada automática e a detecção automática de eventos.
+4. Nos anúncios, use o endereço do site sem `#comprar`: esse atalho sai da página antes de o toque ser medido.
+
+O teste usa o Playwright e um Meta falso: `node --test testes-navegador/anuncio.mjs`.
 
 ## Hospedagem na Cloudflare
 
