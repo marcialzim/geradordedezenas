@@ -25,7 +25,14 @@ Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualiza
 
 ## Contagem de visitas
 
-`site/contar.js` avisa cada visita, cada clique em comprar bolão, quem veio do Google (pela busca ou pelo link do perfil no mapa, `https://loteriaszimmermann.com.br/loterica-em-gaspar?de=google`) e quem chegou pelos stories (link `https://loteriaszimmermann.com.br/?de=story#comprar`), e `cloudflare/contador.js` soma tudo por dia, sem guardar nada que identifique a pessoa. Quem veio do Instagram (bio, stories, posts e mensagens) é reconhecido pelo navegador do aplicativo ou pelo endereço de origem, sem link especial, e os cliques dessas pessoas também são contados à parte.
+`site/contar.js` avisa cada visita, cada clique em comprar bolão e de onde a pessoa veio, e `cloudflare/contador.js` soma tudo por dia e por rede, sem guardar nada que identifique a pessoa.
+
+A origem é reconhecida pela marca do link, pelo navegador de dentro do aplicativo (Instagram, Facebook e TikTok) ou pelo endereço de origem. Links com marca:
+
+- WhatsApp: `https://loteriaszimmermann.com.br/?de=whatsapp#comprar` (sem a marca, quem vem do WhatsApp aparece como "Sem origem")
+- Perfil no Google: `https://loteriaszimmermann.com.br/loterica-em-gaspar?de=google`
+- Stories: `https://loteriaszimmermann.com.br/?de=story#comprar`, contado à parte, além da rede
+- Outras: `?de=` com `instagram`, `facebook`, `tiktok`, `youtube` ou `x`
 
 Testes no site publicado: abra a primeira página com `?contar=nao`, que tira o aparelho da contagem (`?contar=sim` desfaz). O painel tem um botão com o mesmo efeito.
 
