@@ -16,9 +16,10 @@ h1{font-size:24px;margin:0 0 16px}h2{font-size:19px;margin:32px 0 6px}
 .per button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer}
 .per button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.nums div{background:var(--soft);border-radius:14px;padding:16px}
-.nums b{display:block;font-size:40px;line-height:1.1}
+.nums div{display:flex;flex-direction:column;background:var(--soft);border-radius:14px;padding:16px}
+.nums b{margin-top:auto;font-size:40px;line-height:1.1}
 .nums small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.bt{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer}
 .note{color:var(--mute);font-size:14px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
@@ -35,13 +36,19 @@ th{font-size:13px;color:var(--mute);vertical-align:bottom}th:first-child,td:firs
   <div class="nums">
     <div><span>Entraram no site</span><b id="pessoas"></b><small id="visitas"></small></div>
     <div><span>Clicaram em comprar</span><b id="clicaram"></b><small id="cliques"></small></div>
+    <div><span>Vieram do Instagram</span><b id="doInsta"></b><small id="insta"></small></div>
+    <div><span>Do Instagram, clicaram em comprar</span><b id="instaClicaram"></b><small id="instaCliques"></small></div>
     <div><span>Vieram pelos stories</span><b id="dosStories"></b><small id="stories"></small></div>
     <div><span>Vieram pelo Google</span><b id="doGoogle"></b><small id="google"></small></div>
   </div>
   <p id="taxa"></p>
   <p class="note">Cada aparelho conta uma vez por dia. Quem volta em outro dia conta de novo na soma do período. O clique mostra interesse: a compra termina no site oficial das loterias e não aparece aqui.</p>
+  <p class="note">O Instagram inclui bio, stories, posts e mensagens, e é contado desde 27/12/2026. Quem vem pelos stories do Instagram aparece nos dois números.</p>
   <h2>Dia a dia</h2>
-  <div class="scroll"><table><thead><tr><th>Dia</th><th>Entraram</th><th>Clicaram em comprar</th><th>Vieram pelos stories</th><th>Vieram pelo Google</th></tr></thead><tbody id="dias"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Dia</th><th>Entraram</th><th>Clicaram em comprar</th><th>Do Instagram</th><th>Do Instagram, clicaram</th><th>Vieram pelos stories</th><th>Vieram pelo Google</th></tr></thead><tbody id="dias"></tbody></table></div>
+  <h2>Este aparelho</h2>
+  <p id="esteAparelho"></p>
+  <button type="button" class="bt" id="trocar"></button>
 </div>
 </main>
 <script>
@@ -51,6 +58,7 @@ const plural = (x, um, varios) => n(x) + " " + (x === 1 ? um : varios);
 // A chave vem no link (depois do #) e fica guardada neste aparelho.
 let chave = location.hash.slice(1);
 try { if (chave) localStorage.setItem("lz_painel", chave); else chave = localStorage.getItem("lz_painel") ?? ""; } catch {}
+const INSTA_DESDE = "2026-12-27"; // antes disso o Instagram não era contado
 let dados, periodo = 1;
 
 const mostrar = () => {
@@ -64,15 +72,33 @@ const mostrar = () => {
   $("visitas").textContent = plural(soma("visitas"), "página aberta", "páginas abertas");
   $("clicaram").textContent = n(clicaram);
   $("cliques").textContent = plural(soma("cliques"), "clique no total", "cliques no total");
+  $("doInsta").textContent = n(soma("do_insta"));
+  $("insta").textContent = plural(soma("insta"), "visita no total", "visitas no total");
+  $("instaClicaram").textContent = n(soma("insta_clicaram"));
+  $("instaCliques").textContent = plural(soma("insta_cliques"), "clique no total", "cliques no total");
   $("dosStories").textContent = n(soma("dos_stories"));
   $("stories").textContent = plural(soma("stories"), "toque no total", "toques no total");
   $("doGoogle").textContent = n(soma("do_google"));
   $("google").textContent = plural(soma("google"), "visita no total", "visitas no total");
   $("taxa").textContent = pessoas ? `De cada 100 que entraram, ${n(Math.round(100 * clicaram / pessoas))} clicaram em comprar.` : "Ninguém entrou neste período ainda.";
-  $("dias").innerHTML = dias.map((d) => `<tr><td>${d.dia.slice(2).split("-").reverse().join("/")}</td><td>${n(d.pessoas)}</td><td>${n(d.clicaram)}</td><td>${n(d.dos_stories)}</td><td>${n(d.do_google)}</td></tr>`).join("");
+  $("dias").innerHTML = dias.map((d) => `<tr><td>${d.dia.slice(2).split("-").reverse().join("/")}</td><td>${n(d.pessoas)}</td><td>${n(d.clicaram)}</td>${["do_insta", "insta_clicaram"].map((c) => `<td>${d.dia < INSTA_DESDE ? "–" : n(d[c])}</td>`).join("")}<td>${n(d.dos_stories)}</td><td>${n(d.do_google)}</td></tr>`).join("");
   for (const b of $("per").children) b.setAttribute("aria-pressed", +b.dataset.n === periodo);
 };
 $("per").addEventListener("click", (e) => { if (e.target.dataset.n) { periodo = +e.target.dataset.n; mostrar(); } });
+
+// Mesma marca que site/contar.js lê: aparelhos da equipe não entram nos números.
+const aparelho = () => {
+  let fora = false;
+  try { fora = !!localStorage.getItem("lz_fora"); } catch {}
+  $("esteAparelho").textContent = fora ? "As suas visitas neste aparelho não entram na contagem." : "As suas visitas neste aparelho entram na contagem.";
+  $("trocar").textContent = fora ? "Voltar a contar este aparelho" : "Não contar este aparelho";
+  return fora;
+};
+$("trocar").addEventListener("click", () => {
+  try { if (aparelho()) localStorage.removeItem("lz_fora"); else localStorage.setItem("lz_fora", "1"); } catch {}
+  aparelho();
+});
+aparelho();
 
 const carregar = async () => {
   try {
