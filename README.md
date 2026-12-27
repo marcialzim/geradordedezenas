@@ -25,7 +25,11 @@ Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualiza
 
 ## Contagem de visitas
 
-`site/contar.js` avisa cada visita, cada clique em comprar bolão, quem veio do Google (pela busca ou pelo link do perfil no mapa, `https://loteriaszimmermann.com.br/loterica-em-gaspar?de=google`) e quem chegou pelos stories (link `https://loteriaszimmermann.com.br/?de=story#comprar`), e `cloudflare/contador.js` soma tudo por dia, sem guardar nada que identifique a pessoa. Os números aparecem em `/painel`, que só abre com o link que tem a chave. Para trocar a chave, veja o começo de `cloudflare/contador.js`.
+`site/contar.js` avisa cada visita, cada clique em comprar bolão, quem veio do Google (pela busca ou pelo link do perfil no mapa, `https://loteriaszimmermann.com.br/loterica-em-gaspar?de=google`) e quem chegou pelos stories (link `https://loteriaszimmermann.com.br/?de=story#comprar`), e `cloudflare/contador.js` soma tudo por dia, sem guardar nada que identifique a pessoa. Quem veio do Instagram (bio, stories, posts e mensagens) é reconhecido pelo navegador do aplicativo ou pelo endereço de origem, sem link especial, e os cliques dessas pessoas também são contados à parte.
+
+Testes no site publicado: abra a primeira página com `?contar=nao`, que tira o aparelho da contagem (`?contar=sim` desfaz). O painel tem um botão com o mesmo efeito.
+
+Os números aparecem em `/painel`, que só abre com o link que tem a chave. Para trocar a chave, veja o começo de `cloudflare/contador.js`.
 
 ## Busca do Google
 
