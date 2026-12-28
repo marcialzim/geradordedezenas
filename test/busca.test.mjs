@@ -22,7 +22,7 @@ test("o mapa do site lista toda página pública, com o endereço canônico cert
 });
 
 test("os links internos apontam para páginas que existem, sem .html", async () => {
-  const nomes = ["index.html", "loterica-em-gaspar.html", ...(await readdir(site("conteudo"))).filter((n) => n.endsWith(".html")).map((n) => `conteudo/${n}`)];
+  const nomes = ["index.html", "loterica-em-gaspar.html", "turma.html", ...(await readdir(site("conteudo"))).filter((n) => n.endsWith(".html")).map((n) => `conteudo/${n}`)];
   for (const n of nomes) {
     const html = await readFile(site(n), "utf8");
     for (const [, h] of html.matchAll(/<a\b[^>]*?href="(\/[^"#?]*|[^":#?$]+\.html)[^"]*"/g)) {
@@ -48,4 +48,11 @@ test("o exemplo de fechamento cumpre a garantia de quadra que a página promete"
     assert.ok(jogos.some((j) => j.filter((n) => s.includes(n)).length >= 4), s.join(" "));
   }
   assert.equal(sorteios, 210);
+});
+
+test("a página da Turma, usada no YouTube, só leva ao canal e ao mapa", async () => {
+  const html = await readFile(site("turma.html"), "utf8");
+  const destinos = [...html.matchAll(/<a\b[^>]*?href="([^"]+)"/g)].map((m) => new URL(m[1], BASE).hostname);
+  assert.deepEqual([...new Set(destinos)].sort(), ["maps.google.com", "www.youtube.com"]);
+  assert.doesNotMatch(html, /comprar\.js|loteriasonline|wa\.me|data-alterna/);
 });
