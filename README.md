@@ -7,8 +7,9 @@ Este repositório guarda duas páginas separadas:
 
 ## Arquivos
 
-- `site/`: o site (página principal, histórico da Mega-Sena e guias).
-- `scripts/atualizar.mjs`: lê a API da CAIXA, valida e atualiza prêmios, resultados e `site/megasena.json`.
+- `site/`: o site (página principal, históricos da Mega-Sena e da Lotofácil e guias).
+- `site/fechamento.js`: calcula os fechamentos no aparelho do visitante, por até 8 segundos, e confere a garantia em todos os casos.
+- `scripts/atualizar.mjs`: lê a API da CAIXA, valida e atualiza prêmios, resultados, `site/megasena.json` e `site/lotofacil.json`.
 - `site/data/boloes.json`: bolões em destaque. Veja [como editar](docs/boloes.md).
 - `cloudflare/worker.js`: serve o site e repassa à rotina os dados da CAIXA.
 - `cadastros/`: recebe os cadastros do site numa planilha do Google ([como configurar](cadastros/LEIA-ME.md)).
@@ -18,7 +19,7 @@ Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualiza
 
 ## Regras dos dados
 
-- Só entram dezenas distintas dentro da faixa de cada loteria. O histórico da Mega-Sena nunca fica com lacuna.
+- Só entram dezenas distintas dentro da faixa de cada loteria. Os históricos da Mega-Sena e da Lotofácil nunca ficam com lacuna.
 - Se uma loteria falhar, o site mantém o último dado dela, as outras são atualizadas e a execução aparece com erro no GitHub.
 - Prêmios são arredondados para baixo.
 - O script só mexe em `hero`, `prizes`, `prizesUpdated`, `results` e `resultsUpdated`, dentro do `CONFIG`. O calendário (`semana`, `especial`), os prazos da Mega da Virada (`virada`) e os cartões "Mundo das Loterias" são cuidados por uma tarefa semanal do Claude, que confere o cronograma oficial do mês e abre um pull request.

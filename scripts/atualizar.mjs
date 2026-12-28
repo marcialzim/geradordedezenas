@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Atualiza prêmios, resultados e site/megasena.json com os dados da API da CAIXA.
+// Atualiza prêmios, resultados, site/megasena.json e site/lotofacil.json com os dados da API da CAIXA.
 // Uso: node scripts/atualizar.mjs [--dry-run]
 // Saída: 0 = tudo certo; 1 = alguma loteria falhou (o que foi validado é gravado assim mesmo).
 import { readFile, writeFile } from "node:fs/promises";
@@ -24,12 +24,20 @@ export function lerDezenas(lista, k, n) {
   return d;
 }
 
-export function validarHistorico(h) {
-  if (!Array.isArray(h) || !h.length) throw new Error("megasena.json vazio");
+// Loterias com histórico completo no site
+export const HISTORICOS = {
+  mega: { arquivo: "megasena.json", nome: "Mega-Sena" },
+  lf: { arquivo: "lotofacil.json", nome: "Lotofácil" },
+};
+
+export function validarHistorico(h, cod = "mega") {
+  const { arquivo } = HISTORICOS[cod];
+  const { k, n } = LOTERIAS[cod];
+  if (!Array.isArray(h) || !h.length) throw new Error(`${arquivo} vazio`);
   h.forEach(([c, data, dez], i) => {
-    if (c !== i + 1) throw new Error(`megasena.json: lacuna no concurso ${i + 1}`);
-    if (lerData(data.split("-").reverse().join("/")) < (h[i - 1]?.[1] ?? "")) throw new Error(`megasena.json: data fora de ordem no concurso ${c}`);
-    if (lerDezenas(dez, 6, 60).some((x, j) => x !== dez[j])) throw new Error(`megasena.json: dezenas fora de ordem no concurso ${c}`);
+    if (c !== i + 1) throw new Error(`${arquivo}: lacuna no concurso ${i + 1}`);
+    if (lerData(data.split("-").reverse().join("/")) < (h[i - 1]?.[1] ?? "")) throw new Error(`${arquivo}: data fora de ordem no concurso ${c}`);
+    if (lerDezenas(dez, k, n).some((x, j) => x !== dez[j])) throw new Error(`${arquivo}: dezenas fora de ordem no concurso ${c}`);
   });
 }
 
@@ -148,8 +156,9 @@ export function clienteApi(bases = BASES, { fetch: f = fetch, espera = 2000 } = 
   };
 }
 
-export async function atualizar({ html, historico, buscar, hoje }) {
-  validarHistorico(historico);
+// historicos = { mega: [...], lf: [...] }
+export async function atualizar({ html, historicos, buscar, hoje }) {
+  for (const cod in historicos) validarHistorico(historicos[cod], cod);
   const cfg = lerConfig(html);
   const erros = [];
   const novos = {};
@@ -165,26 +174,30 @@ export async function atualizar({ html, historico, buscar, hoje }) {
     }
   }
 
-  // Histórico da Mega-Sena: entra em ordem e para no primeiro erro, para nunca criar lacuna.
-  const hist = [...historico];
-  const acrescentados = [];
-  if (novos.mega) {
+  // Históricos: entram em ordem e param no primeiro erro, para nunca criar lacuna.
+  const novosHist = {};
+  const acrescentados = {};
+  for (const cod in historicos) {
+    const hist = (novosHist[cod] = [...historicos[cod]]);
+    acrescentados[cod] = [];
+    if (!novos[cod]) continue;
+    const { k, n, api } = LOTERIAS[cod];
     try {
-      const { numero, data, resultado } = novos.mega;
+      const { numero, data, resultado } = novos[cod];
       if (hist.length >= numero) {
         const [, dt, dz] = hist[numero - 1];
-        if (hist.length > numero || dt !== data || String(dz) !== String(resultado.n)) throw new Error(`megasena.json não confere com o concurso ${numero} da API`);
+        if (hist.length > numero || dt !== data || String(dz) !== String(resultado.n)) throw new Error(`${HISTORICOS[cod].arquivo} não confere com o concurso ${numero} da API`);
       }
       for (let c = hist.length + 1; c <= numero; c++) {
-        const r = c === numero ? null : await buscar(`megasena/${c}`);
+        const r = c === numero ? null : await buscar(`${api}/${c}`);
         if (r && r.numero !== c) throw new Error(`pedi o concurso ${c} e veio ${r.numero}`);
-        const linha = r ? [c, lerData(r.dataApuracao), lerDezenas(r.listaDezenas, 6, 60)] : [c, data, resultado.n];
-        validarHistorico([...hist, linha]);
+        const linha = r ? [c, lerData(r.dataApuracao), lerDezenas(r.listaDezenas, k, n)] : [c, data, resultado.n];
+        validarHistorico([...hist, linha], cod);
         hist.push(linha);
-        acrescentados.push(c);
+        acrescentados[cod].push(c);
       }
     } catch (e) {
-      erros.push(`histórico da Mega-Sena: ${e.message}`);
+      erros.push(`histórico da ${HISTORICOS[cod].nome}: ${e.message}`);
     }
   }
 
@@ -201,7 +214,7 @@ export async function atualizar({ html, historico, buscar, hoje }) {
     prizesUpdated: completo && mudou ? `atualizado em ${d}/${m}/${a}` : cfg.prizesUpdated,
     resultsUpdated: textoPeriodo(results.map((r) => lerData(r.conc.split(" · ")[1]))),
   });
-  return { html: novoHtml, historico: hist, acrescentados, erros };
+  return { html: novoHtml, historicos: novosHist, acrescentados, erros };
 }
 
 export const hojeBrasilia = (d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(d);
@@ -210,15 +223,15 @@ async function principal() {
   const dry = process.argv.includes("--dry-run");
   const arq = (n) => new URL(`../site/${n}`, import.meta.url);
   const html = await readFile(arq("index.html"), "utf8");
-  const json = await readFile(arq("megasena.json"), "utf8");
+  const historicos = {};
+  for (const cod in HISTORICOS) historicos[cod] = JSON.parse(await readFile(arq(HISTORICOS[cod].arquivo), "utf8"));
   const extras = (process.env.CAIXA_API_BASE ?? "").split(",").map((s) => s.trim().replace(/\/+$/, "")).filter(Boolean);
-  const r = await atualizar({ html, historico: JSON.parse(json), buscar: clienteApi([...extras, ...BASES]), hoje: hojeBrasilia() });
-  const novoJson = r.acrescentados.length ? JSON.stringify(r.historico) : json;
+  const r = await atualizar({ html, historicos, buscar: clienteApi([...extras, ...BASES]), hoje: hojeBrasilia() });
   if (!dry) {
     if (r.html !== html) await writeFile(arq("index.html"), r.html);
-    if (novoJson !== json) await writeFile(arq("megasena.json"), novoJson);
+    for (const cod in HISTORICOS) if (r.acrescentados[cod].length) await writeFile(arq(HISTORICOS[cod].arquivo), JSON.stringify(r.historicos[cod]));
   }
-  console.log(`Mega-Sena acrescentada: ${r.acrescentados.join(", ") || "nenhum concurso novo"}`);
+  for (const cod in HISTORICOS) console.log(`${HISTORICOS[cod].nome}, histórico: ${r.acrescentados[cod].join(", ") || "nenhum concurso novo"}`);
   console.log(`index.html: ${r.html === html ? "sem mudança" : dry ? "mudaria (dry-run)" : "atualizado"}`);
   for (const e of r.erros) console.error(`ERRO ${e}`);
   if (r.erros.length) process.exitCode = 1;

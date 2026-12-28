@@ -30,7 +30,7 @@ h2{font-size:clamp(26px,4vw,36px)}
 .w{max-width:1140px;margin:0 auto;padding:0 18px}
 html{scroll-behavior:smooth;scroll-padding-top:80px}section{padding:64px 0}.sub{color:var(--mute);margin:6px 0 26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:0;font:700 16px "Nunito Sans",sans-serif;text-decoration:none;cursor:pointer;color:#fff;background:var(--blue)}
-.btn.wa{background:var(--wa);color:#0b2e17}.btn.or{background:var(--orange);color:#1d1200}.btn.gh{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn.wa{background:var(--wa);color:#0b2e17}.btn.or{background:var(--orange);color:#1d1200}.btn.gh{background:transparent;color:light-dark(#005ca9,#7fb8ff);border:2px solid light-dark(#005ca9,#7fb8ff)}
 .btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
@@ -325,19 +325,25 @@ input,select{width:100%;min-height:46px;font:16px "Nunito Sans",sans-serif;paddi
 .nums button.on{background:var(--c);border-color:var(--c);color:#fff}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .sum div{background:var(--soft);border-radius:10px;padding:10px}.sum b{display:block;font:800 22px Poppins,sans-serif}
-.games{max-height:460px;overflow:auto}
+.games{max-height:460px;overflow:auto}.games .game{content-visibility:auto;contain-intrinsic-size:auto 92px}
+.okv{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;background:light-dark(#e3f1e9,#173328);color:light-dark(#14633f,#6fdca6)}
+.okv.bad{background:light-dark(#fbf1d9,#33290f);color:light-dark(#8a5a00,#f0c46a)}
+.tb{width:100%;border-collapse:collapse;font-size:15px}.tb th,.tb td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line)}.tb th{font-size:13px;color:var(--mute)}.tb tr.at td{background:var(--soft);font-weight:700}
+.tbx{overflow-x:auto;margin-top:12px}.tbx .tb td,.tbx .tb th{white-space:nowrap;padding:8px 14px 8px 8px}
 </style>
 <section id="fechamentos"><div class="w">
   <h2>Fechamentos com garantia</h2>
-  <p class="sub">Escolha mais dezenas do que cabem num jogo e receba o menor conjunto de apostas que encontramos com a garantia escolhida.</p>
+  <p class="sub">Escolha mais dezenas do que cabem num jogo e receba o menor conjunto de apostas que encontramos com a garantia escolhida. O site confere a garantia em todos os casos possíveis.</p>
   <div class="tool">
     <div class="card">
       <label for="fLot">Loteria</label><select id="fLot"></select>
-      <label for="fGar">Garantia</label><select id="fGar"></select>
+      <label for="fCond">Condição</label><select id="fCond"></select>
+      <label for="fGar">Garantia, se a condição acontecer</label><select id="fGar"></select>
       <label>Suas dezenas <span class="note" id="fCount"></span></label>
       <div class="nums" id="fNums"></div>
       <div class="acts"><button class="btn gh" type="button" id="fFill">Completar aleatório</button><button class="btn gh" type="button" id="fClear">Limpar</button></div>
       <div class="acts"><button class="btn" type="button" id="fRun">Calcular fechamento</button></div>
+      <div class="kp" id="fChance" style="margin-top:14px" hidden></div>
       <p class="note" id="fRule"></p>
     </div>
     <div><div class="bar"><span>Seu fechamento</span><small id="fInfo"></small></div><div class="panel out" id="fOut"></div></div>
@@ -384,6 +390,7 @@ textarea{width:100%;font:16px/1.45 "Nunito Sans",sans-serif;padding:10px 12px;bo
 </div></section>
 <style>
 #raiox{border-top:1px solid var(--line)}
+#rxNums.lf{grid-template-columns:repeat(5,minmax(0,1fr));max-width:300px}
 .rxh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .rxlvl{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font:800 14px Poppins,sans-serif;color:#fff}
 .rxb{margin:14px 0 6px;font:700 16px Poppins,sans-serif}
@@ -394,25 +401,27 @@ textarea{width:100%;font:16px/1.45 "Nunito Sans",sans-serif;padding:10px 12px;bo
 </style>
 <section id="raiox"><div class="w">
   <h2>Raio-X do seu jogo</h2>
-  <p class="sub">Marque seu jogo da Mega-Sena ou da Mega da Virada e veja como ele teria ido em todos os concursos desde 1996, e se ele segue padrões que muita gente também joga. É grátis.</p>
+  <p class="sub">Marque seu jogo da Mega-Sena ou da Lotofácil e veja o preço, a chance e como ele teria ido em todos os concursos já sorteados. Na Mega-Sena, veja também se ele segue padrões que muita gente joga. É grátis.</p>
   <div class="tool">
     <div class="card">
+      <label for="rxLot">Loteria</label><select id="rxLot"><option value="mega">Mega-Sena e Mega da Virada</option><option value="lf">Lotofácil</option></select>
       <label>Seu jogo <span class="note" id="rxCount"></span></label>
-      <div class="nums" id="rxNums" style="--c:var(--mega)"></div>
+      <div class="nums" id="rxNums"></div>
+      <div class="kp" id="rxPreco" style="margin:14px 0 0" hidden></div>
       <label for="rxTxt">Ou digite as dezenas</label><input id="rxTxt" inputmode="numeric" autocomplete="off" placeholder="Ex.: 04 15 23 37 41 58">
       <div class="acts"><button class="btn" type="button" id="rxRun">Fazer o raio-X</button><button class="btn gh" type="button" id="rxRand">Surpresinha</button><button class="btn gh" type="button" id="rxClear">Limpar</button></div>
       <p class="note">Toda combinação tem exatamente a mesma chance de sair. O raio-X não muda isso: ele mostra o histórico do jogo e os padrões que fazem muita gente escolher números parecidos. Se um jogo assim ganhar, o prêmio tende a ser dividido com mais apostas.</p>
     </div>
-    <div><div class="bar"><span>Raio-X</span><small id="rxInfo"></small></div><div class="panel out" id="rxOut"><div class="lock">Marque de 6 a 15 dezenas e toque em <b>Fazer o raio-X</b>.</div></div></div>
+    <div><div class="bar"><span>Raio-X</span><small id="rxInfo"></small></div><div class="panel out" id="rxOut"></div></div>
   </div>
 </div></section>
 <section id="conferidor" style="background:var(--soft)"><div class="w">
   <h2>Conferidor de jogos</h2>
-  <p class="sub">Cole seus jogos e veja quantos pontos cada um fez. Na Mega-Sena, é só escolher o concurso.</p>
+  <p class="sub">Cole seus jogos e veja quantos pontos cada um fez. Na Mega-Sena e na Lotofácil, é só escolher o concurso.</p>
   <div class="tool">
     <form class="card" id="cForm">
       <label for="cLot">Loteria</label><select id="cLot"></select>
-      <div id="cConcBox"><label for="cConc">Concurso da Mega-Sena</label><input id="cConc" type="number" inputmode="numeric" min="1"><p class="note" id="cConcInfo"></p></div>
+      <div id="cConcBox"><label for="cConc">Concurso</label><input id="cConc" type="number" inputmode="numeric" min="1"><p class="note" id="cConcInfo"></p></div>
       <label for="cRes">Dezenas sorteadas</label><input id="cRes" autocomplete="off" placeholder="Ex.: 04 15 23 37 41 58">
       <label for="cJogos">Seus jogos (um por linha)</label><textarea id="cJogos" rows="6" placeholder="03 14 17 19 23 42&#10;17 23 24 25 31 40"></textarea>
       <div class="acts"><button class="btn gh" type="button" id="cGen">Trazer do gerador</button><button class="btn gh" type="button" id="cFec">Trazer do fechamento</button></div>
@@ -455,7 +464,7 @@ textarea{width:100%;font:16px/1.45 "Nunito Sans",sans-serif;padding:10px 12px;bo
       <div class="mode" data-m="prem" hidden><label for="mVal">Prêmio da faixa (R$)</label><input id="mVal" inputmode="decimal" placeholder="Ex.: 1000000000"><div class="filt"><div><label for="mGan">Apostas ganhadoras</label><input id="mGan" type="number" min="1" value="1"></div><div><label for="mCot">Cotas do bolão</label><input id="mCot" type="number" min="1" value="1"></div></div><label for="mMin">Suas cotas</label><input id="mMin" type="number" min="1" value="1"><p class="note">Use o valor do rateio oficial para a faixa.</p></div>
       <div class="mode" data-m="lemb" hidden><label for="lData">Data do sorteio</label><input id="lData" type="date"><label for="lHora">Lembrar às</label><input id="lHora" type="time" value="18:00"><label for="lNota">Anotação (opcional)</label><input id="lNota" autocomplete="off" placeholder="Ex.: comprar cota do bolão"></div>
     </div>
-    <div><div class="panel out" id="fOut" style="border-top:1px solid var(--line);border-radius:12px"></div></div>
+    <div><div class="panel out" id="calcOut" style="border-top:1px solid var(--line);border-radius:12px"></div></div>
   </div>
 </div></section>
 <style>
@@ -499,17 +508,21 @@ textarea{width:100%;font:16px/1.45 "Nunito Sans",sans-serif;padding:10px 12px;bo
 .mm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:18px}
 .mm h3{font-size:18px;margin-bottom:10px}
 .cnt{display:inline-flex;flex-direction:column;align-items:center;margin:0 4px 8px 0;font-size:12px;color:var(--mute)}
-.freq{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 18px;margin-top:10px}
-.fr{display:grid;grid-template-columns:26px 1fr 36px;gap:6px;align-items:center;font-size:13px}
-.fr b{font:700 13px Poppins,sans-serif}.fr i{display:block;height:10px;border-radius:5px;background:var(--mega)}
-.fr span{text-align:right;color:var(--mute)}
+.freq{display:grid;grid-template-columns:repeat(var(--col,10),minmax(0,1fr));gap:4px;max-width:var(--larg,none)}
+.freq div{border-radius:8px;min-height:44px;display:grid;place-content:center;text-align:center;font:700 14px/1.15 Poppins,sans-serif}.freq small{display:block;font:400 11px/1.2 "Nunito Sans",sans-serif}
+.calor{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--mute)}.calor i{width:120px;height:10px;border-radius:5px}
+.pi{display:grid;gap:8px;max-width:640px}.pi div{display:grid;grid-template-columns:minmax(118px,auto) 1fr 104px;gap:10px;align-items:center;font-size:14px}
+.pi u{position:relative;height:18px;display:block}.pi u i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--c)}.pi u b{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 2px var(--card)}
+.pi small{font-size:13px;color:var(--mute)}
+.legpi{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:var(--mute)}.legpi i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;background:var(--mute)}.legpi i.esp{width:3px;height:14px;background:var(--ink);vertical-align:-2px}
+@media(max-width:520px){.freq{gap:3px}.freq div{font-size:13px}.freq small{font-size:11px}.pi div{grid-template-columns:62px 1fr 96px;gap:8px;font-size:13px}.pi small{font-size:12px}.pi span:first-child small{display:none}}
 </style>
 <section id="estatisticas"><div class="w">
   <h2>Dezenas mais e menos sorteadas</h2>
   <p class="sub">Escolha o período e veja quantas vezes cada dezena saiu. Lembrando: o sorteio não tem memória, e toda dezena tem a mesma chance no próximo concurso.</p>
   <div class="card">
     <div class="filt">
-      <div><label for="eLot">Loteria</label><select id="eLot"><option value="mega">Mega-Sena</option></select></div>
+      <div><label for="eLot">Loteria</label><select id="eLot"><option value="mega">Mega-Sena</option><option value="lf">Lotofácil</option></select></div>
       <div><label for="ePer">Período</label><select id="ePer">
         <option value="c10">Últimos 10 concursos</option><option value="c50">Últimos 50 concursos</option><option value="c100" selected>Últimos 100 concursos</option><option value="c500">Últimos 500 concursos</option>
         <option value="y1">Último ano</option><option value="y5">Últimos 5 anos</option><option value="y10">Últimos 10 anos</option><option value="all">Desde o primeiro concurso</option><option value="custom">Escolher datas</option></select></div>
@@ -522,8 +535,15 @@ textarea{width:100%;font:16px/1.45 "Nunito Sans",sans-serif;padding:10px 12px;bo
       <div><h3>Menos sorteadas</h3><div id="eLow"></div></div>
       <div><h3>Mais atrasadas</h3><div id="eAtr"></div><p class="note">Concursos seguidos sem sair, até o último sorteio.</p></div>
     </div>
-    <div class="acts"><a class="btn" href="/conteudo/dezenas-mais-sorteadas-mega-sena">Ranking completo e simulador</a><button class="btn gh" type="button" id="eToF">Usar as 10 mais sorteadas no fechamento</button><button class="btn gh" type="button" id="eAll">Ver todas as dezenas</button></div>
-    <div class="freq" id="eFreq" hidden></div>
+    <div class="acts"><a class="btn" id="eRank" href="/conteudo/dezenas-mais-sorteadas-mega-sena">Ranking completo e simulador</a><button class="btn gh" type="button" id="eToF">Usar as 10 mais sorteadas no fechamento</button></div>
+    <h3 style="font-size:18px;margin:26px 0 4px">Todas as dezenas, no volante</h3>
+    <p class="note" style="margin:0 0 10px">Quanto mais forte a cor, mais vezes a dezena saiu no período.</p>
+    <div class="freq" id="eFreq"></div>
+    <div class="calor"><span id="eMin"></span><i id="eEsc"></i><span id="eMax"></span></div>
+    <h3 style="font-size:18px;margin:26px 0 4px">Pares e ímpares</h3>
+    <p class="note" style="margin:0 0 10px" id="ePiInfo"></p>
+    <div class="pi" id="ePi"></div>
+    <div class="legpi"><span><i></i>Sorteios do período</span><span><i class="esp"></i>Esperado pelo acaso</span></div>
   </div>
 </div></section>
 <style>
@@ -923,66 +943,99 @@ $("genOut").innerHTML='<div class="lock">Preencha ao lado e toque em <b>Gerar de
 /* ===== fechamentos ===== */
 function comb(n,k){if(k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)}
 let sel=new Set();
-const pc=x=>{x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return((x+(x>>>4)&0xF0F0F0F)*0x1010101)>>>24};
-const setF=()=>{const L=LOT[$("fLot").value];$("fGar").innerHTML=L.gar.map(([t,n])=>`<option value="${t}">${n} (se as ${L.k} sorteadas estiverem entre as suas)</option>`).join("");sel=new Set();drawNums()};
-const drawNums=()=>{const L=LOT[$("fLot").value];$("fNums").style.setProperty("--c",L.c);
+const minT=L=>L.gar[0][0];
+const setF=()=>{const L=LOT[$("fLot").value];
+  $("fCond").innerHTML=Array.from({length:L.k-minT(L)+1},(_,i)=>L.k-i).map(m=>`<option value="${m}">${m===L.k?`As ${m} sorteadas entre as suas`:`${m} das ${L.k} sorteadas entre as suas`}</option>`).join("");
+  sel=new Set();setGar();drawNums()};
+const setGar=()=>{const L=LOT[$("fLot").value],m=+$("fCond").value,v=+$("fGar").value;
+  $("fGar").innerHTML=L.gar.filter(([t])=>t<=m).map(([t,n])=>`<option value="${t}"${t===v?" selected":""}>${n}</option>`).join("")};
+/* chance de pelo menos m das sorteadas caírem num grupo de v dezenas */
+const chanceGrupo=(L,v,m)=>{let p=0;for(let j=m;j<=Math.min(v,L.k);j++)p+=comb(v,j)*comb(L.n-v,L.k-j)/comb(L.n,L.k);return p};
+const umEm=p=>{const x=1/p;return "1 em "+x.toLocaleString("pt-BR",{maximumFractionDigits:x<100?1:0})};
+const drawNums=()=>{const L=LOT[$("fLot").value],m=+$("fCond").value,v=sel.size,ok=v>L.k;$("fNums").style.setProperty("--c",L.c);
   $("fNums").innerHTML=Array.from({length:L.n},(_,i)=>`<button type="button" data-n="${i+1}" class="${sel.has(i+1)?"on":""}" aria-pressed="${sel.has(i+1)}">${pad(i+1)}</button>`).join("");
-  $("fCount").textContent=`(${sel.size} escolhidas · de ${L.k+1} a ${L.fmax})`;
-  $("fRule").textContent=`Garantia: se as ${L.k} dezenas sorteadas estiverem entre as que você escolheu, pelo menos um jogo acerta a faixa escolhida. Se não estiverem todas, não há garantia.`};
+  $("fCount").textContent=`(${v} escolhidas · de ${L.k+1} a ${L.fmax})`;
+  $("fChance").hidden=!ok;
+  if(ok)$("fChance").innerHTML=`<div><span class="note">Chance de a condição acontecer</span><b>${umEm(chanceGrupo(L,v,m))}</b></div><div><span class="note">Jogar todas as combinações</span><b>${brl(comb(v,L.k)*L.price)}</b><span class="note">${comb(v,L.k).toLocaleString("pt-BR")} jogos</span></div>`;
+  $("fRule").textContent=`Garantia: ${m===L.k?`se as ${m} dezenas sorteadas estiverem`:`se pelo menos ${m} das ${L.k} dezenas sorteadas estiverem`} entre as que você escolheu, pelo menos um jogo acerta a faixa escolhida ou uma maior. Fora disso, não há garantia. O fechamento não aumenta a chance por real apostado.`};
 $("fNums").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=+b.dataset.n,L=LOT[$("fLot").value];
   if(sel.has(n))sel.delete(n);else if(sel.size<L.fmax)sel.add(n);else toast("Máximo de "+L.fmax+" dezenas");drawNums()});
 $("fLot").addEventListener("change",setF);
-$("fFill").addEventListener("click",()=>{const L=LOT[$("fLot").value],want=Math.max(sel.size+1,Math.min(L.k+4,L.fmax));while(sel.size<want)sel.add(1+Math.floor(Math.random()*L.n));drawNums()});
+$("fCond").addEventListener("change",()=>{setGar();drawNums()});
+$("fFill").addEventListener("click",()=>{const L=LOT[$("fLot").value],want=Math.min(L.fmax,Math.max(sel.size+1,L.k+4));while(sel.size<want)sel.add(1+Math.floor(Math.random()*L.n));drawNums()});
 $("fClear").addEventListener("click",()=>{sel=new Set();drawNums()});
-function subsets(N,k){const out=[],c=Array.from({length:k},(_,i)=>i);for(;;){let m=0;for(const i of c)m|=1<<i;out.push(m>>>0);let i=k-1;while(i>=0&&c[i]===N-k+i)i--;if(i<0)return out;c[i]++;for(let j=i+1;j<k;j++)c[j]=c[j-1]+1}}
-function cover(N,k,t){ // greedy: todo subconjunto de k (sorteio) precisa ter >=t em comum com algum jogo
-  let unc=subsets(N,k);const tickets=[],r=Math.random,all=Array.from({length:N},(_,i)=>i);
-  if(N===k)return[unc[0]];
-  while(unc.length){let best=0,bs=-1;
-    for(let c=0;c<160;c++){let m=0;
-      if(c<120){const d=unc[Math.floor(r()*unc.length)],bits=all.filter(i=>d>>>i&1).sort(()=>r()-.5);for(let i=0;i<t+Math.floor(r()*(k-t+1));i++)m|=1<<bits[i]}
-      while(pc(m)<k)m|=1<<Math.floor(r()*N);m>>>=0;
-      let s=0;for(const d of unc)if(pc(d&m)>=t)s++;if(s>bs){bs=s;best=m}}
-    tickets.push(best);unc=unc.filter(d=>pc(d&best)<t)}
-  return tickets}
 let lastF=null;
 const renderF=()=>{const f=lastF,L=LOT[f.lot];
   if(!user){$("fOut").innerHTML=`<div class="lock"><div><b>Fechamento pronto: ${f.games.length} jogos</b><br>Faça o cadastro grátis para ver as apostas.</div><button class="btn" type="button" id="unlockF">Ver meu fechamento</button></div>`;$("unlockF").onclick=()=>needUser(renderF);return}
   $("fInfo").textContent=L.nome+" · garantia "+f.garName;
-  $("fOut").innerHTML=`<div class="sum"><div><span class="note">Dezenas</span><b>${f.nums.length}</b></div><div><span class="note">Jogos</span><b>${f.games.length}</b></div><div><span class="note">Custo ref.</span><b>${brl(f.games.length*L.price)}</b></div></div><div class="note" style="margin-bottom:6px">Desdobramento completo das ${f.nums.length} dezenas: ${comb(f.nums.length,L.k).toLocaleString("pt-BR")} jogos.</div><div class="games">${f.games.map((x,i)=>`<div class="game"><em>Jogo ${i+1}</em>${x.map(n=>ball(n,L.c)).join("")}</div>`).join("")}</div><div class="acts"><button class="btn" id="fSave" type="button">Salvar na minha conta</button><button class="btn gh" id="fCopy" type="button">Copiar jogos</button><a class="btn or" href="${esc(cxUrl(CONFIG.caixaUnits[0][0]))}" data-alterna>Ver bolões da nossa lotérica</a></div><p class="note">Custo calculado com o valor de referência da aposta simples; confira na lotérica.</p>`;
+  const V=f.ver,certo=V.falhas===0,todas=comb(f.nums.length,L.k),num=x=>x.toLocaleString("pt-BR");
+  const faixas=V.hist.map((q,h)=>[h,q]).filter(([h,q])=>q&&h>=f.t).reverse().map(([h,q])=>`<tr><td>${esc(FAIXA[f.lot][h])}</td><td>${(q/V.casos*100).toLocaleString("pt-BR",{maximumFractionDigits:1})}% dos casos</td></tr>`).join("");
+  $("fOut").innerHTML=`<span class="okv${certo?"":" bad"}">${certo?`✓ Garantia conferida em ${num(V.casos)} de ${num(V.casos)} casos`:`Atenção: a garantia falha em ${num(V.falhas)} casos`}</span><div class="sum"><div><span class="note">Dezenas</span><b>${f.nums.length}</b></div><div><span class="note">Jogos</span><b>${num(f.games.length)}</b></div><div><span class="note">Custo ref.</span><b>${brl(f.games.length*L.price)}</b></div></div><div class="note" style="margin-bottom:6px">Garantia de ${esc(f.garName.toLowerCase())} se ${f.m===L.k?`as ${f.m}`:`${f.m} das ${L.k}`} sorteadas estiverem entre as suas ${f.nums.length}. Todas as combinações seriam ${num(todas)} jogos (${brl(todas*L.price)}).</div><table class="tb" style="margin-bottom:10px"><thead><tr><th>Quando a condição acontece, o melhor jogo faz</th><th></th></tr></thead><tbody>${faixas}</tbody></table><div class="games">${f.games.map((x,i)=>`<div class="game"><em>Jogo ${i+1}</em>${x.map(n=>ball(n,L.c)).join("")}</div>`).join("")}</div><div class="acts"><button class="btn" id="fSave" type="button">Salvar na minha conta</button><button class="btn gh" id="fCopy" type="button">Copiar jogos</button>${f.games.length>1?'<button class="btn gh" id="fMais" type="button">Tentar reduzir mais</button>':""}<a class="btn or" href="${esc(cxUrl(CONFIG.caixaUnits[0][0]))}" data-alterna>Ver bolões da nossa lotérica</a></div><p class="note">Custo calculado com o valor de referência da aposta simples; confira na lotérica.</p>`;
+  if($("fMais"))$("fMais").onclick=()=>calcF(f);
   $("fSave").onclick=()=>saveGames("Fechamento",f.lot,f.games);
   $("fCopy").onclick=()=>navigator.clipboard.writeText(f.games.map(x=>x.map(pad).join(" ")).join("\n")).then(()=>toast("Copiado!"),()=>toast("Não deu para copiar"))};
-$("fRun").addEventListener("click",()=>{const lot=$("fLot").value,L=LOT[lot],t=+$("fGar").value,nums=[...sel].sort((a,b)=>a-b);
-  if(nums.length<=L.k){toast("Escolha pelo menos "+(L.k+1)+" dezenas");return}
-  $("fOut").innerHTML='<div class="lock"><b>Calculando o menor fechamento…</b></div>';
-  setTimeout(()=>{let best=null;for(let i=0;i<3;i++){const c=cover(nums.length,L.k,t);if(!best||c.length<best.length)best=c}
-    lastF={lot,nums,garName:L.gar.find(g=>g[0]===t)[1],games:best.map(m=>nums.filter((_,i)=>m>>>i&1))};renderF()},30)});
+/* o cálculo roda em fechamento.js, em segundo plano. Com "antes", continua a partir do resultado anterior */
+let fWorker=null;
+const calcF=antes=>{if(fWorker)return;
+  const f=antes||{lot:$("fLot").value,nums:[...sel].sort((a,b)=>a-b),m:+$("fCond").value,t:+$("fGar").value},L=LOT[f.lot];
+  if(f.nums.length<=L.k){toast("Escolha pelo menos "+(L.k+1)+" dezenas");return}
+  const seg=antes||comb(f.nums.length,f.m)>=300?8:2,msg=t=>{$("fOut").innerHTML=`<div class="lock"><b role="status">${esc(t)}</b></div>`};
+  const fim=()=>{fWorker?.terminate();fWorker=null;$("fRun").disabled=false};
+  const falhou=()=>{fim();if(antes){renderF();toast("O cálculo falhou. O fechamento anterior continua aqui.")}else msg("Não deu para calcular neste navegador. Atualize a página e tente de novo.")};
+  $("fRun").disabled=true;$("fInfo").textContent="";msg(`Calculando o menor fechamento… leva até ${seg} segundos.`);
+  if(innerWidth<=860)$("fOut").scrollIntoView({block:"center"});
+  try{fWorker=new Worker("fechamento.js")}catch{falhou();return}
+  fWorker.onerror=e=>{e.preventDefault();falhou()};
+  fWorker.onmessage=({data:d})=>{
+    if(d.tipo==="progresso"){msg(`Procurando o menor fechamento… ${d.apostas.toLocaleString("pt-BR")} jogos até agora.`);return}
+    if(d.tipo==="erro"){falhou();return}
+    fim();lastF={lot:f.lot,nums:f.nums,m:f.m,t:f.t,garName:L.gar.find(g=>g[0]===f.t)[1],games:d.jogos,ver:d.verificacao};
+    if(antes)toast(d.jogos.length<antes.games.length?`Caiu de ${antes.games.length} para ${d.jogos.length} jogos`:"Não achamos um fechamento menor desta vez");
+    renderF()};
+  fWorker.postMessage({dezenas:f.nums,k:L.k,m:f.m,t:f.t,limiteMs:seg*1000,inicial:antes?.games})};
+$("fRun").addEventListener("click",()=>calcF());
 setF();
 
-/* ===== estatísticas: lê megasena.json = [[concurso,"AAAA-MM-DD",[dezenas]],...] ===== */
-let DRAWS=[];
+/* ===== estatísticas: lê megasena.json e lotofacil.json = [[concurso,"AAAA-MM-DD",[dezenas]],...] ===== */
+let DRAWS=[],DRAWS_LF=[]; // Mega-Sena e Lotofácil
+const sorteios=lot=>lot==="mega"?DRAWS:lot==="lf"?DRAWS_LF:[];
+/* o histórico da Lotofácil é maior: só baixa quando a pessoa usa */
+let pedidoLf=null;
+const baixarLf=()=>pedidoLf??=fetch("lotofacil.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{DRAWS_LF=d;return true}).catch(()=>{pedidoLf=null;toast("Não foi possível carregar o histórico da Lotofácil");return false});
 const fmtD=s=>s.split("-").reverse().join("/");
-const statRun=()=>{const L=LOT[$("eLot").value];if(!DRAWS.length)return;
-  const per=$("ePer").value,last=DRAWS[DRAWS.length-1],cust=per==="custom";
+const statRun=()=>{const lot=$("eLot").value,L=LOT[lot],TODOS=sorteios(lot);
+  if(!TODOS.length){$("eInfo").textContent="Carregando concursos…";if(lot==="lf")baixarLf().then(ok=>{if(ok)statRun();else if($("eLot").value==="lf"){$("eLot").value="mega";statRun()}});return}
+  const qf=lot==="lf"?18:10;$("eRank").style.display=lot==="mega"?"":"none";$("eToF").textContent=`Usar as ${qf} mais sorteadas no fechamento`;
+  const per=$("ePer").value,last=TODOS[TODOS.length-1],cust=per==="custom";
   document.querySelectorAll(".cust").forEach(e=>e.hidden=!cust);
   let ds;
-  if(per[0]==="c")ds=DRAWS.slice(-+per.slice(1));
-  else if(per[0]==="y"){const d=new Date(last[1]+"T12:00");d.setFullYear(d.getFullYear()-+per.slice(1));const lim=d.toISOString().slice(0,10);ds=DRAWS.filter(x=>x[1]>lim)}
-  else if(cust){const a=$("eDe").value||"0000",b=$("eAte").value||"9999";ds=DRAWS.filter(x=>x[1]>=a&&x[1]<=b)}
-  else ds=DRAWS;
-  if(!ds.length){$("eInfo").textContent="Nenhum concurso nesse período.";$("eTop").innerHTML=$("eLow").innerHTML=$("eFreq").innerHTML="";return}
+  if(per[0]==="c")ds=TODOS.slice(-+per.slice(1));
+  else if(per[0]==="y"){const d=new Date(last[1]+"T12:00");d.setFullYear(d.getFullYear()-+per.slice(1));const lim=d.toISOString().slice(0,10);ds=TODOS.filter(x=>x[1]>lim)}
+  else if(cust){const a=$("eDe").value||"0000",b=$("eAte").value||"9999";ds=TODOS.filter(x=>x[1]>=a&&x[1]<=b)}
+  else ds=TODOS;
+  if(!ds.length){$("eInfo").textContent="Nenhum concurso nesse período.";$("eTop").innerHTML=$("eLow").innerHTML=$("eFreq").innerHTML=$("ePi").innerHTML=$("ePiInfo").textContent="";return}
   const f=Array(L.n+1).fill(0);ds.forEach(x=>x[2].forEach(n=>f[n]++));
   const ord=Array.from({length:L.n},(_,i)=>i+1).sort((a,b)=>f[b]-f[a]||a-b),max=f[ord[0]]||1;
   $("eInfo").textContent=`${ds.length.toLocaleString("pt-BR")} concursos: do ${ds[0][0]} (${fmtD(ds[0][1])}) ao ${ds[ds.length-1][0]} (${fmtD(ds[ds.length-1][1])}).`;
   const show=a=>a.map(n=>`<span class="cnt">${ball(n,L.c)}${f[n]}x</span>`).join("");
   $("eTop").innerHTML=show(ord.slice(0,10));$("eLow").innerHTML=show(ord.slice(-10).reverse());
-  $("eFreq").innerHTML=Array.from({length:L.n},(_,i)=>i+1).map(n=>`<div class="fr"><b>${pad(n)}</b><i style="width:${(f[n]/max*100).toFixed(1)}%"></i><span>${f[n]}</span></div>`).join("");
-  $("eToF").onclick=()=>{$("fLot").value="mega";setF();sel=new Set(ord.slice(0,10));drawNums();location.hash="fechamentos"};
-  const lastC=DRAWS[DRAWS.length-1][0],seen=Array(L.n+1).fill(0);DRAWS.forEach(([c,,dz])=>dz.forEach(n=>seen[n]=c));
+  /* volante: a mesma cor da loteria, do claro ao forte */
+  const mn=f[ord[L.n-1]],tom=x=>`color-mix(in srgb,${L.c} ${Math.round(x)}%,var(--card))`,fq=$("eFreq");
+  fq.style.setProperty("--col",lot==="lf"?5:10);fq.style.setProperty("--larg",lot==="lf"?"420px":"none");
+  fq.innerHTML=Array.from({length:L.n},(_,i)=>i+1).map(n=>{const x=max===mn?.5:(f[n]-mn)/(max-mn);return `<div title="Dezena ${pad(n)}: saiu ${f[n]} vezes" style="background:${tom(6+x*49)}">${pad(n)}<small>${f[n]}x</small></div>`}).join("");
+  $("eMin").textContent=mn+"x";$("eMax").textContent=max+"x";$("eEsc").style.background=`linear-gradient(90deg,${tom(6)},${tom(55)})`;
+  /* pares: o que saiu e o que a conta espera de um sorteio ao acaso */
+  const np=Math.floor(L.n/2),obs=Array(L.k+1).fill(0);ds.forEach(x=>obs[x[2].filter(n=>n%2===0).length]++);
+  const pc=x=>(x*100).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%",esp=obs.map((_,p)=>comb(np,p)*comb(L.n-np,L.k-p)/comb(L.n,L.k));
+  const ps=obs.map((q,p)=>p).filter(p=>esp[p]>.005||obs[p]),mxp=Math.max(...ps.map(p=>Math.max(obs[p]/ds.length,esp[p])));
+  $("ePi").style.setProperty("--c",L.c);
+  $("ePi").innerHTML=ps.map(p=>`<div title="${p} pares e ${L.k-p} ímpares: ${obs[p]} de ${ds.length} sorteios"><span>${p} ${p===1?"par":"pares"} <small>e ${L.k-p} ímp.</small></span><u><i style="width:${(obs[p]/ds.length/mxp*100).toFixed(1)}%"></i><b style="left:${(esp[p]/mxp*100).toFixed(1)}%"></b></u><span>${pc(obs[p]/ds.length)} <small>(${pc(esp[p])})</small></span></div>`).join("");
+  $("ePiInfo").textContent="Quantas dezenas pares saíram em cada sorteio. Entre parênteses, o que a matemática espera de um sorteio ao acaso.";
+  $("eToF").onclick=()=>{$("fLot").value=lot;setF();sel=new Set(ord.slice(0,qf));drawNums();location.hash="fechamentos"};
+  const lastC=last[0],seen=Array(L.n+1).fill(0);TODOS.forEach(([c,,dz])=>dz.forEach(n=>seen[n]=c));
   const atr=Array.from({length:L.n},(_,i)=>i+1).sort((a,b)=>seen[a]-seen[b]||a-b).slice(0,10);
   $("eAtr").innerHTML=atr.map(n=>`<span class="cnt">${ball(n,"var(--blue)")}${lastC-seen[n]}</span>`).join("")};
 ["eLot","ePer","eDe","eAte"].forEach(id=>$(id).addEventListener("change",statRun));
-$("eAll").addEventListener("click",()=>{const e=$("eFreq");e.hidden=!e.hidden;$("eAll").textContent=e.hidden?"Ver todas as dezenas":"Esconder lista"});
 $("eInfo").textContent="Carregando concursos…";
 fetch("megasena.json").then(r=>r.json()).then(d=>{DRAWS=d;statRun();drawMundo();cConc();renderMeus();viradaRun();if(rxSel.size>=6)rxRun()}).catch(()=>{$("eInfo").textContent="Não foi possível carregar o histórico de concursos."});
 
@@ -1088,8 +1141,11 @@ $("oForm").addEventListener("submit",e=>{e.preventDefault();
 /* ===== Conferidor ===== */
 $("cLot").innerHTML=$("gLot").innerHTML;
 const FAIXA={mega:{4:"quadra",5:"quina",6:"sena"},lf:{11:"11 pontos",12:"12 pontos",13:"13 pontos",14:"14 pontos",15:"15 pontos"},quina:{2:"duque",3:"terno",4:"quadra",5:"quina"},dupla:{3:"terno",4:"quadra",5:"quina",6:"sena"}};
-const cConc=()=>{const mega=$("cLot").value==="mega";$("cConcBox").hidden=!mega||!DRAWS.length;if(!mega||!DRAWS.length)return;
-  const c=+$("cConc").value||DRAWS[DRAWS.length-1][0],d=DRAWS[c-1];if(!d){$("cConcInfo").textContent="Concurso não encontrado.";return}
+let cLotAnt="mega";
+const cConc=()=>{const lot=$("cLot").value,D=sorteios(lot);if(lot!==cLotAnt){cLotAnt=lot;$("cConc").value=$("cRes").value=""}$("cConcBox").hidden=!D.length;
+  if(lot==="lf"&&!D.length){baixarLf().then(ok=>{if(ok&&$("cLot").value==="lf")cConc()});return}
+  if(!D.length)return;
+  const c=+$("cConc").value||D[D.length-1][0],d=D[c-1];if(!d){$("cConcInfo").textContent="Concurso não encontrado.";return}
   $("cConc").value=c;$("cRes").value=d[2].map(pad).join(" ");$("cConcInfo").textContent=`Sorteio de ${d[1].split("-").reverse().join("/")}`};
 $("cLot").addEventListener("change",cConc);$("cConc").addEventListener("change",cConc);
 $("cGen").onclick=()=>{if(!lastGen){toast("Gere seus jogos primeiro");return}$("cLot").value=lastGen.lot;$("cJogos").value=lastGen.games.map(x=>x.map(pad).join(" ")).join("\n");cConc()};
@@ -1109,15 +1165,17 @@ let fModo="prob";
 const pDez=()=>{const L=LOT[$("pLot").value];$("pDez").innerHTML=Array.from({length:L.max-L.k+1},(_,i)=>`<option>${L.k+i}</option>`).join("")};
 const calc=()=>{
   if(fModo==="prob"){const lot=$("pLot").value,L=LOT[lot],q=+$("pDez").value||L.k,D=L.k,N=L.n,fx=FAIXA[lot],ap=comb(q,L.k);
-    const rows=Object.keys(fx).map(Number).sort((a,b)=>b-a).map(k=>{const p=comb(q,k)*comb(N-q,D-k)/comb(N,D);return`<tr><td>${fx[k]}</td><td>1 em ${Math.round(1/p).toLocaleString("pt-BR")}</td></tr>`}).join("");
-    $("fOut").innerHTML=`<div class="kp"><div><span class="note">Apostas simples</span><b>${ap.toLocaleString("pt-BR")}</b></div><div><span class="note">Custo</span><b>${brl(ap*L.price)}</b></div></div><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">Acertar</th><th style="text-align:left">Chance num sorteio</th></tr></thead><tbody>${rows}</tbody></table><p class="note">Chance de acertar exatamente esse número de dezenas com um jogo de ${q} dezenas. Preço de referência; confira na lotérica.</p>`}
+    const fk=Object.keys(fx).map(Number).sort((a,b)=>b-a),pr=(q,k)=>comb(q,k)*comb(N-q,D-k)/comb(N,D);
+    const todas=Array.from({length:L.max-D+1},(_,i)=>D+i).map(x=>`<tr class="${x===q?"at":""}"><td>${x}</td><td>${brl(comb(x,D)*L.price)}</td>${fk.map(k=>`<td>${umEm(pr(x,k))}</td>`).join("")}</tr>`).join("");
+    const rows=fk.map(k=>{const p=pr(q,k);return`<tr><td>${fx[k]}</td><td>${umEm(p)}</td></tr>`}).join("");
+    $("calcOut").innerHTML=`<div class="kp"><div><span class="note">Apostas simples</span><b>${ap.toLocaleString("pt-BR")}</b></div><div><span class="note">Custo</span><b>${brl(ap*L.price)}</b></div></div><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">Acertar</th><th style="text-align:left">Chance num sorteio</th></tr></thead><tbody>${rows}</tbody></table><p class="note">Chance de acertar exatamente esse número de dezenas com um jogo de ${q} dezenas. Preço de referência; confira na lotérica.</p><details class="faq"><summary>Comparar todas as quantidades de dezenas</summary><div class="tbx"><table class="tb"><thead><tr><th>Dezenas</th><th>Preço</th>${fk.map(k=>`<th>${fx[k]}</th>`).join("")}</tr></thead><tbody>${todas}</tbody></table></div></details>`}
   else if(fModo==="prem"){const v=parseFloat(($("mVal").value||"0").replace(/\./g,"").replace(",","."))||0,g=Math.max(1,+$("mGan").value||1),c=Math.max(1,+$("mCot").value||1),m=Math.min(c,Math.max(1,+$("mMin").value||1));
-    const porAp=v/g,porCota=porAp/c;$("fOut").innerHTML=v?`<div class="kp"><div><span class="note">Por aposta ganhadora</span><b>${brl(porAp)}</b></div><div><span class="note">Por cota</span><b>${brl(porCota)}</b></div><div style="background:var(--orange);color:#1d1200"><span>Você recebe</span><b>${brl(porCota*m)}</b></div></div><p class="note">Cálculo simples: prêmio dividido pelas apostas ganhadoras e pelas cotas do bolão.</p>`:'<div class="lock">Informe o valor do prêmio.</div>'}
-  else{const d=$("lData").value,h=$("lHora").value||"18:00";if(!d){$("fOut").innerHTML='<div class="lock">Escolha a data do sorteio.</div>';return}
+    const porAp=v/g,porCota=porAp/c;$("calcOut").innerHTML=v?`<div class="kp"><div><span class="note">Por aposta ganhadora</span><b>${brl(porAp)}</b></div><div><span class="note">Por cota</span><b>${brl(porCota)}</b></div><div style="background:var(--orange);color:#1d1200"><span>Você recebe</span><b>${brl(porCota*m)}</b></div></div><p class="note">Cálculo simples: prêmio dividido pelas apostas ganhadoras e pelas cotas do bolão.</p>`:'<div class="lock">Informe o valor do prêmio.</div>'}
+  else{const d=$("lData").value,h=$("lHora").value||"18:00";if(!d){$("calcOut").innerHTML='<div class="lock">Escolha a data do sorteio.</div>';return}
     const st=d.replace(/-/g,"")+"T"+h.replace(":","")+"00",[hh,mm]=h.split(":").map(Number),en=d.replace(/-/g,"")+"T"+pad((hh+(mm>=30?1:0))%24)+pad((mm+30)%60)+"00";
     const det=(($("lNota").value||"")+(lastGen?"\nMeus jogos:\n"+lastGen.games.map(x=>x.map(pad).join(" ")).join("\n"):"")+"\nBolões: Loterias Zimmermann · WhatsApp (47) 99289-3695").trim();
     const url="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Sorteio da loteria")+"&dates="+st+"/"+en+"&ctz=America/Sao_Paulo&details="+encodeURIComponent(det);
-    $("fOut").innerHTML=`<p>Lembrete para ${d.split("-").reverse().join("/")} às ${esc(h)}.</p><div class="acts"><a class="btn" href="${esc(url)}">Criar na Agenda do Google</a></div><p class="note">Abre a Agenda do Google com o lembrete pronto${lastGen?", incluindo os últimos jogos gerados":""}.</p>`}};
+    $("calcOut").innerHTML=`<p>Lembrete para ${d.split("-").reverse().join("/")} às ${esc(h)}.</p><div class="acts"><a class="btn" href="${esc(url)}">Criar na Agenda do Google</a></div><p class="note">Abre a Agenda do Google com o lembrete pronto${lastGen?", incluindo os últimos jogos gerados":""}.</p>`}};
 $("fModes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fModo=b.dataset.m;for(const x of $("fModes").children)x.setAttribute("aria-pressed",x===b);for(const el of document.querySelectorAll("#ferr .mode"))el.hidden=el.dataset.m!==fModo;calc()});
 ["pLot","pDez","mVal","mGan","mCot","mMin","lData","lHora","lNota"].forEach(id=>{$(id).addEventListener("input",calc);$(id).addEventListener("change",calc)});
 $("pLot").addEventListener("change",()=>{pDez();calc()});pDez();calc();
@@ -1314,15 +1372,36 @@ const viradaRun=()=>{if(!DRAWS.length)return;
   $("vTop").innerHTML=ord.map(x=>`<span class="cnt">${ball(x,"var(--mega)")}${f[x]}x</span>`).join("");
   $("vTopInfo").textContent=`Em ${n} edições da Mega da Virada. É só curiosidade: no próximo sorteio, toda dezena tem a mesma chance.`};
 
-/* ===== Raio-X do jogo (Mega-Sena) ===== */
+/* ===== Raio-X do jogo (Mega-Sena e Lotofácil) ===== */
 let rxSel=new Set();
-const rxDraw=()=>{$("rxNums").innerHTML=Array.from({length:60},(_,i)=>`<button type="button" data-n="${i+1}" class="${rxSel.has(i+1)?"on":""}" aria-pressed="${rxSel.has(i+1)}">${pad(i+1)}</button>`).join("");
-  $("rxCount").textContent=`(${rxSel.size} marcadas · de 6 a 15)`};
-$("rxNums").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=+b.dataset.n;
-  if(rxSel.has(n))rxSel.delete(n);else if(rxSel.size<15)rxSel.add(n);else toast("Máximo de 15 dezenas");rxDraw();$("rxTxt").value=[...rxSel].sort((a,b)=>a-b).map(pad).join(" ")});
-$("rxTxt").addEventListener("input",()=>{const n=[...new Set(($("rxTxt").value.match(/\d+/g)||[]).map(Number).filter(x=>x>=1&&x<=60))].slice(0,15);rxSel=new Set(n);rxDraw()});
-$("rxClear").addEventListener("click",()=>{rxSel=new Set();$("rxTxt").value="";rxDraw();$("rxOut").innerHTML=`<div class="lock">Marque de 6 a 15 dezenas e toque em <b>Fazer o raio-X</b>.</div>`;$("rxInfo").textContent=""});
-$("rxRand").addEventListener("click",()=>{rxSel=new Set();while(rxSel.size<6)rxSel.add(1+Math.floor(Math.random()*60));rxDraw();$("rxTxt").value=[...rxSel].sort((a,b)=>a-b).map(pad).join(" ");rxRun()});
+const rxL=()=>LOT[$("rxLot").value],rxLista=()=>[...rxSel].sort((a,b)=>a-b),rxEscreve=()=>{$("rxTxt").value=rxLista().map(pad).join(" ")};
+const rxDraw=()=>{const L=rxL(),q=rxSel.size,ok=q>=L.k;$("rxNums").className="nums"+(L===LOT.lf?" lf":"");$("rxNums").style.setProperty("--c",L.c);
+  $("rxNums").innerHTML=Array.from({length:L.n},(_,i)=>`<button type="button" data-n="${i+1}" class="${rxSel.has(i+1)?"on":""}" aria-pressed="${rxSel.has(i+1)}">${pad(i+1)}</button>`).join("");
+  $("rxCount").textContent=`(${q} marcadas · de ${L.k} a ${L.max})`;
+  $("rxPreco").hidden=!ok;if(ok)$("rxPreco").innerHTML=`<div><span class="note">Preço do jogo</span><b>${brl(comb(q,L.k)*L.price)}</b></div><div><span class="note">Chance de ${L.k} acertos</span><b>${umEm(comb(q,L.k)/comb(L.n,L.k))}</b></div>`};
+const rxVazio=()=>{const L=rxL();$("rxOut").innerHTML=`<div class="lock"><span>Marque de ${L.k} a ${L.max} dezenas e toque em <b>Fazer o raio-X</b>.</span></div>`;$("rxInfo").textContent=""};
+$("rxLot").addEventListener("change",()=>{rxSel=new Set();$("rxTxt").value="";$("rxTxt").placeholder=rxL()===LOT.lf?"Ex.: 01 02 04 05 07 09 10 12 13 15 18 20 21 23 25":"Ex.: 04 15 23 37 41 58";rxDraw();rxVazio()});
+$("rxNums").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=+b.dataset.n,max=rxL().max;
+  if(rxSel.has(n))rxSel.delete(n);else if(rxSel.size<max)rxSel.add(n);else toast(`Máximo de ${max} dezenas`);rxDraw();rxEscreve()});
+$("rxTxt").addEventListener("input",()=>{const L=rxL(),n=[...new Set(($("rxTxt").value.match(/\d+/g)||[]).map(Number).filter(x=>x>=1&&x<=L.n))].slice(0,L.max);rxSel=new Set(n);rxDraw()});
+$("rxClear").addEventListener("click",()=>{rxSel=new Set();$("rxTxt").value="";rxDraw();rxVazio()});
+$("rxRand").addEventListener("click",()=>{const L=rxL();rxSel=new Set();while(rxSel.size<L.k)rxSel.add(1+Math.floor(Math.random()*L.n));rxDraw();rxEscreve();rxRun()});
+/* Lotofácil: histórico e perfil, sem a parte de padrões, que é da Mega-Sena */
+const rxLf=a=>{const L=LOT.lf,k=a.length;
+  if(!DRAWS_LF.length){$("rxOut").innerHTML='<div class="lock">Carregando o histórico…</div>';baixarLf().then(ok=>{if(rxL()!==L)return;if(ok&&rxSel.size>=L.k)rxRun();else rxVazio()});return}
+  const S=new Set(a),c=Array(16).fill(0),ult=[];let best=0,bc=null;
+  for(const d of DRAWS_LF){const h=d[2].filter(x=>S.has(x)).length;c[h]++;ult[h]=d;if(h>=best){best=h;bc=d}}
+  const T=DRAWS_LF.length,ev=a.filter(x=>x%2===0).length,pe=DRAWS_LF.filter(d=>d[2].filter(x=>x%2===0).length===ev).length;
+  $("rxInfo").textContent=`${k} dezenas · ${T.toLocaleString("pt-BR")} concursos`;
+  $("rxOut").innerHTML=`<div style="margin-bottom:8px">${a.map(n=>ball(n,L.c)).join("")}</div>
+    <div class="rxb">Se você tivesse feito este jogo em todos os ${T.toLocaleString("pt-BR")} concursos</div>
+    <table class="tb"><thead><tr><th>Acertos</th><th>Vezes</th><th>Último concurso</th></tr></thead><tbody>${[15,14,13,12,11].map(h=>`<tr><td>${h}</td><td>${c[h].toLocaleString("pt-BR")}</td><td>${ult[h]?`${ult[h][0]} (${fmtD(ult[h][1])})`:"nunca"}</td></tr>`).join("")}</tbody></table>
+    <p class="note">Melhor resultado: ${best} acertos, no concurso ${bc[0]} (${fmtD(bc[1])}). Contagem por concurso, sem desdobrar as apostas.</p>
+    <div class="rxb">Perfil</div><p class="note" style="font-size:14px;margin:0">${ev} pares e ${k-ev} ímpares${k===15?`. ${Math.round(pe/T*100)}% dos resultados tiveram essa mesma divisão`:""}.</p>
+    <p class="note" style="margin-top:12px">Todo jogo tem a mesma chance de sair; o passado não muda o próximo sorteio.</p>
+    <div class="acts"><button class="btn" type="button" id="rxSave">Salvar em Meus números</button></div>`;
+  $("rxSave").onclick=()=>rxGuarda("lf",a)};
+const rxGuarda=(lot,a)=>{$("mLot").value=lot;mHint();$("mDez").value=a.map(pad).join(" ");$("mNome").focus();location.hash="meus"};
 const rxAlerts=a=>{const k=a.length,small=k<=8,out=[],S=new Set(a);
   const le31=a.filter(x=>x<=31).length;
   if(le31===k)out.push(["Todas as dezenas vão até 31","Parece um jogo de datas (dias de aniversário, casamento). É o padrão mais comum entre os apostadores."]);
@@ -1344,8 +1423,9 @@ const rxSuggest=a=>{const al0=rxAlerts(a).length;if(!al0)return null;
     const used=new Set(s);for(const i of idx){let n;do n=32+Math.floor(Math.random()*29);while(used.has(n));used.delete(s[i]);s[i]=n;used.add(n)}
     s.sort((x,y)=>x-y);if(!rxAlerts(s).length)return s}
   return null};
-const rxRun=()=>{const a=[...rxSel].sort((x,y)=>x-y),k=a.length;
-  if(k<6){toast("Marque pelo menos 6 dezenas");return}
+const rxRun=()=>{const a=rxLista(),k=a.length,L=rxL();
+  if(k<L.k){toast(`Marque pelo menos ${L.k} dezenas`);return}
+  if(L===LOT.lf){rxLf(a);return}
   if(!DRAWS.length){$("rxOut").innerHTML=`<div class="lock">Carregando o histórico…</div>`;return}
   const S=new Set(a),c={4:0,5:0,6:0},cv={4:0,5:0,6:0};let best=0,bc=0,lastQ=null,same=null;
   for(const [cn,dt,dz] of DRAWS){let h=0;for(const x of dz)if(S.has(x))h++;
@@ -1372,10 +1452,10 @@ const rxRun=()=>{const a=[...rxSel].sort((x,y)=>x-y),k=a.length;
     ${sug?`<div class="rxsug"><b>Versão menos comum do seu jogo</b><div style="margin:8px 0">${sug.map(n=>ball(n,a.includes(n)?"var(--mega)":"var(--orange)")).join("")}</div><p class="note" style="margin:0 0 8px">Em laranja, as dezenas trocadas. A chance de acertar é a mesma; o que muda é a tendência de dividir o prêmio.</p><div class="acts" style="margin-top:0"><button class="btn gh" type="button" id="rxUse">Usar esta versão</button></div></div>`:""}
     <p class="note" style="margin-top:12px">${d18?`Na Virada de 2018 (${d18[2].map(pad).join(" ")}), ${v18[2]} apostas acertaram e cada uma levou ${mi(v18[3])}. Em 2021, ${v21[2]} apostas dividiram ${mi(v21[2]*v21[3])}. `:""}Todo jogo tem a mesma chance de sair; o passado não muda o próximo sorteio.</p>
     <div class="acts"><button class="btn" type="button" id="rxSave">Salvar em Meus números</button><a class="btn or" href="#boloes">Ver bolões da Mega da Virada</a></div>`;
-  $("rxSave").onclick=()=>{$("mLot").value="mega";mHint();$("mDez").value=a.map(pad).join(" ");$("mNome").focus();location.hash="meus"};
+  $("rxSave").onclick=()=>rxGuarda("mega",a);
   if(sug)$("rxUse").onclick=()=>{rxSel=new Set(sug);rxDraw();$("rxTxt").value=sug.map(pad).join(" ");rxRun()}};
 $("rxRun").addEventListener("click",rxRun);
-rxDraw();
+rxDraw();rxVazio();
 $("ganWa").href=wa("Olá! Acho que ganhei na loteria. Como faço para receber o prêmio?");
 }
 </script>
