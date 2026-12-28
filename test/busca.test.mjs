@@ -32,3 +32,20 @@ test("os links internos apontam para páginas que existem, sem .html", async () 
     for (const [, j] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(j);
   }
 });
+
+test("o exemplo de fechamento cumpre a garantia de quadra que a página promete", async () => {
+  const html = await readFile(site("conteudo/fechamento-de-loteria.html"), "utf8");
+  const dezenas = [...html.matchAll(/<span class="ball">(\d\d)<\/span>/g)].map((m) => m[1]);
+  const jogos = [...html.matchAll(/<td>Jogo \d<\/td><td>([\d ]+)<\/td>/g)].map((m) => m[1].split(" "));
+  assert.equal(new Set(dezenas).size, 10);
+  assert.equal(jogos.length, 3);
+  for (const j of jogos) assert.ok(new Set(j).size === 6 && j.every((n) => dezenas.includes(n)));
+  let sorteios = 0;
+  for (let m = 0; m < 1 << 10; m++) {
+    const s = dezenas.filter((_, i) => m & (1 << i));
+    if (s.length !== 6) continue;
+    sorteios++;
+    assert.ok(jogos.some((j) => j.filter((n) => s.includes(n)).length >= 4), s.join(" "));
+  }
+  assert.equal(sorteios, 210);
+});
