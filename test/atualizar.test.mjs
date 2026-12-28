@@ -6,10 +6,13 @@ import { LOTERIAS } from "../scripts/api-caixa.mjs";
 
 // Usa o site real como base; os sorteios abaixo são fictícios.
 const html = await readFile(new URL("../site/index.html", import.meta.url), "utf8");
-const historico = JSON.parse(await readFile(new URL("../site/megasena.json", import.meta.url), "utf8"));
+const ler = async (n) => JSON.parse(await readFile(new URL(`../site/${n}`, import.meta.url), "utf8"));
+const historico = await ler("megasena.json");
+const historicos = { mega: historico, lf: await ler("lotofacil.json") };
 const cfg = S.lerConfig(html);
 const ult = Object.fromEntries(cfg.results.map((r) => [r.lot, parseInt(r.conc)]));
 const N = historico.length;
+const NL = historicos.lf.length;
 
 const seq = (k, i = 1) => Array.from({ length: k }, (_, j) => String(i + j).padStart(2, "0"));
 const br = (dias) => new Date(Date.UTC(2030, 0, 1 + dias)).toISOString().slice(0, 10).split("-").reverse().join("/");
@@ -25,10 +28,10 @@ const api = (troca = {}) => async (caminho) => {
   const cod = Object.keys(LOTERIAS).find((k) => LOTERIAS[k].api === nome);
   return resp(cod, c ? +c : ult[cod] + 1);
 };
-const rodar = (troca) => S.atualizar({ html, historico, buscar: api(troca), hoje: "2030-01-02" });
+const rodar = (troca) => S.atualizar({ html, historicos, buscar: api(troca), hoje: "2030-01-02" });
 
 test("o histórico publicado é válido e cada loteria tem prêmio e resultado", () => {
-  S.validarHistorico(historico);
+  for (const c in historicos) S.validarHistorico(historicos[c], c);
   for (const c of Object.keys(LOTERIAS)) assert.ok(cfg.prizes.some((p) => p[0] === c) && ult[c] > 0, c);
 });
 
@@ -63,7 +66,8 @@ test("regravar o CONFIG atual não altera nenhum byte", () => {
 test("atualiza tudo e não toca no resto do CONFIG nem da página", async () => {
   const r = await rodar();
   assert.deepEqual(r.erros, []);
-  assert.deepEqual(r.acrescentados, Array.from({ length: ult.mega + 1 - N }, (_, i) => N + 1 + i));
+  assert.deepEqual(r.acrescentados.mega, Array.from({ length: ult.mega + 1 - N }, (_, i) => N + 1 + i));
+  assert.deepEqual(r.acrescentados.lf, Array.from({ length: ult.lf + 1 - NL }, (_, i) => NL + 1 + i));
   const c = S.lerConfig(r.html);
   assert.deepEqual(c.hero, { lot: "mega", prize: "R$ 3,5 Milhões", date: "Sorteio quinta-feira, 03/01" });
   assert.equal(c.prizesUpdated, "atualizado em 02/01/2030");
@@ -76,16 +80,17 @@ test("atualiza tudo e não toca no resto do CONFIG nem da página", async () => 
   assert.equal(S.gravarConfig(r.html, Object.fromEntries(campos.map((k) => [k, cfg[k]]))), html);
 });
 
-test("preenche vários concursos atrasados da Mega-Sena, em ordem", async () => {
-  const r = await S.atualizar({ html, historico: historico.slice(0, -2), buscar: api(), hoje: "2030-01-02" });
-  assert.equal(r.acrescentados[0], N - 1);
-  S.validarHistorico(r.historico);
+test("preenche vários concursos atrasados de cada histórico, em ordem", async () => {
+  const r = await S.atualizar({ html, historicos: { mega: historico.slice(0, -2), lf: historicos.lf.slice(0, -2) }, buscar: api(), hoje: "2030-01-02" });
+  assert.equal(r.acrescentados.mega[0], N - 1);
+  assert.equal(r.acrescentados.lf[0], NL - 1);
+  for (const c in historicos) S.validarHistorico(r.historicos[c], c);
 });
 
 test("falha no meio do histórico não cria lacuna", async () => {
   const r = await rodar({ megasena: resp("mega", ult.mega + 3), [`megasena/${N + 2}`]: new Error("HTTP 500") });
-  assert.deepEqual(r.acrescentados, [N + 1]);
-  S.validarHistorico(r.historico);
+  assert.deepEqual(r.acrescentados.mega, [N + 1]);
+  S.validarHistorico(r.historicos.mega);
   assert.match(r.erros[0], /histórico/);
 });
 
@@ -98,10 +103,10 @@ test("loteria com dado inválido ou antigo mantém o que o site já mostra", asy
 });
 
 test("sem resposta da CAIXA nada muda", async () => {
-  const r = await S.atualizar({ html, historico, buscar: async () => { throw new Error("HTTP 403"); }, hoje: "2030-01-02" });
+  const r = await S.atualizar({ html, historicos, buscar: async () => { throw new Error("HTTP 403"); }, hoje: "2030-01-02" });
   assert.equal(r.erros.length, 6);
   assert.equal(r.html, html);
-  assert.deepEqual(r.historico, historico);
+  assert.deepEqual(r.historicos, historicos);
 });
 
 test("cliente usa o segundo servidor quando o primeiro recusa", async () => {
