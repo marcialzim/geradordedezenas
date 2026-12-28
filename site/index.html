@@ -742,10 +742,10 @@ const CONFIG={
   hero:{lot:"mega",prize:"R$ 1 Bilhão",date:"Sorteio sexta-feira, 01/01"},
   // Dias fixos de sorteio (padrão da CAIXA). dom = 11h; demais 21h, exceto onde indicado
   semana:{0:["mega","lf","quina","time","dia","fed"],1:["lf","quina","lmania","dupla","dia","sete"],2:["mega","lf","quina","time","dia"],3:["mais","lf","quina","lmania","dupla","dia","sete","fed"],4:["mega","lf","quina","time","dia"],5:["mais","lf","quina","lmania","dupla","dia","sete"],6:[]},
-  // Datas com programação especial (cronograma oficial CAIXA, dez/2026). [] = sem sorteio
-  especial:{"2026-12-23":["mais","lf","quina","lmania","dupla","dia","sete","fed"],"2026-12-24":["lf","quina","time","dia"],"2026-12-25":[],"2026-12-26":[],"2026-12-27":["mais","lf","quina","time","dia"],"2026-12-28":["lf","quina","lmania","dupla","dia","sete"],"2026-12-29":["lf","quina","time","dia"],"2026-12-30":["mais","lf","quina","lmania","dupla","dia","sete"],"2026-12-31":[],"2027-01-01":["mega"]},
-  horarioEspecial:{"2026-12-24":"17h","2027-01-01":"11h"},
-  notaEspecial:{"2026-12-25":"Feriado de Natal","2026-12-31":"Apostas da Mega da Virada até 22h","2027-01-01":"Mega da Virada","2026-12-23":"Federal especial de Natal"},
+  // Datas com programação especial (cronogramas oficiais de dez/2026 e jan/2027, conferidos até 31/01/2027). [] = sem sorteio
+  especial:{"2026-12-28":["lf","quina","lmania","dupla","dia","sete"],"2026-12-29":["lf","quina","time","dia"],"2026-12-30":["mais","lf","quina","lmania","dupla","dia","sete"],"2026-12-31":[],"2027-01-01":["mega"],"2027-01-03":[]},
+  horarioEspecial:{"2027-01-01":"11h"},
+  notaEspecial:{"2026-12-31":"Apostas da Mega da Virada até 22h","2027-01-01":"Mega da Virada","2027-01-24":"Federal: extração especial Enricou"},
   // Mega da Virada: a faixa do topo aparece até 2 horas depois do sorteio. As cotas de bolão no site oficial encerram depois das outras apostas
   virada:{concurso:3100,apostas:"2026-12-31T22:00:00-03:00",boloes:"2027-01-01T09:00:00-03:00",sorteio:"2027-01-01T11:00:00-03:00"},
   prizesUpdated:"atualizado em 27/12/2026",
@@ -1126,7 +1126,7 @@ $("pLot").addEventListener("change",()=>{pDez();calc()});pDez();calc();
   const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
   const DS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
   const now=new Date(),next={};
-  CONFIG.prizes.forEach(([k,v,d])=>{const m=/(\d{2})\/(\d{2})/.exec(d);if(!m)return;let y=now.getFullYear();if(+m[2]<now.getMonth()+1-6)y++;next[k]={date:`${y}-${m[2]}-${m[1]}`,v}});
+  CONFIG.prizes.forEach(([k,v,d])=>{const m=/(\d{2})\/(\d{2})/.exec(d);if(!m)return;let y=now.getFullYear();if(+m[2]<now.getMonth()+1-6)y++;else if(+m[2]>now.getMonth()+1+6)y--;next[k]={date:`${y}-${m[2]}-${m[1]}`,v}});
   $("days").innerHTML=Array.from({length:7},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),k=iso(d),wd=d.getDay();
     let list=(k in CONFIG.especial?CONFIG.especial[k]:CONFIG.semana[wd]).filter(l=>!next[l]||next[l].date<=k);
     const hr=l=>CONFIG.horarioEspecial[k]||(wd===0?"11h":l==="fed"?"20h":"21h");
@@ -1168,6 +1168,7 @@ tDez();turma();
 
 /* ===== Mundo das Loterias: para acrescentar, inclua um item no início da lista ===== */
 const MUNDO=[
+ {k:"Brasil",c:"var(--quina)",t:"A primeira loteria do Brasil",big:"1784",p:"Foi em Vila Rica, hoje Ouro Preto (MG). A Câmara Municipal criou uma loteria para ajudar a pagar a obra da nova Casa de Câmara e Cadeia.",src:["BNLData","https://bnldata.com.br/?p=168765"],tk:"A primeira loteria do Brasil foi em 1784, em Vila Rica, hoje Ouro Preto (MG)"},
  {k:"Ganhadores",c:"var(--mega)",t:"Uma aposta simples fechou o ano",big:"R$ 15,3 milhões",p:"No concurso 3099, o último da Mega-Sena antes da Virada, um único jogo simples de seis dezenas feito em Campo Grande (MS) acertou a sena sozinho. Agora todas as apostas valem para o sorteio de 1º de janeiro.",src:["SBT News","https://sbtnews.sbt.com.br/noticia/brasil/aposta-simples-de-campo-grande-ms-leva-sozinha-premio-da-mega-sena"],cta:["Ver resultados","#resultados"],tk:"Concurso 3099: aposta simples de Campo Grande (MS) levou R$ 15,3 milhões"},
  {k:"Prêmio",c:"var(--mega)",t:"O primeiro bilhão da Mega",big:"R$ 1,09 bilhão",p:"A Mega da Virada 2025 (concurso 2955) pagou o maior prêmio da história da Mega-Sena, dividido entre 6 apostas — cerca de R$ 182 milhões para cada uma.",src:["Forbes Brasil","https://forbes.com.br/forbes-money/2026/01/os-maiores-premios-ja-pagos-pela-mega-sena/"],cta:["Ver bolões da Mega da Virada","#boloes"],tk:"Recorde no Brasil: a Mega da Virada 2025 pagou R$ 1,09 bilhão"},
  {k:"Mundo",c:"#c8102e",t:"O maior prêmio do planeta",big:"US$ 2,04 bilhões",p:"Em novembro de 2022, um único bilhete da Powerball vendido num posto de Altadena, na Califórnia, levou o maior prêmio de loteria já pago no mundo.",src:["NPR","https://www.npr.org/2022/11/08/1135068822/powerball-jackpot-drawing-delayed"],tk:"Recorde mundial: US$ 2,04 bilhões na Powerball (EUA, 2022)"},

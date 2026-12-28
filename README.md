@@ -21,7 +21,7 @@ Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualiza
 - Só entram dezenas distintas dentro da faixa de cada loteria. O histórico da Mega-Sena nunca fica com lacuna.
 - Se uma loteria falhar, o site mantém o último dado dela, as outras são atualizadas e a execução aparece com erro no GitHub.
 - Prêmios são arredondados para baixo.
-- O script só mexe em `hero`, `prizes`, `prizesUpdated`, `results` e `resultsUpdated`, dentro do `CONFIG`. O calendário (`semana`, `especial`), os prazos da Mega da Virada (`virada`) e os cartões "Mundo das Loterias" continuam manuais.
+- O script só mexe em `hero`, `prizes`, `prizesUpdated`, `results` e `resultsUpdated`, dentro do `CONFIG`. O calendário (`semana`, `especial`), os prazos da Mega da Virada (`virada`) e os cartões "Mundo das Loterias" são cuidados por uma tarefa semanal do Claude, que confere o cronograma oficial do mês e abre um pull request.
 
 ## Contagem de visitas
 
