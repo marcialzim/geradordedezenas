@@ -358,19 +358,22 @@ input,select{width:100%;min-height:46px;font:16px "Nunito Sans",sans-serif;paddi
 .mode[hidden]{display:none}
 textarea{width:100%;font:16px/1.45 "Nunito Sans",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);resize:vertical}
 .orig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:14px;margin-top:10px}.orig b{text-align:right}
+.apr{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:12px}.apr img{flex:none;width:96px;height:96px;object-fit:cover;object-position:top}#aprEx[hidden]{display:none}
+.apr strong{display:block;font:700 16px Poppins,sans-serif}.apr p{margin:2px 0 8px;font-size:15px;line-height:1.4}.apr button{min-height:40px;padding:6px 14px;font-size:14px}
 .famrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}
 .hit{outline:3px solid #f3b61f;outline-offset:1px}.miss{opacity:.35}
 .cres{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}.cres b{min-width:120px}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}.kp div{background:var(--soft);border-radius:10px;padding:10px}.kp b{display:block;font:800 22px Poppins,sans-serif}
 </style>
 <section id="gerador"><div class="w">
-  <div class="dzh"><div><h2>Dezenas da Sorte</h2><p class="sub" style="margin-bottom:0">Seu sonho, seu signo, sua família, suas datas: transforme o que é seu em dezenas para jogar. É grátis.</p></div><a class="btn or big" href="#oForm" id="dzGo">Gerar minhas dezenas</a></div>
-  <p class="note" style="font-size:15px;margin:18px 0 16px">Escolha o jeito de gerar: pelo nome, pelo sonho, pelo signo, pela família, pelos números do dia a dia ou pela estatística. As dezenas são calculadas no seu aparelho.</p>
+  <div class="dzh"><div><h2>Dezenas da Sorte</h2><p class="sub" style="margin-bottom:0">A Turma da Sorte mostra como transformar seu nome, seu nascimento, seu sonho e sua família em dezenas para jogar. É grátis.</p></div><a class="btn or big" href="#oForm" id="dzGo">Gerar minhas dezenas</a></div>
+  <p class="note" style="font-size:15px;margin:18px 0 16px">Cada personagem apresenta um jeito de gerar e empresta o próprio exemplo: pelo nome, pelo sonho, pelo signo, pela família, pelos números do dia a dia ou pela estatística. As dezenas são calculadas no seu aparelho.</p>
   <div class="tool">
     <form class="card" id="oForm">
       <label for="oLot">Loteria</label><select id="oLot"></select>
       <label>Jeito de gerar</label>
       <div class="modes" id="oModes"><button type="button" data-m="nome" aria-pressed="true">Nome e nascimento</button><button type="button" data-m="sonho" aria-pressed="false">Por sonho</button><button type="button" data-m="signo" aria-pressed="false">Por signo</button><button type="button" data-m="fam" aria-pressed="false">Casal, família ou pet</button><button type="button" data-m="dia" aria-pressed="false">Números do dia a dia</button><button type="button" data-m="data" aria-pressed="false">Data especial</button><button type="button" data-m="num" aria-pressed="false">Numerologia</button><button type="button" data-m="est" aria-pressed="false">Estatística</button><button type="button" data-m="eq" aria-pressed="false">Jogo equilibrado</button><button type="button" data-m="surp" aria-pressed="false">Surpresinha</button></div>
+      <div class="apr"><img id="aprImg" src="img/turma-zimm.webp" width="96" height="96" alt="" loading="lazy"><div aria-live="polite"><strong id="aprNome">Seu Zimm</strong><p id="aprFala">Eu ponho meu nome e meu nascimento. Sorte sob medida, meu filho!</p><button class="btn gh" type="button" id="aprEx">Ver o exemplo do Seu Zimm</button></div></div>
       <div class="mode" data-m="nome"><label for="dzNome">Seu nome completo</label><input id="dzNome" autocomplete="name" placeholder="Ex.: Maria da Silva"><label for="dzNasc">Data de nascimento</label><input id="dzNasc" type="date"><p class="note">O mesmo nome e a mesma data geram sempre os mesmos jogos.</p></div>
       <div class="mode" data-m="sonho" hidden><label for="oSonho">Conte o sonho</label><textarea id="oSonho" rows="5" placeholder="Ex.: sonhei que estava numa praia com meu cachorro, chovia e eu achava dinheiro na areia"></textarea><p class="note">Cada tema do sonho (água, animal, família, dinheiro…) tem uma dezena numa tabela inspirada nas tabelas populares de sonhos. O que faltar vem do próprio texto.</p></div>
       <div class="mode" data-m="signo" hidden><label for="oSigno">Signo</label><select id="oSigno"></select><label for="oSdia">Dia da semana do sorteio</label><select id="oSdia"></select><p class="note">Usa a posição do signo no zodíaco e os ciclos de 12, mais o dia da semana e o dia de hoje. Muda a cada dia.</p></div>
@@ -1077,8 +1080,30 @@ const oDez=()=>{const L=LOT[$("oLot").value];$("oDez").innerHTML=Array.from({len
 $("oLot").addEventListener("change",oDez);oDez();
 let oModo="nome";
 $("dzGo").onclick=e=>{e.preventDefault();$("oForm").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const f=document.querySelector("#oForm .mode:not([hidden]) input,#oForm .mode:not([hidden]) textarea");if(f)f.focus({preventScroll:true})},450)};
-const setO=m=>{oModo=m;for(const b of $("oModes").children)b.setAttribute("aria-pressed",b.dataset.m===m);for(const el of document.querySelectorAll("#oForm .mode"))el.hidden=el.dataset.m!==m;if(m==="est"){$("oLot").value="mega";oDez()}};
+/* Turma da Sorte: quem apresenta cada jeito de gerar. ex preenche os campos com os dados do personagem (inventados). */
+const APR={
+  nome:{q:"Seu Zimm",de:"do",i:"zimm",f:"Eu ponho meu nome e meu nascimento. Sorte sob medida, meu filho!",ex:{dzNome:"Heinrich Zimmermann",dzNasc:"1958-03-19"}},
+  sonho:{q:"Seu Bolão",de:"do",i:"bolao",f:"Sonhei com festa, mesa farta e praia. Tô sentindo, tô sentindo!",ex:{oSonho:"Sonhei com uma festa na praia: a mesa cheia de cuca, música alta, minha mãe chamando e um cachorro com o pastel na boca"}},
+  signo:{q:"Raspinha",de:"da",i:"raspinha",f:"Aquariana, óbvio. Olha isso: até o signo vira dezena!",ex:{oSigno:"11"}},
+  fam:{q:"Fézinha",de:"da",i:"fezinha",f:"Aqui entra a família toda, meu anjo! Comecei por mim e pelo meu irmão, o Zebrinha.",ex:{oFamTipo:"familia",oFn0:"Terezinha",oFd0:"1969-06-13",oFn1:"José",oFd1:"1974-10-24",oFamData:""}},
+  dia:{q:"Tio Zebrinha",de:"do",i:"zebrinha",f:"Número da casa, telefone, até a placa da van. Confia no Tio!",ex:{oPlaca:"",oFone:"",oCasa:"1352",oDatas:"Dia da grande zebra 24/10/1994",oOutros:"7, 21"}},
+  data:{q:"Fézinha",de:"da",i:"fezinha",f:"O 14 é da Nair, meu anjo. Toda data tem uma história!",ex:{dzData:"1961-08-14",dzDataLab:"aniversário da Nair"}},
+  num:{q:"Dona Dica",de:"da",i:"dica",f:"Eu só somo as letras, meu caro. O significado fica por sua conta.",ex:{dzNumNome:"Dalva Schneider",dzNumNasc:"1974-05-06"}},
+  est:{q:"Dona Dica",de:"da",i:"dica",f:"Estatisticamente falando, isto mostra o passado. O globo não tem memória!"},
+  eq:{q:"Dona Dica",de:"da",i:"dica",f:"Pares, ímpares, altas e baixas. Fica bonito, mas a chance é a mesma, meu caro."},
+  surp:{q:"Velho Fritz",de:"do",i:"fritz",f:"Ach... No meu tempo, sorteio tinha manivela. Agora é só tocar no botão."}};
+const setApr=m=>{const a=APR[m];$("aprImg").src=`img/turma-${a.i}.webp`;$("aprNome").textContent=a.q;$("aprFala").textContent=a.f;$("aprEx").hidden=!a.ex;$("aprEx").textContent=`Ver o exemplo ${a.de} ${a.q}`};
+/* o exemplo guarda o que a pessoa já tinha escrito; o segundo toque devolve */
+let aprAntes=null;
+const aprVolta=()=>{if(aprAntes)for(const[id,v]of aprAntes)$(id).value=v;aprAntes=null};
+$("aprEx").onclick=()=>{if(aprAntes){aprVolta();setApr(oModo);const f=document.querySelector(`#oForm .mode[data-m=${oModo}] :is(input,textarea,select)`);if(f)f.focus();return}
+  const ex=Object.entries(APR[oModo].ex);aprAntes=ex.map(([id])=>[id,$(id).value]);for(const[id,v]of ex)$(id).value=v;
+  $("oForm").requestSubmit();$("aprEx").textContent="Agora com os meus dados";if(matchMedia("(max-width:860px)").matches)$("oTit").scrollIntoView({behavior:"smooth",block:"center"})};
+const setO=m=>{aprVolta();oModo=m;setApr(m);for(const b of $("oModes").children)b.setAttribute("aria-pressed",b.dataset.m===m);for(const el of document.querySelectorAll("#oForm .mode"))el.hidden=el.dataset.m!==m;if(m==="est"){$("oLot").value="mega";oDez()}};
 $("oModes").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setO(b.dataset.m)});
+/* links dos vídeos: #gerador-sonho, #gerador-nome... abrem direto naquele jeito de gerar */
+let mexeu=false;for(const ev of["wheel","touchstart","keydown","pointerdown"])addEventListener(ev,()=>{mexeu=true},{passive:true});
+const abreModo=()=>{const m=location.hash.match(/^#gerador-(\w+)$/);if(m&&APR[m[1]]){setO(m[1]);const f=$("oForm");let n=0;const vai=()=>{f.scrollIntoView({behavior:"instant",block:"start"});if(++n<8&&!mexeu)setTimeout(vai,250)};vai()}};addEventListener("load",abreModo);addEventListener("hashchange",abreModo);
 const famRow=(i)=>`<div class="famrow"><div><label for="oFn${i}">Nome</label><input id="oFn${i}" class="fn" autocomplete="off"></div><div><label for="oFd${i}">Nascimento</label><input id="oFd${i}" class="fd" type="date"></div></div>`;
 let famN=2;$("oFamLista").innerHTML=famRow(0)+famRow(1);
 $("oFamAdd").onclick=()=>{if(famN>=8)return;$("oFamLista").insertAdjacentHTML("beforeend",famRow(famN++))};
