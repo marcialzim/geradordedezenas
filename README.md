@@ -42,6 +42,7 @@ Os números aparecem em `/painel`, que só abre com o link que tem a chave. Para
 ## Busca do Google
 
 - Página pública nova: ponha `canonical` nela e o endereço, sem `.html`, em `site/sitemap.xml`. `npm test` confere os dois.
+- Página em `site/conteudo/`: mostra o autor e a data em `<p class="by">`, iguais aos do bloco `Article`. Mude a data de atualização só quando o conteúdo mudar ou for conferido de novo. `npm test` confere.
 - A marca `google-site-verification` em `site/index.html` prova ao Search Console que o site é da lotérica. Não retire.
 - O endereço e o horário da matriz aparecem em quatro lugares: `CONFIG.units` e os dados estruturados (`"@type": "Store"`) de `site/index.html`, e o texto e os dados estruturados de `site/loterica-em-gaspar.html`. Mude todos juntos, e também o Perfil da Empresa no Google.
 

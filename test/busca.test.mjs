@@ -75,3 +75,20 @@ test("a página dos números da Mega da Virada bate com o histórico dos sorteio
   for (const k of [1, 2, 3, 4, 5]) assert.ok(html.includes(`<tr><td><b>${k}</b></td><td>${com(k).join(" · ")}</td></tr>`), `${k} vezes`);
   assert.equal(com(1).length + com(2).length + com(3).length + com(4).length + com(5).length + com(0).length, 60);
 });
+
+test("cada página de conteúdo mostra autor e data, iguais aos dados para o Google", async () => {
+  for (const n of (await readdir(site("conteudo"))).filter((x) => x.endsWith(".html") && x !== "index.html")) {
+    const html = await readFile(site(`conteudo/${n}`), "utf8");
+    const artigos = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1])).filter((d) => d["@type"] === "Article");
+    assert.equal(artigos.length, 1, n);
+    const [a] = artigos;
+    const linha = html.match(/<p class="by">(.*?)<\/p>/)?.[1] ?? "";
+    assert.ok(linha.includes(a.author.name), n);
+    const datas = [...linha.matchAll(/<time datetime="([\d-]+)">(\d\d)\/(\d\d)\/(\d{4})<\/time>/g)].map((m) => { assert.equal(m[1], `${m[4]}-${m[3]}-${m[2]}`); return m[1]; });
+    assert.equal(datas[0], a.datePublished, n);
+    // A página das dezenas se atualiza sozinha a cada sorteio e não informa uma data fixa
+    if (a.dateModified) assert.equal(datas[1] ?? datas[0], a.dateModified, n);
+    else assert.match(linha, /depois de cada sorteio/, n);
+    assert.ok(!a.dateModified || a.dateModified >= a.datePublished, n);
+  }
+});
