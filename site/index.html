@@ -358,6 +358,7 @@ input,select{width:100%;min-height:46px;font:16px "Nunito Sans",sans-serif;paddi
 .mode[hidden]{display:none}
 textarea{width:100%;font:16px/1.45 "Nunito Sans",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);resize:vertical}
 .orig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:14px;margin-top:10px}.orig b{text-align:right}
+.gcta{margin-top:16px;background:var(--soft);border-radius:14px;padding:16px;text-align:center}.gcta p{margin:0 0 12px}.gcta .btn{width:100%;max-width:420px}
 .apr{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:12px}.apr img{flex:none;width:96px;height:96px;object-fit:cover;object-position:top}#aprEx[hidden]{display:none}
 .apr strong{display:block;font:700 16px Poppins,sans-serif}.apr p{margin:2px 0 8px;font-size:15px;line-height:1.4}.apr button{min-height:40px;padding:6px 14px;font-size:14px}
 .famrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}
@@ -388,7 +389,8 @@ textarea{width:100%;font:16px/1.45 "Nunito Sans",sans-serif;padding:10px 12px;bo
       <div class="acts"><button class="btn" type="submit">Gerar dezenas</button></div>
       <p class="note">Nenhum método aumenta a chance de acerto: cada sorteio é aleatório e toda combinação tem a mesma chance.</p>
     </form>
-    <div><div class="bar"><span id="oTit">Seus jogos</span><small id="oInfo"></small></div><div class="panel out" id="oOut"><div class="lock">Escolha um jeito de gerar e toque em <b>Gerar dezenas</b>.</div></div></div>
+    <div><div class="bar"><span id="oTit">Seus jogos</span><small id="oInfo"></small></div><div class="panel out" id="oOut"><div class="lock">Escolha um jeito de gerar e toque em <b>Gerar dezenas</b>.</div></div>
+      <div class="gcta"><p><b>Gostou das dezenas?</b> Veja também os bolões da nossa lotérica, no site oficial das loterias.</p><a class="btn or big" id="cxGer" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115" data-alterna>Ver bolões da Loterias Zimmermann</a></div></div>
   </div>
 </div></section>
 <style>
@@ -1116,7 +1118,7 @@ const renderO=()=>{const g=lastO,L=LOT[g.lot];$("oTit").textContent=g.title;$("o
   if(g.extra)out+=g.extra;
   if(!user){out+=`<div class="acts" style="align-items:center"><button class="btn" type="button" id="oUnl">Liberar ${h===1?"a última dezena":"as "+h+" dezenas restantes"}</button><span class="note">Cadastro grátis e rápido.</span></div>`;$("oOut").innerHTML=out;$("oUnl").onclick=()=>needUser(renderO);return}
   const flat=g.games.map(x=>x.map(y=>y[0]));
-  out+=`<p class="note">Custo de referência: ${brl(g.games.length*comb(g.size,L.k)*L.price)}.</p><div class="acts"><button class="btn" type="button" id="oSave">Salvar na minha conta</button><button class="btn gh" type="button" id="oCopy">Copiar</button><a class="btn or" href="${esc(cxUrl(CONFIG.caixaUnits[0][0]))}" data-alterna>Ver bolões da nossa lotérica</a><button class="btn gh" type="button" id="oToF">Usar no fechamento</button></div>`;
+  out+=`<p class="note">Custo de referência: ${brl(g.games.length*comb(g.size,L.k)*L.price)}.</p><div class="acts"><button class="btn" type="button" id="oSave">Salvar na minha conta</button><button class="btn gh" type="button" id="oCopy">Copiar</button><button class="btn gh" type="button" id="oToF">Usar no fechamento</button></div>`;
   $("oOut").innerHTML=out;
   $("oSave").onclick=()=>saveGames(g.title,g.lot,flat);
   $("oCopy").onclick=()=>navigator.clipboard.writeText(flat.map(x=>x.map(pad).join(" ")).join("\n")).then(()=>toast("Copiado!"),()=>toast("Não deu para copiar"));

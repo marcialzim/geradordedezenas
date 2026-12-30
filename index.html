@@ -41,7 +41,7 @@ h2{margin:0 0 4px;font-size:24px;line-height:1.1}
 .check input{width:22px;height:22px;flex:none;margin-top:1px}
 .erro{color:#c0392b;font-size:14px;margin-top:8px;min-height:1em}
 .links a{display:block;text-align:center;margin-top:12px;padding:14px;border-radius:12px;font-weight:800;text-decoration:none}
-.l1{background:var(--azul);color:#fff}.l2{background:#25d366;color:#08311a}
+.l1{background:var(--azul);color:#fff}.l2{background:#25d366;color:#08311a}.l3{background:#fff;color:var(--azul);border:2px solid var(--azul)}
 .hide{display:none}
 textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid #d5deea;border-radius:10px;resize:vertical;color:var(--ink);background:#fff}
 textarea:focus{outline:none;border-color:var(--azul)}
@@ -142,6 +142,7 @@ footer b{color:var(--azul)}
     </details>
     <div class="erro" id="erroG"></div>
     <button id="btnGerar">Gerar minhas dezenas</button>
+    <div class="links"><a class="l3" href="https://loteriaszimmermann.com.br/">Ir para o site da Loterias Zimmermann</a></div>
   </section>
 
   <!-- Resultado parcial + cadastro -->
@@ -167,7 +168,8 @@ footer b{color:var(--azul)}
 
     <div class="hide links" id="final">
       <p class="aviso">Pronto! Este é o seu jogo completo. Boa sorte! 🍀</p>
-      <a class="l1" id="lnkBolao" href="#" target="_blank" rel="noopener">Ver bolões da Loterias Zimmermann</a>
+      <a class="l1" href="https://loteriaszimmermann.com.br/">Ir para o site da Loterias Zimmermann</a>
+      <a class="l3" id="lnkBolao" href="#" target="_blank" rel="noopener">Ver bolões da Loterias Zimmermann</a>
       <a class="l2" id="lnkWhats" href="#" target="_blank" rel="noopener">Falar no WhatsApp da lotérica</a>
       <button type="button" id="btnNovo" style="background:#e6edf6">Gerar outro jogo</button>
     </div>
