@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+
+const html = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+const bloco = html.match(/const APR=(\{[\s\S]*?\});\nconst setApr/);
+const APR = new Function("return " + bloco[1])();
+const form = html.slice(html.indexOf('id="oForm"'), html.indexOf("</form>", html.indexOf('id="oForm"')));
+
+test("todo jeito de gerar tem um personagem, com imagem e fala", () => {
+  const modos = [...form.matchAll(/<button type="button" data-m="(\w+)"/g)].map((m) => m[1]);
+  assert.equal(modos.length, 10);
+  assert.deepEqual(Object.keys(APR).sort(), modos.sort());
+  for (const a of Object.values(APR)) {
+    assert.ok(a.q && a.f);
+    assert.ok(existsSync(new URL(`../site/img/turma-${a.i}.webp`, import.meta.url)), a.i);
+  }
+});
+
+test("os exemplos preenchem campos que existem", () => {
+  for (const [modo, a] of Object.entries(APR))
+    for (const id of Object.keys(a.ex ?? {}))
+      assert.ok(form.includes(`id="${id}"`) || /^oF[nd][01]$/.test(id), `${modo}: ${id}`);
+});

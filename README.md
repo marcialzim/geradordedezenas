@@ -10,6 +10,7 @@ Este repositório guarda duas páginas separadas:
 - `site/`: o site (página principal, históricos da Mega-Sena e da Lotofácil e guias).
 - `site/fechamento.js`: calcula os fechamentos no aparelho do visitante, por até 8 segundos, e confere a garantia em todos os casos.
 - `scripts/atualizar.mjs`: lê a API da CAIXA, valida e atualiza prêmios, resultados, `site/megasena.json` e `site/lotofacil.json`.
+- Turma da Sorte no gerador: o bloco `APR` de `site/index.html` diz quem apresenta cada jeito de gerar, a fala e o exemplo. Nos vídeos, `#gerador-sonho`, `#gerador-nome`, `#gerador-fam` etc. abrem direto naquele jeito.
 - `site/data/boloes.json`: bolões em destaque. Veja [como editar](docs/boloes.md).
 - `cloudflare/worker.js`: serve o site e repassa à rotina os dados da CAIXA.
 - `cadastros/`: recebe os cadastros do site numa planilha do Google ([como configurar](cadastros/LEIA-ME.md)).
