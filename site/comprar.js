@@ -28,7 +28,8 @@
    "fora" = nem a página geral mostra bolões (vale até "ate"; depois volta a "geral", para um aviso esquecido não travar a venda).
    Quem volta para cá depois de tentar comprar responde se os bolões apareceram: é o sinal que não depende da internet da lotérica. */
 (() => {
-  const GERAL = "https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa", UNIDADE = /\/bolao-caixa\/0(\d{5})$/;
+  // "/bolao-caixa" sem código só abre para quem já entrou na conta; sem login, cai na página inicial (visto em 31/12/2026).
+  const GERAL = "https://www.loteriasonline.caixa.gov.br/silce-web/#/inicio-bolao", UNIDADE = /\/bolao-caixa\/0(\d{5})$/;
   const B = "display:block;width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:15px;margin-top:12px;font-family:inherit;font-weight:800;font-size:17px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;";
   const LARANJA = B + "background:#f39200;color:#1d1200", CINZA = B + "background:#e6eaf0;color:#1b2533", VERDE = B + "background:#25d366;color:#06331a";
   const AJUDA = "https://wa.me/5547992893695?text=" + encodeURIComponent("Olá! Tentei comprar um bolão pelo site e os bolões não apareceram. Podem me ajudar?");
@@ -66,7 +67,7 @@
   const comoAchar = (codigo) => {
     ultimo = codigo;
     const d = janela(`<b ${TITULO}>Nossos bolões estão em outro caminho</b>O link direto do site oficial está com falha. Pela página geral, você acha assim:
-<ol style="margin:12px 0 0;padding-left:22px"><li>No campo <b>Lotéricas</b>, digite ou cole <b style="font-size:20px;letter-spacing:1px;white-space:nowrap">${codigo}</b>.</li><li>Escolha <b>Loterias Zimmermann</b>.</li><li>Toque em <b>Aplicar</b>.</li></ol>
+<ol style="margin:12px 0 0;padding-left:22px"><li>Toque em <b>Compre seu bolão</b>. Se o site pedir, entre na sua conta e toque de novo.</li><li>No campo <b>Lotéricas</b>, digite ou cole <b style="font-size:20px;letter-spacing:1px;white-space:nowrap">${codigo}</b>.</li><li>Escolha <b>Loterias Zimmermann</b>.</li><li>Toque em <b>Aplicar</b>.</li></ol>
 <a href="${GERAL}" style="${LARANJA}">Copiar o código e abrir</a>`);
     d.querySelector("a").addEventListener("click", () => { navigator.clipboard?.writeText(codigo).catch(() => {}); });
   };
@@ -118,7 +119,7 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(perguntar, 300); });
 
   addEventListener("click", (e) => {
-    const a = e.target.closest?.('a[href*="/bolao-caixa"]');
+    const a = e.target.closest?.('a[href*="/bolao-caixa"],a[href*="/inicio-bolao"]');
     if (!a) return;
     if (desviarCompra(a.href)) e.preventDefault();
     else guardar(a.href);
@@ -156,7 +157,7 @@
   if (!ativo) return;
 
   addEventListener("click", (e) => {
-    const a = e.target.closest?.('a[href*="/bolao-caixa"]');
+    const a = e.target.closest?.('a[href*="/bolao-caixa"],a[href*="/inicio-bolao"]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
     if (!PAUSA) { abriuEm = Date.now(); destino = a.href; return; }
     e.preventDefault();
