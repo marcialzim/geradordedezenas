@@ -68,6 +68,7 @@
     ultimo = codigo;
     const d = janela(`<b ${TITULO}>Nossos bolões estão em outro caminho</b>O link direto do site oficial está com falha. Pela página geral, você acha assim:
 <ol style="margin:12px 0 0;padding-left:22px"><li>Toque em <b>Compre seu bolão</b>. Se o site pedir, entre na sua conta e toque de novo.</li><li>No campo <b>Lotéricas</b>, digite ou cole <b style="font-size:20px;letter-spacing:1px;white-space:nowrap">${codigo}</b>.</li><li>Escolha <b>Loterias Zimmermann</b>.</li><li>Toque em <b>Aplicar</b>.</li></ol>
+<p style="margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#fff4dc">O site oficial está com muita procura hoje. Se aparecer uma <b>fila de espera</b>, deixe a página aberta. Se ele pedir para tentar de novo, volte em alguns minutos.</p>
 <a href="${GERAL}" style="${LARANJA}">Copiar o código e abrir</a>`);
     d.querySelector("a").addEventListener("click", () => { navigator.clipboard?.writeText(codigo).catch(() => {}); });
   };
