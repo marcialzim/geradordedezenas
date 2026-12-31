@@ -48,7 +48,7 @@
   if (!ativo) return;
 
   addEventListener("click", (e) => {
-    const a = e.target.closest?.('a[href*="/bolao-caixa/"]');
+    const a = e.target.closest?.('a[href*="/bolao-caixa"]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
     if (!PAUSA) { abriuEm = Date.now(); destino = a.href; return; }
     e.preventDefault();
