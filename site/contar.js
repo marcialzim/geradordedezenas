@@ -52,6 +52,8 @@
   const rede = achada || lembrada() || "direto";
   if (achada) try { localStorage.setItem("lz_rede", dia + " " + achada); } catch {}
   if (origem !== location.hostname) contar("rede:" + rede); // passar de uma página nossa para outra não é nova chegada
+  // Resposta de quem voltou do site oficial (comprar.js): os bolões apareceram? rota = "direto" ou "geral", resposta = "sim" ou "nao".
+  globalThis.contarLista = (rota, resposta) => contar(`lista_${rota}:${resposta}`);
   const clicou = () => { contar("clique"); contar("clique_rede:" + rede); };
 
   // O endereço #comprar (bio e stories) leva direto à compra, sem clique no site.
