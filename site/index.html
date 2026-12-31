@@ -164,7 +164,7 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
 </style>
 <section id="boloes"><div class="w">
   <div class="sh"><div><h2 id="bolTit">Bolões da semana</h2><p class="sub">Prêmios estimados para os próximos sorteios. <span class="note" id="prizeStamp"></span></p></div><a class="btn or" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115" data-alterna data-cx="1">Ver cotas no site oficial</a></div>
-  <div class="alt" id="semLista" style="margin:0 0 20px"><p><b>A página abriu sem nenhum bolão?</b> Procure por aqui: abra a página geral, digite <b>013114</b>, <b>013115</b> ou <b>013116</b> no campo Lotéricas, escolha Loterias Zimmermann e toque em <b>Aplicar</b>. A unidade está no cartão de cada bolão.</p><div class="acts" style="margin:0"><a class="btn or" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa" data-cx="1">Abrir a página geral</a></div></div>
+  <div class="alt" id="semLista" hidden style="margin:0 0 20px"><p><b>A página abriu sem nenhum bolão?</b> Procure por aqui: abra a página geral, digite <b>013114</b>, <b>013115</b> ou <b>013116</b> no campo Lotéricas, escolha Loterias Zimmermann e toque em <b>Aplicar</b>. A unidade está no cartão de cada bolão.</p><div class="acts" style="margin:0"><a class="btn or" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa" data-cx="1">Abrir a página geral</a></div></div>
   <div class="grid3" id="bolReal"></div>
   <p class="note fine" id="bolNota" hidden></p>
   <div class="grid3" id="bolGrid"></div>
@@ -177,7 +177,7 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
 .step{position:relative;padding-top:22px}
 .step .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--orange);color:#1d1200;font:800 19px Poppins,sans-serif;margin-bottom:12px}
 .step h3{font-size:19px;margin-bottom:6px}.step p{margin:0;color:var(--mute)}
-.alt{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.alt[hidden]{display:none}.alt{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .alt p{margin:0;max-width:640px}
 </style>
 <section id="como"><div class="w">
@@ -1318,7 +1318,7 @@ CONFIG.leadEndpoint?"O cadastro e os jogos salvos ficam guardados no armazenamen
 "# Compartilhamento",
 "Não vendemos nem alugamos dados. "+(CONFIG.leadEndpoint?"A planilha dos cadastros usa serviços do Google, que guarda os dados em nosso nome e pode mantê-los em servidores fora do Brasil. ":"")+"Ao comprar no site oficial das loterias, os dados que você informa lá são tratados pela Caixa Econômica Federal, conforme a política dela. O WhatsApp é um serviço da Meta. Este site é hospedado por um provedor externo e carrega fontes do Google Fonts, que recebem o endereço IP de quem acessa.",
 "# Armazenamento local e cookies",
-"Usamos o armazenamento local do navegador só para lembrar a confirmação de idade, o cadastro (inclusive o que ainda aguarda envio), os jogos salvos, a unidade lotérica que o próximo botão de compra vai abrir e o dia da sua última visita, da última vez que você veio de cada rede social, do Google ou dos nossos stories, qual foi a última delas e do seu último clique em comprar, para não contar o mesmo aparelho duas vezes no dia. Não usamos cookies de publicidade nem ferramentas de rastreamento de outras empresas.",
+"Usamos o armazenamento local do navegador só para lembrar a confirmação de idade, o cadastro (inclusive o que ainda aguarda envio), os jogos salvos, a unidade lotérica que o próximo botão de compra vai abrir, a última ida ao site oficial, para perguntar na volta se os bolões apareceram, e o dia da sua última visita, da última vez que você veio de cada rede social, do Google ou dos nossos stories, qual foi a última delas e do seu último clique em comprar, para não contar o mesmo aparelho duas vezes no dia. Não usamos cookies de publicidade nem ferramentas de rastreamento de outras empresas.",
 "# Por quanto tempo",
 "Até você pedir a exclusão ou retirar a autorização, salvo quando a lei exigir guardar por mais tempo.",
 "# Seus direitos",
