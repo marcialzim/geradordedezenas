@@ -799,7 +799,8 @@ const LOT={
  lf:{nome:"Lotofácil",c:"var(--lf)",n:25,k:15,max:20,price:3.5,gar:[[11,"11 pontos"],[12,"12 pontos"],[13,"13 pontos"],[14,"14 pontos"]],fmax:22},
  quina:{nome:"Quina",c:"var(--quina)",n:80,k:5,max:15,price:3,gar:[[3,"Terno"],[4,"Quadra"]],fmax:25},
  dupla:{nome:"Dupla Sena",c:"var(--dupla)",n:50,k:6,max:15,price:3,gar:[[4,"Quadra"],[5,"Quina"]],fmax:25},
- mais:{nome:"+Milionária",c:"var(--mais)"},time:{nome:"Timemania",c:"var(--time)"},
+ /* +Milionária: só o grupo principal (números), e só nos fechamentos; os trevos ficam por conta do cliente */
+ mais:{nome:"+Milionária",c:"var(--mais)",n:50,k:6,max:12,price:6,gar:[[4,"Quadra"],[5,"Quina"]],fmax:25},time:{nome:"Timemania",c:"var(--time)"},
  lmania:{nome:"Lotomania",c:"#f78100"},dia:{nome:"Dia de Sorte",c:"#cb852b"},sete:{nome:"Super Sete",c:"#8fb339"},fed:{nome:"Federal",c:"#103099"}};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),pad=x=>String(x).padStart(2,"0");
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -928,7 +929,7 @@ const rng=seed=>{let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a
 const pick=(r,n,k)=>{const a=Array.from({length:n},(_,i)=>i+1);for(let i=0;i<k;i++){const j=i+Math.floor(r()*(n-i));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,k).sort((x,y)=>x-y)};
 const genLots=["mega","lf","quina","dupla"];
 $("gLot").innerHTML=genLots.map(k=>`<option value="${k}">${LOT[k].nome}</option>`).join("");
-$("fLot").innerHTML=$("gLot").innerHTML;
+$("fLot").innerHTML=$("gLot").innerHTML+'<option value="mais">+Milionária (só os números)</option>';
 const sizes=()=>{const L=LOT[$("gLot").value];$("gSize").innerHTML=Array.from({length:L.max-L.k+1},(_,i)=>`<option>${L.k+i}</option>`).join("")};
 $("gLot").addEventListener("change",sizes);sizes();
 let lastGen=null;
@@ -954,6 +955,7 @@ $("genOut").innerHTML='<div class="lock">Preencha ao lado e toque em <b>Gerar de
 /* ===== fechamentos ===== */
 function comb(n,k){if(k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)}
 let sel=new Set();
+const TREVOS="Os trevos ficam fora deste fechamento: em cada jogo, marque também 2 trevos. A quadra e a quina já valem prêmio sem acertar trevo; acertar os 2 trevos leva a uma faixa maior.";
 const minT=L=>L.gar[0][0];
 const setF=()=>{const L=LOT[$("fLot").value];
   $("fCond").innerHTML=Array.from({length:L.k-minT(L)+1},(_,i)=>L.k-i).map(m=>`<option value="${m}">${m===L.k?`As ${m} sorteadas entre as suas`:`${m} das ${L.k} sorteadas entre as suas`}</option>`).join("");
@@ -968,7 +970,7 @@ const drawNums=()=>{const L=LOT[$("fLot").value],m=+$("fCond").value,v=sel.size,
   $("fCount").textContent=`(${v} escolhidas · de ${L.k+1} a ${L.fmax})`;
   $("fChance").hidden=!ok;
   if(ok)$("fChance").innerHTML=`<div><span class="note">Chance de a condição acontecer</span><b>${umEm(chanceGrupo(L,v,m))}</b></div><div><span class="note">Jogar todas as combinações</span><b>${brl(comb(v,L.k)*L.price)}</b><span class="note">${comb(v,L.k).toLocaleString("pt-BR")} jogos</span></div>`;
-  $("fRule").textContent=`Garantia: ${m===L.k?`se as ${m} dezenas sorteadas estiverem`:`se pelo menos ${m} das ${L.k} dezenas sorteadas estiverem`} entre as que você escolheu, pelo menos um jogo acerta a faixa escolhida ou uma maior. Fora disso, não há garantia. O fechamento não aumenta a chance por real apostado.`};
+  $("fRule").textContent=`Garantia: ${m===L.k?`se as ${m} dezenas sorteadas estiverem`:`se pelo menos ${m} das ${L.k} dezenas sorteadas estiverem`} entre as que você escolheu, pelo menos um jogo acerta a faixa escolhida ou uma maior. Fora disso, não há garantia. O fechamento não aumenta a chance por real apostado.${L===LOT.mais?" "+TREVOS:""}`};
 $("fNums").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=+b.dataset.n,L=LOT[$("fLot").value];
   if(sel.has(n))sel.delete(n);else if(sel.size<L.fmax)sel.add(n);else toast("Máximo de "+L.fmax+" dezenas");drawNums()});
 $("fLot").addEventListener("change",setF);
@@ -982,7 +984,7 @@ const renderF=()=>{const f=lastF,L=LOT[f.lot];
   $("fInfo").textContent=L.nome+" · garantia "+f.garName;
   const V=f.ver,certo=V.falhas===0,todas=comb(f.nums.length,L.k),num=x=>x.toLocaleString("pt-BR");
   const faixas=V.hist.map((q,h)=>[h,q]).filter(([h,q])=>q&&h>=f.t).reverse().map(([h,q])=>`<tr><td>${esc(FAIXA[f.lot][h])}</td><td>${(q/V.casos*100).toLocaleString("pt-BR",{maximumFractionDigits:1})}% dos casos</td></tr>`).join("");
-  $("fOut").innerHTML=`<span class="okv${certo?"":" bad"}">${certo?`✓ Garantia conferida em ${num(V.casos)} de ${num(V.casos)} casos`:`Atenção: a garantia falha em ${num(V.falhas)} casos`}</span><div class="sum"><div><span class="note">Dezenas</span><b>${f.nums.length}</b></div><div><span class="note">Jogos</span><b>${num(f.games.length)}</b></div><div><span class="note">Custo ref.</span><b>${brl(f.games.length*L.price)}</b></div></div><div class="note" style="margin-bottom:6px">Garantia de ${esc(f.garName.toLowerCase())} se ${f.m===L.k?`as ${f.m}`:`${f.m} das ${L.k}`} sorteadas estiverem entre as suas ${f.nums.length}. Todas as combinações seriam ${num(todas)} jogos (${brl(todas*L.price)}).</div><table class="tb" style="margin-bottom:10px"><thead><tr><th>Quando a condição acontece, o melhor jogo faz</th><th></th></tr></thead><tbody>${faixas}</tbody></table><div class="games">${linhasF(f,0)}</div>${f.games.length>LOTE?`<p class="note" id="fVendo"></p><div class="acts"><button class="btn gh" id="fResto" type="button">Mostrar mais ${LOTE} jogos</button></div>`:""}<div class="acts"><button class="btn" id="fSave" type="button">Salvar na minha conta</button><button class="btn gh" id="fCopy" type="button">Copiar jogos</button>${f.games.length>1?'<button class="btn gh" id="fMais" type="button">Tentar reduzir mais</button>':""}<a class="btn or" href="${esc(cxUrl(CONFIG.caixaUnits[0][0]))}" data-unidades>Ver bolões das nossas lotéricas</a></div><p class="note">Custo calculado com o valor de referência da aposta simples; confira na lotérica.</p>`;
+  $("fOut").innerHTML=`<span class="okv${certo?"":" bad"}">${certo?`✓ Garantia conferida em ${num(V.casos)} de ${num(V.casos)} casos`:`Atenção: a garantia falha em ${num(V.falhas)} casos`}</span><div class="sum"><div><span class="note">Dezenas</span><b>${f.nums.length}</b></div><div><span class="note">Jogos</span><b>${num(f.games.length)}</b></div><div><span class="note">Custo ref.</span><b>${brl(f.games.length*L.price)}</b></div></div><div class="note" style="margin-bottom:6px">Garantia de ${esc(f.garName.toLowerCase())} se ${f.m===L.k?`as ${f.m}`:`${f.m} das ${L.k}`} sorteadas estiverem entre as suas ${f.nums.length}. Todas as combinações seriam ${num(todas)} jogos (${brl(todas*L.price)}).</div><table class="tb" style="margin-bottom:10px"><thead><tr><th>Quando a condição acontece, o melhor jogo faz</th><th></th></tr></thead><tbody>${faixas}</tbody></table><div class="games">${linhasF(f,0)}</div>${f.games.length>LOTE?`<p class="note" id="fVendo"></p><div class="acts"><button class="btn gh" id="fResto" type="button">Mostrar mais ${LOTE} jogos</button></div>`:""}<div class="acts"><button class="btn" id="fSave" type="button">Salvar na minha conta</button><button class="btn gh" id="fCopy" type="button">Copiar jogos</button>${f.games.length>1?'<button class="btn gh" id="fMais" type="button">Tentar reduzir mais</button>':""}<a class="btn or" href="${esc(cxUrl(CONFIG.caixaUnits[0][0]))}" data-unidades>Ver bolões das nossas lotéricas</a></div><p class="note">Custo calculado com o valor de referência da aposta simples; confira na lotérica.</p>${f.lot==="mais"?`<p class="note"><b>Falta marcar os trevos.</b> ${TREVOS}</p>`:""}`;
   if($("fResto")){let vistos=LOTE;const diz=()=>{$("fVendo").textContent=`Mostrando ${num(Math.min(vistos,f.games.length))} de ${num(f.games.length)} jogos. O botão Copiar leva todos.`};diz();
     $("fResto").onclick=()=>{$("fOut").querySelector(".games").insertAdjacentHTML("beforeend",linhasF(f,vistos));vistos+=LOTE;diz();if(vistos>=f.games.length)$("fResto").parentElement.remove()}}
   if($("fMais"))$("fMais").onclick=()=>calcF(f);
@@ -1178,7 +1180,7 @@ $("oForm").addEventListener("submit",e=>{e.preventDefault();
 
 /* ===== Conferidor ===== */
 $("cLot").innerHTML=$("gLot").innerHTML;
-const FAIXA={mega:{4:"quadra",5:"quina",6:"sena"},lf:{11:"11 pontos",12:"12 pontos",13:"13 pontos",14:"14 pontos",15:"15 pontos"},quina:{2:"duque",3:"terno",4:"quadra",5:"quina"},dupla:{3:"terno",4:"quadra",5:"quina",6:"sena"}};
+const FAIXA={mega:{4:"quadra",5:"quina",6:"sena"},lf:{11:"11 pontos",12:"12 pontos",13:"13 pontos",14:"14 pontos",15:"15 pontos"},quina:{2:"duque",3:"terno",4:"quadra",5:"quina"},dupla:{3:"terno",4:"quadra",5:"quina",6:"sena"},mais:{4:"quadra",5:"quina",6:"sena"}};
 let cLotAnt="mega";
 const cConc=()=>{const lot=$("cLot").value,D=sorteios(lot);if(lot!==cLotAnt){cLotAnt=lot;$("cConc").value=$("cRes").value=""}$("cConcBox").hidden=!D.length;
   if(lot==="lf"&&!D.length){baixarLf().then(ok=>{if(ok&&$("cLot").value==="lf")cConc()});return}
@@ -1187,7 +1189,7 @@ const cConc=()=>{const lot=$("cLot").value,D=sorteios(lot);if(lot!==cLotAnt){cLo
   $("cConc").value=c;$("cRes").value=d[2].map(pad).join(" ");$("cConcInfo").textContent=`Sorteio de ${d[1].split("-").reverse().join("/")}`};
 $("cLot").addEventListener("change",cConc);$("cConc").addEventListener("change",cConc);
 $("cGen").onclick=()=>{if(!lastGen){toast("Gere seus jogos primeiro");return}$("cLot").value=lastGen.lot;$("cJogos").value=lastGen.games.map(x=>x.map(pad).join(" ")).join("\n");cConc()};
-$("cFec").onclick=()=>{if(!lastF){toast("Monte um fechamento primeiro");return}$("cLot").value=lastF.lot;$("cJogos").value=lastF.games.map(x=>x.map(pad).join(" ")).join("\n");cConc()};
+$("cFec").onclick=()=>{if(!lastF){toast("Monte um fechamento primeiro");return}if(lastF.lot==="mais"){toast("O conferidor ainda não confere a +Milionária");return}$("cLot").value=lastF.lot;$("cJogos").value=lastF.games.map(x=>x.map(pad).join(" ")).join("\n");cConc()};
 $("cForm").addEventListener("submit",e=>{e.preventDefault();const lot=$("cLot").value,L=LOT[lot];
   const res=new Set(($("cRes").value.match(/\d+/g)||[]).map(Number).filter(x=>x>=1&&x<=L.n));
   const jogos=$("cJogos").value.split("\n").map(l=>[...new Set((l.match(/\d+/g)||[]).map(Number).filter(x=>x>=1&&x<=L.n))].sort((a,b)=>a-b)).filter(j=>j.length>=L.k);
@@ -1240,6 +1242,7 @@ let tState=null;
 const turma=()=>{
   const fonte=$("tFonte").value;let lot=$("tLot").value,jogos,size,games=null,info="";
   if(fonte==="gen"&&lastGen){lot=lastGen.lot;games=lastGen.games;size=lastGen.size;info=`Usando ${games.length} jogo(s) de ${size} dezenas do Gerador.`}
+  else if(fonte==="fec"&&lastF?.lot==="mais"){info="O Bolão da turma ainda não monta a +Milionária. Enquanto isso, contamos como surpresinha."}
   else if(fonte==="fec"&&lastF){lot=lastF.lot;games=lastF.games;size=LOT[lot].k;info=`Usando o fechamento de ${lastF.nums.length} dezenas (${games.length} jogos).`}
   else if(fonte!=="surp"){info=fonte==="gen"?"Gere seus jogos no Gerador primeiro. Enquanto isso, contamos como surpresinha.":"Monte seu fechamento primeiro. Enquanto isso, contamos como surpresinha."}
   if(games&&$("tLot").value!==lot){$("tLot").value=lot;tDez()}
