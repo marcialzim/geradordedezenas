@@ -12,6 +12,7 @@ Este repositório guarda duas páginas separadas:
 - `scripts/atualizar.mjs`: lê a API da CAIXA, valida e atualiza prêmios, resultados, `site/megasena.json` e `site/lotofacil.json`.
 - Turma da Sorte no gerador: o bloco `APR` de `site/index.html` diz quem apresenta cada jeito de gerar, a fala e o exemplo. Nos vídeos, `#gerador-sonho`, `#gerador-nome`, `#gerador-fam` etc. abrem direto naquele jeito.
 - `site/data/boloes.json`: bolões em destaque. Veja [como editar](docs/boloes.md).
+- `site/sorteios.js`: regras das loterias, usadas pela rotina e pela página inicial. Se o próximo sorteio de uma loteria já passou e a rotina ainda não rodou, a página busca o resultado na hora, em `/api/caixa/`.
 - `cloudflare/worker.js`: serve o site e repassa à rotina os dados da CAIXA.
 - `cadastros/`: recebe os cadastros do site numa planilha do Google ([como configurar](cadastros/LEIA-ME.md)).
 - `.github/workflows/atualizar.yml`: roda o script a cada 2 horas (o GitHub pode atrasar) e só grava quando há novidade. Também dá para rodar na aba **Actions**, em **Run workflow**.

@@ -21,3 +21,18 @@ test("tenta o segundo servidor e responde 502 quando os dois recusam", async (t)
   assert.equal(r.status, 502);
   assert.equal((await r.json()).erros.length, 2);
 });
+
+test("uma resposta da CAIXA serve a todos por alguns minutos; erro não é guardado", async (t) => {
+  const guardadas = new Map();
+  globalThis.caches = { default: { match: async (k) => guardadas.get(k)?.clone(), put: async (k, r) => void guardadas.set(k, r) } };
+  t.after(() => delete globalThis.caches);
+  const ctx = { waitUntil() {} };
+  const chamar = (c) => worker.fetch(new Request(`https://site.exemplo${c}`), {}, ctx);
+  const f = t.mock.method(globalThis, "fetch", async () => new Response("", { status: 403 }));
+  assert.equal((await chamar("/api/caixa/quina")).status, 502);
+  f.mock.mockImplementation(async () => Response.json({ numero: 7 }));
+  assert.equal((await (await chamar("/api/caixa/quina")).json()).numero, 7);
+  const antes = f.mock.callCount();
+  assert.equal((await (await chamar("/api/caixa/quina?x=1")).json()).numero, 7);
+  assert.equal(f.mock.callCount(), antes);
+});
