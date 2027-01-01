@@ -1,6 +1,6 @@
 # Cadastros do site em uma planilha do Google
 
-Quem marca "Quero que me avisem dos resultados e dos bolões novos pelo WhatsApp" no cadastro aparece como uma linha na planilha. Quem não marca continua com o cadastro só no próprio navegador.
+Quem marca "Quero que me avisem dos resultados e dos bolões novos por WhatsApp e e-mail" no cadastro aparece como uma linha na planilha. Quem não marca continua com o cadastro só no próprio navegador.
 
 > **O site precisa estar fora do claude.ai** (por exemplo, na Cloudflare). As páginas do claude.ai não conseguem enviar dados para outros serviços.
 
@@ -22,7 +22,7 @@ Não use aqui o endereço da página "Dezenas da Sorte". O script dela é outro:
 
 Se mudar o código depois, use **Implantar > Gerenciar implantações > Editar > Nova versão**, para manter o mesmo endereço.
 
-O cadastro pede só nome e WhatsApp. Com a versão do script anterior a 01/01/2027, a coluna "E-mail" mostra `nao-informado@cadastro.invalid`; com a atual, fica vazia. Trocar o script é opcional.
+O cadastro pede nome, WhatsApp e e-mail. A coluna "Cidade" fica vazia nos cadastros feitos a partir de janeiro de 2027.
 
 ## No dia a dia
 

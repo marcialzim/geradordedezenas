@@ -53,7 +53,7 @@ async function abrir({ semArmazenamento = false } = {}) {
 }
 async function cadastrar(pg, mensagens = true) {
   await pg.click("#accBtn");
-  await pg.fill("#cNome", "Maria Teste"); await pg.fill("#cWa", "(47) 90000-0000");
+  await pg.fill("#cNome", "Maria Teste"); await pg.fill("#cWa", "(47) 90000-0000"); await pg.fill("#cMail", "maria@example.com");
   await pg.check("#c18"); await pg.check("#cTermos"); if (mensagens) await pg.check("#cLgpd");
   await pg.click('#cadForm button[type="submit"]');
   await pg.waitForSelector("#dlgCad", { state: "hidden" });
