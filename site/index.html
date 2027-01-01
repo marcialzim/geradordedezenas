@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Site de vendas de bolões de uma lotérica, com prêmios estimados, resultados, calendário de sorteios e botão para comprar a cota no site oficial das loterias. Traz comparação de quanto o bolão cobre, gerador de dezenas, fechamentos, conferidor, área para salvar os próprios números e conferir no último sorteio e políticas de privacidade e jogo responsável. Parecido com a vitrine online de uma casa lotérica.">
 <meta name="description" content="Lotérica no Centro de Gaspar/SC, há 50 anos. Bolões oficiais com cota online no site oficial das loterias, resultados e calendário de sorteios. 18+.">
 <link rel="canonical" href="https://loteriaszimmermann.com.br/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Zimmermann">
 <meta property="og:url" content="https://loteriaszimmermann.com.br/">
 <meta property="og:title" content="Loterias Zimmermann | Bolões oficiais em Gaspar/SC">
 <meta property="og:image" content="https://loteriaszimmermann.com.br/img/compartilhar.jpg">
@@ -106,6 +106,7 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .btn.big{min-height:56px;padding:0 28px;font-size:18px}
 .btn.ghw{background:transparent;color:#fff;border:2px solid #ffffffb0}
+.ger{margin:16px 0 0}.ger a{display:inline-block;padding:6px 0;color:#fff;font-weight:700;font-size:17px;text-underline-offset:4px}
 .ok3{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:20px 0 0;font-weight:700;font-size:15px;color:#e4eef9}
 .ok3 li{display:flex;align-items:center;gap:7px}.ok3 li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='%231d1200' stroke-width='2.6' fill='none'/%3E%3C/svg%3E") center/14px no-repeat;flex:none}
 .vols{position:relative;height:340px}
@@ -123,6 +124,7 @@ header .btn{flex-shrink:0}#cxTop{gap:.3em}.logo{min-width:0}.logo svg{flex-shrin
     <h1>Bolões oficiais, comprados online em poucos minutos</h1>
     <p class="intro">Escolha a sua cota, pague no site oficial das loterias e receba o recibo no seu CPF.</p>
     <div class="ctas"><a class="btn or big" id="cxHero" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115" data-unidades>Comprar cota online</a><a class="btn ghw big" href="#como">Primeira vez? Veja como</a></div>
+    <p class="ger"><a href="#gerador-nome">Gere suas dezenas da sorte, grátis →</a></p>
     <ul class="ok3"><li>Venda no site oficial das loterias</li><li>Cota no seu nome e CPF</li><li>50 anos em Gaspar/SC</li></ul>
   </div>
   <div class="vols" id="vols" aria-hidden="true"></div>
@@ -392,7 +394,8 @@ textarea{width:100%;font:16px/1.45 "Nunito Sans",sans-serif;padding:10px 12px;bo
       <p class="note">Nenhum método aumenta a chance de acerto: cada sorteio é aleatório e toda combinação tem a mesma chance.</p>
     </form>
     <div><div class="bar"><span id="oTit">Seus jogos</span><small id="oInfo"></small></div><div class="panel out" id="oOut"><div class="lock">Escolha um jeito de gerar e toque em <b>Gerar dezenas</b>.</div></div>
-      <div class="gcta"><p><b>Gostou das dezenas?</b> Veja também os bolões das nossas três lotéricas, no site oficial das loterias.</p><a class="btn or big" id="cxGer" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115" data-unidades>Ver bolões da Loterias Zimmermann</a></div></div>
+      <div class="gcta"><p><b>Gostou das dezenas?</b> Veja também os bolões das nossas três lotéricas, no site oficial das loterias.</p><a class="btn or big" id="cxGer" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/013115" data-unidades>Ver bolões da Loterias Zimmermann</a></div>
+      <div class="gcta" id="naTela" hidden><p><b>Volte com um toque.</b> Ponha o nosso site na tela do seu celular, com ícone. É grátis e não precisa de loja de aplicativos.</p><button class="btn gh" type="button" data-tela>Pôr na tela do celular</button></div></div>
   </div>
 </div></section>
 <style>
@@ -697,6 +700,7 @@ dialog::backdrop{background:#0009}
 dialog form,.dlg{padding:24px}dialog h3{font-size:22px;margin-bottom:4px}
 #docB h4{font:800 16px Poppins,sans-serif;margin:18px 0 4px}#docB p{margin:0 0 8px;color:var(--ink)}#docB li{margin:4px 0}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px}.chk input{width:20px;min-height:20px;margin-top:2px;flex:none}
+.avisa{background:var(--soft);border:1.5px solid var(--orange);border-radius:12px;padding:12px;margin-top:14px;font-size:16px}.avisa small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
 .chk a{color:light-dark(#005ca9,#7fb8ff)}
 .x{float:right;background:none;border:0;font-size:24px;color:var(--mute);cursor:pointer;min-width:44px;min-height:44px}
 .err{color:#d23;font-weight:700;font-size:14px;min-height:20px}
@@ -710,10 +714,9 @@ dialog form,.dlg{padding:24px}dialog h3{font-size:22px;margin-bottom:4px}
   <label for="cNome">Nome</label><input id="cNome" autocomplete="name" maxlength="120" required>
   <label for="cWa">WhatsApp</label><input id="cWa" type="tel" autocomplete="tel" placeholder="(47) 9 9999-9999" maxlength="20" required>
   <label for="cMail">E-mail</label><input id="cMail" type="email" autocomplete="email" maxlength="160" required>
-  <label for="cCid">Cidade (opcional)</label><input id="cCid" autocomplete="address-level2" maxlength="80" placeholder="Gaspar/SC">
   <label class="chk"><input type="checkbox" id="c18"> Tenho 18 anos ou mais</label>
   <label class="chk"><input type="checkbox" id="cTermos"> <span>Li os <a href="#" data-doc="termos">Termos de uso</a> e a <a href="#" data-doc="priv">Política de privacidade</a></span></label>
-  <label class="chk"><input type="checkbox" id="cLgpd"> Quero receber bolões, prêmios e resultados por WhatsApp e e-mail (opcional; posso cancelar quando quiser)</label>
+  <label class="chk avisa"><input type="checkbox" id="cLgpd"> <span>Quero que me avisem dos resultados e dos bolões novos por WhatsApp e e-mail<small>Opcional. Você cancela quando quiser.</small></span></label>
   <div class="err" id="cErr"></div>
   <button class="btn" style="width:100%" type="submit">Cadastrar e ver meus jogos</button>
 </form></dialog>
@@ -753,6 +756,7 @@ h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.01em}
 .fr{scroll-margin-top:80px}
 </style>
 
+<script src="instalar.js"></script>
 <script src="comprar.js"></script>
 <script src="boloes.js"></script>
 <script>
@@ -873,7 +877,7 @@ $("units").innerHTML=CONFIG.units.map(([a,b,c],i)=>{b=fill(b)?b:"Gaspar/SC";c=fi
 /* ===== envio dos cadastros à lotérica =====
    Só vai quem autorizou mensagens. Cada cadastro fica na fila deste aparelho até a planilha
    confirmar que gravou; sem confirmação, o site tenta de novo mais tarde. */
-const VERSAO_POLITICA=CONFIG.leadEndpoint?"26/12/2026":"dez/2026";
+const VERSAO_POLITICA=CONFIG.leadEndpoint?"01/01/2027":"dez/2026";
 let filaMemoria=null,enviando=false; // filaMemoria só é usada quando o navegador não deixa guardar dados
 const novoId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
 const lerFila=()=>filaMemoria||store.get("fila",[]);
@@ -900,16 +904,18 @@ setInterval(()=>{if(lerFila().length)enviarFila()},60000);
 enviarFila();
 
 /* ===== cadastro ===== */
+const passo=p=>globalThis.contarPasso?.(p); // contar.js: só totais por dia
 let user=store.get("user",null),pending=null;
 const refreshAcc=()=>{$("accBtn").textContent=user?("Olá, "+user.nome.split(" ")[0]):"Entrar"};refreshAcc();
-const needUser=fn=>{if(user)return fn();pending=fn;$("cErr").textContent="";$("dlgCad").showModal()};
+const needUser=fn=>{if(user)return fn();pending=fn;$("cErr").textContent="";$("dlgCad").showModal();passo("form")};
 $("cadForm").addEventListener("submit",e=>{e.preventDefault();
   const nome=$("cNome").value.trim(),w=$("cWa").value.replace(/\D/g,""),mail=$("cMail").value.trim();
-  const err=!nome?"Informe seu nome.":w.length<10?"Informe o WhatsApp com DDD.":!/^\S+@\S+\.\S+$/.test(mail)?"E-mail inválido.":!$("c18").checked?"O cadastro é só para maiores de 18 anos.":!$("cTermos").checked?"Confirme que leu os Termos de uso e a Política de privacidade.":"";
+  const err=!nome?"Informe seu nome.":w.length<10||w.length>15?"Informe o WhatsApp com DDD.":!/^\S+@\S+\.\S+$/.test(mail)?"Confira o e-mail.":!$("c18").checked?"O cadastro é só para maiores de 18 anos.":!$("cTermos").checked?"Confirme que leu os Termos de uso e a Política de privacidade.":"";
   if(err){$("cErr").textContent=err;return}
-  user={nome,whatsapp:w,email:mail,cidade:$("cCid").value.trim(),criadoEm:new Date().toLocaleString("pt-BR"),aceitouTermos:true,recebeMensagens:$("cLgpd").checked,versaoPolitica:VERSAO_POLITICA};store.set("user",user);
+  user={nome,whatsapp:w,email:mail,criadoEm:new Date().toLocaleString("pt-BR"),aceitouTermos:true,recebeMensagens:$("cLgpd").checked,versaoPolitica:VERSAO_POLITICA};store.set("user",user);
   if(CONFIG.leadEndpoint&&user.recebeMensagens){const{criadoEm,...dados}=user;
-    gravarFila([...lerFila(),{id:novoId(),...dados,maiorDe18:true,autorizadoEm:new Date().toISOString()}]);enviarFila()}
+    gravarFila([...lerFila(),{id:novoId(),...dados,cidade:"",maiorDe18:true,autorizadoEm:new Date().toISOString()}]);enviarFila()}
+  passo("cadastro");if(user.recebeMensagens)passo("avisos");
   $("cadForm").reset();$("dlgCad").close();refreshAcc();toast("Cadastro feito! Boa sorte, "+nome.split(" ")[0]+".");
   if(pending){const f=pending;pending=null;f()}});
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
@@ -1174,7 +1180,7 @@ $("oForm").addEventListener("submit",e=>{e.preventDefault();
     for(let j=0;j<nj;j++){let best=null;for(let t=0;t<20000;t++){const set=new Set();while(set.size<q)set.add(1+Math.floor(Math.random()*n));const a=[...set].sort((x,y)=>x-y),pares=a.filter(x=>x%2===0).length,baixas=a.filter(x=>x<=half).length,soma=a.reduce((x,y)=>x+y,0);let sq=0,mx=0;for(let i=1;i<a.length;i++){sq=a[i]===a[i-1]+1?sq+1:0;mx=Math.max(mx,sq)}best={a,pares,baixas,soma};if(Math.abs(pares-q/2)<=.5&&Math.abs(baixas-q/2)<=1&&Math.abs(soma-mean)<=.6*sd&&mx<2)break}
       const jg=best.a.map(x=>[x,""]);jg.stat=`${best.pares} pares · ${best.baixas} baixas · soma ${best.soma}`;games.push(jg)}
     extra=`<p class="note">Esses filtros não aumentam a chance: só evitam jogos “estranhos”, como 01 02 03 04 05 06.</p>`}
-  lastO={lot,size:q,games,title,extra};renderO()});
+  lastO={lot,size:q,games,title,extra};passo("gerou");renderO()});
 
 /* ===== Conferidor ===== */
 $("cLot").innerHTML=$("gLot").innerHTML;
@@ -1316,20 +1322,20 @@ priv:()=>["Política de privacidade (LGPD)",[
 "# Quem é o controlador",
 `${CONFIG.legal}${CONFIG.cnpj?" – CNPJ "+CONFIG.cnpj:""}. Contato para assuntos de dados pessoais: WhatsApp (47) 99289-3695${CONFIG.email?" ou "+CONFIG.email:""}.`,
 "# Quais dados tratamos",
-"• Cadastro (opcional, para salvar jogos): nome, WhatsApp, e-mail, cidade, confirmação de idade e suas escolhas de autorização, com data e hora.",
+"• Cadastro (opcional, para salvar jogos): nome, WhatsApp, e-mail, confirmação de idade e suas escolhas de autorização, com data e hora.",
 "• Ferramentas: nomes, datas e números digitados no gerador e nos outros geradores são usados só no seu aparelho para calcular as dezenas e não são enviados a ninguém.",
 "• Atendimento: se você nos chama no WhatsApp, recebemos seu número e as mensagens que você enviar.",
-"• Contagem de acessos: somamos, por dia, quantas visitas o site recebe, quantas dessas visitas vieram dos nossos stories, do Google ou de cada rede social, como Instagram, Facebook e WhatsApp, e quantos cliques há nos botões de compra, no total e por origem. Guardamos só os totais, sem nome, endereço IP ou outro dado que identifique você.",
+"• Contagem de acessos: somamos, por dia, quantas visitas o site recebe, quantas dessas visitas vieram dos nossos stories, do Google ou de cada rede social, como Instagram, Facebook e WhatsApp, e quantos cliques há nos botões de compra, no total e por origem, e quantas vezes o gerador é usado e o cadastro é aberto, concluído e com avisos autorizados. Guardamos só os totais, sem nome, endereço IP ou outro dado que identifique você.",
 "# Onde os dados ficam",
 CONFIG.leadEndpoint?"O cadastro e os jogos salvos ficam guardados no armazenamento local do seu navegador. Se você marcar que quer receber mensagens, o cadastro (sem os jogos) também é enviado à Loterias Zimmermann e guardado em uma planilha do Google de acesso restrito à lotérica, com a data da autorização e a versão desta política. Se você não marcar, nada é enviado.":"Hoje, o cadastro e os jogos salvos ficam guardados apenas no armazenamento local do seu navegador. Eles não são enviados à lotérica.",
 "# Para que usamos e com que base legal",
 "• Criar sua conta e salvar seus jogos: execução do serviço que você pediu (art. 7º, V).",
-"• Enviar bolões, prêmios e resultados por WhatsApp e e-mail: somente com sua autorização, que é opcional e pode ser retirada a qualquer momento (art. 7º, I, e art. 8º, § 5º).",
+"• Avisar dos resultados e dos bolões novos por WhatsApp e e-mail: somente com sua autorização, que é opcional e pode ser retirada a qualquer momento (art. 7º, I, e art. 8º, § 5º).",
 "• Cumprir obrigações legais e exercer direitos em processos, quando for o caso (art. 7º, II e VI).",
 "# Compartilhamento",
 "Não vendemos nem alugamos dados. "+(CONFIG.leadEndpoint?"A planilha dos cadastros usa serviços do Google, que guarda os dados em nosso nome e pode mantê-los em servidores fora do Brasil. ":"")+"Ao comprar no site oficial das loterias, os dados que você informa lá são tratados pela Caixa Econômica Federal, conforme a política dela. O WhatsApp é um serviço da Meta. Este site é hospedado por um provedor externo e carrega fontes do Google Fonts, que recebem o endereço IP de quem acessa.",
 "# Armazenamento local e cookies",
-"Usamos o armazenamento local do navegador só para lembrar a confirmação de idade, o cadastro (inclusive o que ainda aguarda envio), os jogos salvos, a unidade lotérica que o próximo botão de compra vai abrir, a última ida ao site oficial, para perguntar na volta se os bolões apareceram, e o dia da sua última visita, da última vez que você veio de cada rede social, do Google ou dos nossos stories, qual foi a última delas e do seu último clique em comprar, para não contar o mesmo aparelho duas vezes no dia. Não usamos cookies de publicidade nem ferramentas de rastreamento de outras empresas.",
+"Usamos o armazenamento local do navegador só para lembrar a confirmação de idade, o cadastro (inclusive o que ainda aguarda envio), os jogos salvos, a unidade lotérica que o próximo botão de compra vai abrir, a última ida ao site oficial, para perguntar na volta se os bolões apareceram, e o dia da sua última visita, da última vez que você veio de cada rede social, do Google ou dos nossos stories, qual foi a última delas e do seu último clique em comprar e do último uso do gerador e do cadastro, para não contar o mesmo aparelho duas vezes no dia. Não usamos cookies de publicidade nem ferramentas de rastreamento de outras empresas.",
 "# Por quanto tempo",
 "Até você pedir a exclusão ou retirar a autorização, salvo quando a lei exigir guardar por mais tempo.",
 "# Seus direitos",
@@ -1339,7 +1345,7 @@ CONFIG.leadEndpoint?"O cadastro e os jogos salvos ficam guardados no armazenamen
 "# Segurança",
 "Adotamos medidas razoáveis para proteger os dados. Nunca pedimos senhas, códigos ou dados de cartão por mensagem.",
 "# Alterações",
-"Esta política pode mudar; a versão em vigor é sempre a publicada aqui. Versão de "+(CONFIG.leadEndpoint?"26 de dezembro de 2026.":"dezembro de 2026.")]],
+"Esta política pode mudar; a versão em vigor é sempre a publicada aqui. Versão de "+(CONFIG.leadEndpoint?"1º de janeiro de 2027.":"dezembro de 2026.")]],
 resp:()=>["Jogo responsável",[
 "Loteria é diversão, não investimento nem fonte de renda. Nenhuma técnica garante prêmio: gerador, fechamentos e estatísticas não mudam a chance de cada jogo.",
 "# Dicas",
