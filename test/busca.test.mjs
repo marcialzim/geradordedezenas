@@ -66,7 +66,7 @@ test("a página dos números da Mega da Virada bate com o histórico dos sorteio
   const historico = JSON.parse(await readFile(site("megasena.json"), "utf8"));
   const pad = (n) => String(n).padStart(2, "0");
   const linhas = [...html.matchAll(/<tr><td><b>20\d\d<\/b><\/td><td>(\d+)<\/td><td>([\d ]+)<\/td>/g)];
-  assert.equal(linhas.length, 17);
+  assert.equal(linhas.length, 18);
   const vezes = Array(61).fill(0);
   for (const [, concurso, dezenas] of linhas) {
     const real = historico[concurso - 1][2];
@@ -76,6 +76,6 @@ test("a página dos números da Mega da Virada bate com o histórico dos sorteio
   const com = (k) => vezes.flatMap((v, n) => (n && v === k ? [pad(n)] : []));
   const nunca = html.match(/<p id="nunca">(.*?)<\/p>/)[1];
   assert.deepEqual([...nunca.matchAll(/>(\d\d)</g)].map((m) => m[1]), com(0));
-  for (const k of [1, 2, 3, 4, 5]) assert.ok(html.includes(`<tr><td><b>${k}</b></td><td>${com(k).join(" · ")}</td></tr>`), `${k} vezes`);
+  for (const k of [1, 2, 3, 4, 5]) assert.equal(html.includes(`<tr><td><b>${k}</b></td><td>${com(k).join(" · ")}</td></tr>`), com(k).length > 0, `${k} vezes`);
   assert.equal(com(1).length + com(2).length + com(3).length + com(4).length + com(5).length + com(0).length, 60);
 });
