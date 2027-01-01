@@ -48,7 +48,7 @@ for (const [nome, p, total] of maximos) {
 test("o site usa limites que o cálculo aguenta e que as loterias aceitam", () => {
   const html = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
   const limites = Object.fromEntries([...html.matchAll(/^ (\w+):\{nome:.*?max:(\d+),.*fmax:(\d+)\}/gm)].map((m) => [m[1], [+m[2], +m[3]]]));
-  assert.deepEqual(limites, { mega: [20, 25], lf: [20, 22], quina: [15, 25], dupla: [15, 25] });
+  assert.deepEqual(limites, { mega: [20, 25], lf: [20, 22], quina: [15, 25], dupla: [15, 25], mais: [12, 25] });
 });
 
 test("continuar um fechamento nunca aumenta os jogos", () => {
