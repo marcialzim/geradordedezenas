@@ -103,7 +103,9 @@ test("bolões abertos entram com preço e prazo; vencidos não", () => {
 test("lê o site de verdade, com aviso de 18 anos, saída e sem a marca CAIXA", () => {
   const { ctx } = abrir(), c = ctx.lerConfig(readFileSync(new URL("../../site/index.html", import.meta.url), "utf8"));
   assert.equal(c.prizes.length, c.results.length);
-  // dia do sorteio mais próximo, para o teste não vencer
-  const [, d, m, a] = /(\d\d)\/(\d\d)\/(\d{4})/.exec(c.prizesUpdated), e = ctx.montarEmail(c, [], `${a}-${m}-${d}`);
+  // Envio no dia do sorteio mais próximo: este teste roda na rotina de resultados e não pode travá-la quando uma loteria atrasa
+  const [, mes, ano] = /\d\d\/(\d\d)\/(\d{4})/.exec(c.prizesUpdated);
+  const dia = c.prizes.map(([, , q]) => { const [, d, m] = /(\d\d)\/(\d\d)/.exec(q); return `${+ano + (mes === "12" && m === "01")}-${m}-${d}`; }).sort()[0];
+  const e = ctx.montarEmail(c, [], dia);
   for (const t of [e.html, e.txt]) { assert.match(t, /Proibido para menores de 18 anos/); assert.match(t, /PARAR/); assert.ok(!/\bCAIXA\b/.test(t)); }
 });
