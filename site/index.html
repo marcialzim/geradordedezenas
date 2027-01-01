@@ -581,7 +581,7 @@ textarea{width:100%;font:16px/1.45 "Nunito Sans",sans-serif;padding:10px 12px;bo
   <div class="kp" id="vKp"></div>
   <div class="card" id="vTab"><div class="lock">Carregando edições…</div></div>
   <div class="card" style="margin-top:16px"><h3 style="font-size:18px;margin-bottom:10px">Dezenas que mais saíram na Virada</h3><div id="vTop"></div><p class="note" id="vTopInfo"></p></div>
-  <div class="acts"><a class="btn or" href="#boloes">Ver bolões da Mega da Virada</a><a class="btn" href="#raiox">Fazer o raio-X do meu jogo</a></div>
+  <div class="acts"><a class="btn or" href="#boloes">Ver bolões</a><a class="btn" href="#raiox">Fazer o raio-X do meu jogo</a></div>
   <p class="note vsrc" style="color:#cfe8dc;margin-top:14px">Dezenas: resultados oficiais dos sorteios. Ganhadores e rateio: <a href="https://valorfinal.com.br/estudos/mega-da-virada-rateio-historico">ValorFinal</a> e <a href="https://www.somatematica.com.br/megaVirada.php">Só Matemática</a>. Edição de 2008: <a href="https://www.band.com.br/noticias/veja-todos-os-premios-e-resultados-desde-a-1-edicao-da-mega-da-virada-202512191638">Band</a>.</p>
 </div></section>
 <section id="mundo"><div class="w">
@@ -774,7 +774,7 @@ const CONFIG={
   horarioEspecial:{"2027-01-01":"11h"},
   notaEspecial:{"2026-12-31":"Apostas da Mega da Virada até 22h","2027-01-01":"Mega da Virada","2027-01-24":"Federal: extração especial Enricou"},
   // Mega da Virada: a faixa do topo aparece até 2 horas depois do sorteio. As cotas de bolão no site oficial encerram depois das outras apostas
-  virada:{concurso:3100,apostas:"2026-12-31T22:00:00-03:00",boloes:"2027-01-01T09:00:00-03:00",sorteio:"2027-01-01T11:00:00-03:00"},
+  virada:{concurso:3100,apostas:"2026-12-31T22:00:00-03:00",boloes:"2026-12-31T22:00:00-03:00",sorteio:"2027-01-01T11:00:00-03:00"},
   prizesUpdated:"atualizado em 31/12/2026",
   prizes:[["mega","R$ 1 Bilhão","Sorteio sex, 01/01"],["lf","R$ 2 Milhões","Sorteio seg, 04/01"],["quina","R$ 11,1 Milhões","Sorteio seg, 04/01"],["mais","R$ 133 Milhões","Sorteio qua, 06/01"],["time","R$ 1,8 Milhão","Sorteio ter, 05/01"],["dupla","R$ 1,5 Milhão","Sorteio seg, 04/01"]],
   resultsUpdated:"concursos de 15 a 30/12/2026",
@@ -1479,7 +1479,7 @@ const rxRun=()=>{const a=rxLista(),k=a.length,L=rxL();
     <div class="rxb">Perfil</div><p class="note" style="font-size:14px;margin:0">${perfil}</p>
     ${sug?`<div class="rxsug"><b>Versão menos comum do seu jogo</b><div style="margin:8px 0">${sug.map(n=>ball(n,a.includes(n)?"var(--mega)":"var(--orange)")).join("")}</div><p class="note" style="margin:0 0 8px">Em laranja, as dezenas trocadas. A chance de acertar é a mesma; o que muda é a tendência de dividir o prêmio.</p><div class="acts" style="margin-top:0"><button class="btn gh" type="button" id="rxUse">Usar esta versão</button></div></div>`:""}
     <p class="note" style="margin-top:12px">${d18?`Na Virada de 2018 (${d18[2].map(pad).join(" ")}), ${v18[2]} apostas acertaram e cada uma levou ${mi(v18[3])}. Em 2021, ${v21[2]} apostas dividiram ${mi(v21[2]*v21[3])}. `:""}Todo jogo tem a mesma chance de sair; o passado não muda o próximo sorteio.</p>
-    <div class="acts"><button class="btn" type="button" id="rxSave">Salvar em Meus números</button><a class="btn or" href="#boloes">Ver bolões da Mega da Virada</a></div>`;
+    <div class="acts"><button class="btn" type="button" id="rxSave">Salvar em Meus números</button><a class="btn or" href="#boloes">Ver bolões</a></div>`;
   $("rxSave").onclick=()=>rxGuarda("mega",a);
   if(sug)$("rxUse").onclick=()=>{rxSel=new Set(sug);rxDraw();$("rxTxt").value=sug.map(pad).join(" ");rxRun()}};
 $("rxRun").addEventListener("click",rxRun);
