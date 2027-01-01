@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import "../site/fechamento.js";
 
 const { gerarFechamento } = globalThis.Fechamento;
@@ -27,6 +28,28 @@ for (const [nome, p, max] of casos) {
     assert.ok(r.jogos.length <= max, `${r.jogos.length} jogos`);
   });
 }
+
+// Nos grupos máximos do site (fmax), a garantia ainda vale e a conta termina. Confere com os números do próprio fechamento.js.
+const faixa = (n) => Array.from({ length: n }, (_, i) => i + 1);
+const maximos = [
+  ["Mega-Sena e Dupla Sena, 25 dezenas, quina", { dezenas: faixa(25), k: 6, m: 6, t: 5 }, 177100],
+  ["Quina, 25 dezenas, quadra", { dezenas: faixa(25), k: 5, m: 5, t: 4 }, 53130],
+  ["Lotofácil, 22 dezenas, 14 pontos", { dezenas: faixa(22), k: 15, m: 15, t: 14 }, 170544],
+];
+for (const [nome, p, total] of maximos) {
+  test(`fechamento no limite: ${nome}`, () => {
+    const r = gerarFechamento({ ...p, limiteMs: 500 });
+    assert.equal(r.verificacao.casos, total);
+    assert.equal(r.verificacao.falhas, 0);
+    assert.ok(r.jogos.every((j) => new Set(j).size === p.k));
+  });
+}
+
+test("o site usa limites que o cálculo aguenta e que as loterias aceitam", () => {
+  const html = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+  const limites = Object.fromEntries([...html.matchAll(/^ (\w+):\{nome:.*?max:(\d+),.*fmax:(\d+)\}/gm)].map((m) => [m[1], [+m[2], +m[3]]]));
+  assert.deepEqual(limites, { mega: [20, 25], lf: [20, 22], quina: [15, 25], dupla: [15, 25] });
+});
 
 test("continuar um fechamento nunca aumenta os jogos", () => {
   const p = { ...casos[2][1], limiteMs: 200 };

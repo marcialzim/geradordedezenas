@@ -114,10 +114,14 @@ function otimizar(P, opcoes = {}) {
   // 1) Construção gulosa (ou parte de uma solução anterior, para continuar otimizando)
   let apostas = [], covs = [];
   for (const a of opcoes.inicial || []) { const cov = P.cobertos(a); apostas.push(a); covs.push(cov); adicionar(cov); }
+  let aviso = 0;
   while (nDesc > 0) {
+    if (tempo() - aviso > 400) { aviso = tempo(); progresso({ fase: "montando", feito: Math.floor(100 * (1 - nDesc / N)) }); }
+    // passou do tempo (celular lento, grupo grande): termina com menos tentativas por aposta
+    const tentativas = tempo() < limiteMs ? 24 : 3;
     const U = alvos[descobertos[(Math.random() * nDesc) | 0]];
     let melhor = null, melhorG = -1, melhorCov = null;
-    for (let tent = 0; tent < 24; tent++) {
+    for (let tent = 0; tent < tentativas; tent++) {
       let a = completar(U, k - m);
       // troca algumas dezenas do alvo sem perder a cobertura dele
       const trocas = tent === 0 ? 0 : (Math.random() * (m - t + 1)) | 0;
@@ -174,10 +178,12 @@ function otimizar(P, opcoes = {}) {
 function verificar(P, apostas) {
   const { N, alvos, m, t } = P;
   const hist = new Array(m + 1).fill(0);
+  const lista = Int32Array.from(apostas), A = lista.length;
   let falhas = 0;
   for (let i = 0; i < N; i++) {
+    const alvo = alvos[i];
     let melhor = 0;
-    for (const a of apostas) { const c = popcount(a & alvos[i]); if (c > melhor) { melhor = c; if (c === m) break; } }
+    for (let j = 0; j < A; j++) { const c = popcount(lista[j] & alvo); if (c > melhor) { melhor = c; if (c === m) break; } }
     hist[melhor]++;
     if (melhor < t) falhas++;
   }
@@ -191,6 +197,7 @@ function gerarFechamento({ dezenas, k, m, t, limiteMs, inicial }, progresso) {
   const idx = new Map(dezenas.map((d, i) => [d, i]));
   const ini = (inicial || []).map(j => j.reduce((mk, d) => mk | (1 << idx.get(d)), 0));
   const sol = otimizar(P, { limiteMs, progresso, inicial: ini });
+  progresso?.({ fase: "conferindo", casos: P.N });
   const ver = verificar(P, sol);
   const jogos = sol.map(a => bits(a).map(i => dezenas[i])).sort((x, y) => {
     for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i];
