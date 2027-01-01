@@ -939,9 +939,8 @@ const sizes=()=>{const L=LOT[$("gLot").value];$("gSize").innerHTML=Array.from({l
 $("gLot").addEventListener("change",sizes);sizes();
 let lastGen=null;
 const renderGen=()=>{const g=lastGen,L=LOT[g.lot];if(!user){
-    const T=g.games.length*g.size,h=Math.max(1,Math.round(T*.1)),hid=new Set(Array.from({length:h},(_,j)=>Math.floor((j+.5)*T/h)));
     $("gInfo").textContent=L.nome+" · "+g.games.length+" jogo(s)";
-    $("genOut").innerHTML=g.games.map((x,i)=>`<div class="game"><em>Jogo ${i+1}</em>${x.map((n,k)=>hid.has(i*g.size+k)?'<span class="ball" style="background:#9aa5b4" title="Liberada após o cadastro">?</span>':ball(n,L.c)).join("")}</div>`).join("")+`<div class="acts" style="align-items:center"><button class="btn" type="button" id="unlockG">Liberar ${h===1?"a última dezena":"as "+h+" dezenas restantes"}</button><span class="note">Cadastro grátis e rápido.</span></div>`;
+    $("genOut").innerHTML='<div class="acts"><button class="btn" type="button" id="unlockG">Ver minhas dezenas</button><span class="note">O cadastro é grátis.</span></div>';
     $("unlockG").onclick=()=>needUser(renderGen);return}
   const cost=g.games.length*L.price*comb(g.size,L.k);
   $("gInfo").textContent=L.nome+" · "+g.games.length+" jogo(s)";
@@ -1129,11 +1128,11 @@ $("oFamAdd").onclick=()=>{if(famN>=8)return;$("oFamLista").insertAdjacentHTML("b
 const fillFrom=(src,q,n,seed)=>{const set=new Map(),r=rng(seedOf(seed)());for(const[v,why]of src){const x=fitN(v,n);if(set.size<q&&!set.has(x))set.set(x,why+(x!==v?` → ${x}`:""))}while(set.size<q){const x=1+Math.floor(r()*n);if(!set.has(x))set.set(x,"complemento")}return[...set.entries()].sort((a,b)=>a[0]-b[0])};
 let lastO=null;
 const renderO=()=>{const g=lastO,L=LOT[g.lot];$("oTit").textContent=g.title;$("oInfo").textContent=L.nome+" · "+g.games.length+" jogo(s)";
-  let hid=new Set(),h=0;if(!user){const T=g.games.length*g.size;h=Math.max(1,Math.round(T*.1));hid=new Set(Array.from({length:h},(_,j)=>Math.floor((j+.5)*T/h)))}
-  let out=g.games.map((x,i)=>`<div class="game"><em>Jogo ${i+1}</em>${x.map(([n],k)=>hid.has(i*g.size+k)?'<span class="ball" style="background:#9aa5b4">?</span>':ball(n,L.c)).join("")}${x.stat?`<span class="note" style="margin-left:6px">${esc(x.stat)}</span>`:""}</div>`).join("");
+  const total=g.games.length*g.size; // sem cadastro, nenhuma dezena aparece
+  let out=g.games.map((x,i)=>`<div class="game"><em>Jogo ${i+1}</em>${x.map(([n])=>user?ball(n,L.c):'<span class="ball" style="background:#9aa5b4">?</span>').join("")}${user&&x.stat?`<span class="note" style="margin-left:6px">${esc(x.stat)}</span>`:""}</div>`).join("");
   if(user&&g.games[0].some(x=>x[1]))out+=`<details style="margin-top:10px"><summary class="note">De onde veio cada dezena do jogo 1</summary><div class="orig">${g.games[0].map(([n,w])=>`<b>${pad(n)}</b><span>${esc(w||"")}</span>`).join("")}</div></details>`;
   if(g.extra)out+=g.extra;
-  if(!user){out+=`<div class="acts" style="align-items:center"><button class="btn" type="button" id="oUnl">Liberar ${h===1?"a última dezena":"as "+h+" dezenas restantes"}</button><span class="note">Cadastro grátis e rápido.</span></div>`;$("oOut").innerHTML=out;$("oUnl").onclick=()=>needUser(renderO);return}
+  if(!user){out+=`<div class="acts" style="align-items:center"><button class="btn" type="button" id="oUnl">Ver minhas ${total} dezenas</button><span class="note">Seus jogos estão prontos. O cadastro é grátis.</span></div>`;$("oOut").innerHTML=out;$("oUnl").onclick=()=>needUser(renderO);return}
   const flat=g.games.map(x=>x.map(y=>y[0]));
   out+=`<p class="note">Custo de referência: ${brl(g.games.length*comb(g.size,L.k)*L.price)}.</p><div class="acts"><button class="btn" type="button" id="oSave">Salvar na minha conta</button><button class="btn gh" type="button" id="oCopy">Copiar</button><button class="btn gh" type="button" id="oToF">Usar no fechamento</button></div>`;
   $("oOut").innerHTML=out;
@@ -1193,7 +1192,7 @@ const cConc=()=>{const lot=$("cLot").value,D=sorteios(lot);if(lot!==cLotAnt){cLo
   $("cConc").value=c;$("cRes").value=d[2].map(pad).join(" ");$("cConcInfo").textContent=`Sorteio de ${d[1].split("-").reverse().join("/")}`};
 $("cLot").addEventListener("change",cConc);$("cConc").addEventListener("change",cConc);
 $("cGen").onclick=()=>{if(!lastGen){toast("Gere seus jogos primeiro");return}$("cLot").value=lastGen.lot;$("cJogos").value=lastGen.games.map(x=>x.map(pad).join(" ")).join("\n");cConc()};
-$("cFec").onclick=()=>{if(!lastF){toast("Monte um fechamento primeiro");return}$("cLot").value=lastF.lot;$("cJogos").value=lastF.games.map(x=>x.map(pad).join(" ")).join("\n");cConc()};
+$("cFec").onclick=()=>{if(!lastF){toast("Monte um fechamento primeiro");return}needUser(()=>{$("cLot").value=lastF.lot;$("cJogos").value=lastF.games.map(x=>x.map(pad).join(" ")).join("\n");cConc()})};
 $("cForm").addEventListener("submit",e=>{e.preventDefault();const lot=$("cLot").value,L=LOT[lot];
   const res=new Set(($("cRes").value.match(/\d+/g)||[]).map(Number).filter(x=>x>=1&&x<=L.n));
   const jogos=$("cJogos").value.split("\n").map(l=>[...new Set((l.match(/\d+/g)||[]).map(Number).filter(x=>x>=1&&x<=L.n))].sort((a,b)=>a-b)).filter(j=>j.length>=L.k);
