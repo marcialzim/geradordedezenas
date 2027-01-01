@@ -60,7 +60,7 @@ const plural = (x, um, varios) => n(x) + " " + (x === 1 ? um : varios);
 // A chave vem no link (depois do #) e fica guardada neste aparelho.
 let chave = location.hash.slice(1);
 try { if (chave) localStorage.setItem("lz_painel", chave); else chave = localStorage.getItem("lz_painel") ?? ""; } catch {}
-const REDES = { instagram: "Instagram", facebook: "Facebook", whatsapp: "WhatsApp", google: "Google", tiktok: "TikTok", youtube: "YouTube", x: "X (Twitter)", outros: "Outros sites", direto: "Sem origem" };
+const REDES = { instagram: "Instagram", facebook: "Facebook", whatsapp: "WhatsApp", google: "Google", tiktok: "TikTok", youtube: "YouTube", x: "X (Twitter)", email: "E-mail semanal", outros: "Outros sites", direto: "Sem origem" };
 const SEMPRE = ["instagram", "facebook", "whatsapp", "google"]; // aparecem mesmo com zero
 const PASSOS = { gerou: "Geraram dezenas", form: "Abriram o cadastro", cadastro: "Concluíram o cadastro", avisos: "Autorizaram os avisos" };
 let dados, periodo = 1;

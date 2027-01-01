@@ -15,6 +15,7 @@ Este repositório guarda duas páginas separadas:
 - `site/sorteios.js`: regras das loterias, usadas pela rotina e pela página inicial. Se o próximo sorteio de uma loteria já passou e a rotina ainda não rodou, a página busca o resultado na hora, em `/api/caixa/`.
 - `cloudflare/worker.js`: serve o site e repassa à rotina os dados da CAIXA.
 - `cadastros/`: recebe os cadastros do site numa planilha do Google ([como configurar](cadastros/LEIA-ME.md)).
+- `cadastros/Email.gs`: botão que envia o e-mail semanal pela mesma planilha ([como instalar e usar](cadastros/EMAIL.md)).
 - `.github/workflows/atualizar.yml`: roda o script a cada 2 horas (o GitHub pode atrasar) e só grava quando há novidade. Também dá para rodar na aba **Actions**, em **Run workflow**.
 
 Para testar no computador (Node 22 ou mais novo): `npm test` e `npm run atualizar -- --dry-run`, que não grava nada.
@@ -35,7 +36,7 @@ A origem é reconhecida pela marca do link, pelo navegador de dentro do aplicati
 - WhatsApp: `https://loteriaszimmermann.com.br/?de=whatsapp#comprar` (sem a marca, quem vem do WhatsApp aparece como "Sem origem")
 - Perfil no Google: `https://loteriaszimmermann.com.br/loterica-em-gaspar?de=google`
 - Stories: `https://loteriaszimmermann.com.br/?de=story#comprar`, contado à parte, além da rede
-- Outras: `?de=` com `instagram`, `facebook`, `tiktok`, `youtube` ou `x`
+- Outras: `?de=` com `instagram`, `facebook`, `tiktok`, `youtube`, `x` ou `email`
 
 Testes no site publicado: abra a primeira página com `?contar=nao`, que tira o aparelho da contagem (`?contar=sim` desfaz). O painel tem um botão com o mesmo efeito.
 
