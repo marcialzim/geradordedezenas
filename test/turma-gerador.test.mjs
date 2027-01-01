@@ -22,3 +22,8 @@ test("os exemplos preenchem campos que existem", () => {
     for (const id of Object.keys(a.ex ?? {}))
       assert.ok(form.includes(`id="${id}"`) || /^oF[nd][01]$/.test(id), `${modo}: ${id}`);
 });
+
+test("o gerador oferece a +Milionária com 2 trevos por jogo", () => {
+  assert.match(html, /\$\("oLot"\)\.innerHTML=.*value="mais"/);
+  assert.match(html, /x\.trevos=pick\(.*,6,2\)/);
+});

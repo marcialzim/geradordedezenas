@@ -399,6 +399,8 @@ textarea{width:100%;font:16px/1.45 "Nunito Sans",sans-serif;padding:10px 12px;bo
   </div>
 </div></section>
 <style>
+.trv{display:inline-flex;align-items:center;gap:5px;margin-left:8px;font:700 13px Poppins,sans-serif;white-space:nowrap}
+.trv b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:#1f6b41;color:#fff;font-size:15px}
 #raiox{border-top:1px solid var(--line)}
 #rxNums.lf{grid-template-columns:repeat(5,minmax(0,1fr));max-width:300px}
 .rxh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -803,7 +805,8 @@ const LOT={
  lf:{nome:"Lotofácil",c:"var(--lf)",n:25,k:15,max:20,price:3.5,gar:[[11,"11 pontos"],[12,"12 pontos"],[13,"13 pontos"],[14,"14 pontos"]],fmax:22},
  quina:{nome:"Quina",c:"var(--quina)",n:80,k:5,max:15,price:3,gar:[[3,"Terno"],[4,"Quadra"]],fmax:25},
  dupla:{nome:"Dupla Sena",c:"var(--dupla)",n:50,k:6,max:15,price:3,gar:[[4,"Quadra"],[5,"Quina"]],fmax:25},
- mais:{nome:"+Milionária",c:"var(--mais)"},time:{nome:"Timemania",c:"var(--time)"},
+ /* +Milionária: só o grupo principal (números); no gerador, os 2 trevos de cada jogo são escolhidos à parte */
+ mais:{nome:"+Milionária",c:"var(--mais)",n:50,k:6,max:12,price:6,gar:[[4,"Quadra"],[5,"Quina"]],fmax:25},time:{nome:"Timemania",c:"var(--time)"},
  lmania:{nome:"Lotomania",c:"#f78100"},dia:{nome:"Dia de Sorte",c:"#cb852b"},sete:{nome:"Super Sete",c:"#8fb339"},fed:{nome:"Federal",c:"#103099"}};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),pad=x=>String(x).padStart(2,"0");
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -1093,7 +1096,7 @@ const pit=w=>[...w].reduce((a,c)=>a+((c.charCodeAt(0)-65)%9)+1,0);
 const pairs=str=>{const d=String(str).replace(/\D/g,""),o=[];for(let i=0;i<d.length;i+=2){const v=+d.slice(i,i+2);if(v>0)o.push(v)}return o};
 const SONHOS="agua,aguas,mar,oceano,onda,ondas:1|rio,cachoeira,lago,lagoa:2|chuva,chovia,chovendo,tempestade,temporal:3|praia,areia:4|fogo,incendio,chama,queimando:5|sol,calor:6|lua,noite,estrela,estrelas:7|ceu,nuvem,nuvens,voar,voando,voava:8|casa,lar,apartamento:9|escola,professor,professora,prova:10|igreja,reza,rezando,oracao,santo,anjo:11|hospital,medico,doente,doenca:12|carro,dirigir,dirigindo,estrada:13|aviao,aeroporto,viagem,viajar,viajando:14|cachorro,cao,cadela,cachorrinho:15|gato,gata,gatinho:16|cobra,serpente:17|cavalo,egua:18|passaro,passarinho,ave,aves,pomba:19|peixe,peixes,pescar,pescando:20|leao,tigre,onca:21|vaca,boi,touro:22|porco,leitao:23|macaco:24|borboleta:25|aranha,inseto,barata,formiga:26|rato,ratos:27|galinha,galo,ovo,ovos:28|dinheiro,nota,notas,moeda,moedas,rico,riqueza:29|ouro,joia,joias,anel,colar:30|loteria,premio,ganhar,ganhei,sorte:31|trabalho,emprego,chefe,escritorio:32|mae,mamae:33|pai,papai:34|filho,filha,filhos,crianca,criancas,bebe:35|irmao,irma,irmaos:36|avo,avos,vovo:37|amigo,amiga,amigos,festa:38|namorado,namorada,beijo,amor,paixao:39|casamento,casar,noiva,noivo,alianca:40|gravidez,gravida,parto,nascimento:41|morte,morto,morta,morrer,enterro,caixao,velorio:42|briga,brigando,discussao,raiva:43|fuga,fugindo,correndo,correr,perseguido,perseguindo:44|policia,ladrao,roubo,assalto:45|queda,caindo,cair,caiu,abismo:46|dente,dentes:47|cabelo,cabelos,careca:48|sangue,ferida,machucado:49|comida,comer,comendo,mesa,almoco,jantar:50|fruta,frutas,banana,laranja,uva:51|flor,flores,jardim,rosa:52|arvore,floresta,mato,mata:53|montanha,morro,subir,subindo:54|cidade,rua,predio:55|porta,chave,janela:56|espelho,roupa,vestido,sapato:57|telefone,celular,mensagem,ligacao:58|musica,cantar,dancar,danca:59|deus,luz,branco,paz,milagre:60".split("|").map(x=>{const[w,n]=x.split(":");return{w:w.split(","),n:+n}});
 const SIGNOS=["Áries","Touro","Gêmeos","Câncer","Leão","Virgem","Libra","Escorpião","Sagitário","Capricórnio","Aquário","Peixes"],DSEM=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
-$("oLot").innerHTML=$("gLot").innerHTML;$("oSigno").innerHTML=SIGNOS.map((x,i)=>`<option value="${i+1}">${x}</option>`).join("");
+$("oLot").innerHTML=$("gLot").innerHTML+'<option value="mais">+Milionária (com os trevos)</option>';$("oSigno").innerHTML=SIGNOS.map((x,i)=>`<option value="${i+1}">${x}</option>`).join("");
 $("oSdia").innerHTML=DSEM.map((x,i)=>`<option value="${i+1}">${x}</option>`).join("");$("oSdia").value=new Date().getDay()+1;
 const oDez=()=>{const L=LOT[$("oLot").value];$("oDez").innerHTML=Array.from({length:L.max-L.k+1},(_,i)=>`<option>${L.k+i}</option>`).join("")};
 $("oLot").addEventListener("change",oDez);oDez();
@@ -1130,17 +1133,18 @@ const fillFrom=(src,q,n,seed)=>{const set=new Map(),r=rng(seedOf(seed)());for(co
 let lastO=null;
 const renderO=()=>{const g=lastO,L=LOT[g.lot];$("oTit").textContent=g.title;$("oInfo").textContent=L.nome+" · "+g.games.length+" jogo(s)";
   let hid=new Set(),h=0;if(!user){const T=g.games.length*g.size;h=Math.max(1,Math.round(T*.1));hid=new Set(Array.from({length:h},(_,j)=>Math.floor((j+.5)*T/h)))}
-  let out=g.games.map((x,i)=>`<div class="game"><em>Jogo ${i+1}</em>${x.map(([n],k)=>hid.has(i*g.size+k)?'<span class="ball" style="background:#9aa5b4">?</span>':ball(n,L.c)).join("")}${x.stat?`<span class="note" style="margin-left:6px">${esc(x.stat)}</span>`:""}</div>`).join("");
+  let out=g.games.map((x,i)=>`<div class="game"><em>Jogo ${i+1}</em>${x.map(([n],k)=>hid.has(i*g.size+k)?'<span class="ball" style="background:#9aa5b4">?</span>':ball(n,L.c)).join("")}${x.trevos?`<span class="trv">Trevos ${x.trevos.map(t=>`<b>${user?t:"?"}</b>`).join("")}</span>`:""}${x.stat?`<span class="note" style="margin-left:6px">${esc(x.stat)}</span>`:""}</div>`).join("");
   if(user&&g.games[0].some(x=>x[1]))out+=`<details style="margin-top:10px"><summary class="note">De onde veio cada dezena do jogo 1</summary><div class="orig">${g.games[0].map(([n,w])=>`<b>${pad(n)}</b><span>${esc(w||"")}</span>`).join("")}</div></details>`;
   if(g.extra)out+=g.extra;
-  if(!user){out+=`<div class="acts" style="align-items:center"><button class="btn" type="button" id="oUnl">Liberar ${h===1?"a última dezena":"as "+h+" dezenas restantes"}</button><span class="note">Cadastro grátis e rápido.</span></div>`;$("oOut").innerHTML=out;$("oUnl").onclick=()=>needUser(renderO);return}
-  const flat=g.games.map(x=>x.map(y=>y[0]));
-  out+=`<p class="note">Custo de referência: ${brl(g.games.length*comb(g.size,L.k)*L.price)}.</p><div class="acts"><button class="btn" type="button" id="oSave">Salvar na minha conta</button><button class="btn gh" type="button" id="oCopy">Copiar</button><button class="btn gh" type="button" id="oToF">Usar no fechamento</button></div>`;
+  if(!user){out+=`<div class="acts" style="align-items:center"><button class="btn" type="button" id="oUnl">Liberar ${h===1?"a última dezena":"as "+h+" dezenas restantes"}${g.games[0].trevos?" e os trevos":""}</button><span class="note">Cadastro grátis e rápido.</span></div>`;$("oOut").innerHTML=out;$("oUnl").onclick=()=>needUser(renderO);return}
+  const flat=g.games.map(x=>x.map(y=>y[0])),naF=[...$("fLot").options].some(o=>o.value===g.lot);
+  out+=`<p class="note">Custo de referência: ${brl(g.games.length*comb(g.size,L.k)*L.price)}.</p><div class="acts"><button class="btn" type="button" id="oSave">Salvar na minha conta</button><button class="btn gh" type="button" id="oCopy">Copiar</button>${naF?'<button class="btn gh" type="button" id="oToF">Usar no fechamento</button>':""}</div>`;
   $("oOut").innerHTML=out;
   $("oSave").onclick=()=>saveGames(g.title,g.lot,flat);
-  $("oCopy").onclick=()=>navigator.clipboard.writeText(flat.map(x=>x.map(pad).join(" ")).join("\n")).then(()=>toast("Copiado!"),()=>toast("Não deu para copiar"));
-  $("oToF").onclick=()=>{$("fLot").value=g.lot;setF();sel=new Set([...new Set(flat.flat())].slice(0,LOT[g.lot].fmax));drawNums();location.hash="fechamentos"};
-  lastGen={lot:g.lot,size:g.size,games:flat}};
+  $("oCopy").onclick=()=>navigator.clipboard.writeText(flat.map((x,i)=>x.map(pad).join(" ")+(g.games[i].trevos?" · trevos "+g.games[i].trevos.join(" e "):"")).join("\n")).then(()=>toast("Copiado!"),()=>toast("Não deu para copiar"));
+  if(naF)$("oToF").onclick=()=>{$("fLot").value=g.lot;setF();sel=new Set([...new Set(flat.flat())].slice(0,LOT[g.lot].fmax));drawNums();location.hash="fechamentos"};
+  /* o conferidor e o Bolão da turma ainda não aceitam a +Milionária */
+  lastGen=g.lot==="mais"?null:{lot:g.lot,size:g.size,games:flat}};
 $("oForm").addEventListener("submit",e=>{e.preventDefault();
   const lot=$("oLot").value,L=LOT[lot],q=+$("oDez").value,nj=+$("oQtd").value,n=L.n,games=[],hoje=new Date(),ds=hoje.getFullYear()+"-"+(hoje.getMonth()+1)+"-"+hoje.getDate();let title="",extra="";
   if(oModo==="nome"){const nm=normT($("dzNome").value).toLowerCase(),d=$("dzNasc").value;if(!nm&&!d){toast("Preencha o nome ou a data de nascimento");return}const s=seedOf(nm+"|"+d+"|"+lot+"|"+q);for(let j=0;j<nj;j++)games.push(pick(rng(s()),n,q).map(x=>[x,""]));title="Dezenas do seu nome"}
@@ -1180,6 +1184,8 @@ $("oForm").addEventListener("submit",e=>{e.preventDefault();
     for(let j=0;j<nj;j++){let best=null;for(let t=0;t<20000;t++){const set=new Set();while(set.size<q)set.add(1+Math.floor(Math.random()*n));const a=[...set].sort((x,y)=>x-y),pares=a.filter(x=>x%2===0).length,baixas=a.filter(x=>x<=half).length,soma=a.reduce((x,y)=>x+y,0);let sq=0,mx=0;for(let i=1;i<a.length;i++){sq=a[i]===a[i-1]+1?sq+1:0;mx=Math.max(mx,sq)}best={a,pares,baixas,soma};if(Math.abs(pares-q/2)<=.5&&Math.abs(baixas-q/2)<=1&&Math.abs(soma-mean)<=.6*sd&&mx<2)break}
       const jg=best.a.map(x=>[x,""]);jg.stat=`${best.pares} pares · ${best.baixas} baixas · soma ${best.soma}`;games.push(jg)}
     extra=`<p class="note">Esses filtros não aumentam a chance: só evitam jogos “estranhos”, como 01 02 03 04 05 06.</p>`}
+  /* +Milionária: 2 trevos de 1 a 6 por jogo. Mesmos dados, mesmos trevos; surpresinha e equilibrado são ao acaso */
+  if(lot==="mais"){for(const x of games)x.trevos=pick(oModo==="surp"||oModo==="eq"?Math.random:rng(seedOf("trevos|"+x.map(y=>y[0]).join(","))()),6,2);extra+='<p class="note">Cada jogo da +Milionária sai aqui com 2 trevos, o mínimo da aposta.</p>'}
   lastO={lot,size:q,games,title,extra};passo("gerou");renderO()});
 
 /* ===== Conferidor ===== */
