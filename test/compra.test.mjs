@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import worker, { Contador } from "../cloudflare/worker.js";
 
@@ -9,6 +9,23 @@ test("data/compra.json tem um caminho conhecido", () => {
   assert.ok(["direto", "geral", "fora"].includes(d.modo), `modo: ${d.modo}`);
   assert.ok(!Number.isNaN(Date.parse(d.conferido)), "conferido precisa ser data e hora");
   if (d.modo === "fora") assert.ok(!Number.isNaN(Date.parse(d.ate)), 'modo "fora" precisa de "ate"');
+});
+
+test("todo botão geral de compra deixa escolher entre as três lotéricas", () => {
+  const site = new URL("../site/", import.meta.url);
+  const js = readFileSync(new URL("comprar.js", site), "utf8");
+  assert.deepEqual(js.match(/LOTERICAS = (.*);/)[1].match(/0131\d\d/g), ["013115", "013114", "013116"]);
+  const paginas = ["index.html", "loterica-em-gaspar.html", ...readdirSync(new URL("conteudo/", site)).filter((f) => f.endsWith(".html")).map((f) => "conteudo/" + f)];
+  let gerais = 0;
+  for (const p of paginas) {
+    const html = readFileSync(new URL(p, site), "utf8");
+    for (const [tag, , texto] of html.matchAll(/<a\b[^>]*\/bolao-caixa\/0(\d{5})"[^>]*>([^<]*)/g)) {
+      if (/1311[456]/.test(texto)) assert.ok(!tag.includes("data-unidades"), `${p}: ${tag}`);
+      else { assert.ok(tag.includes("data-unidades"), `${p}: ${tag}`); gerais++; }
+    }
+    if (html.includes("data-unidades")) assert.match(html, /src="[^"]*comprar\.js"/, p);
+  }
+  assert.ok(gerais > 20, `${gerais} botões gerais`);
 });
 
 test("respostas de quem voltou do site oficial: soma por hora e só mostra as últimas 6 horas", async (t) => {
