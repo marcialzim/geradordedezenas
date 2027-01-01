@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node --test",
     "boloes": "node scripts/validar-boloes.mjs",
-    "atualizar": "node scripts/atualizar.mjs"
+    "atualizar": "node scripts/atualizar.mjs",
+    "diagnostico": "node scripts/diagnostico.mjs"
   }
 }

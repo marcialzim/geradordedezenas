@@ -13,6 +13,10 @@ test("o mapa do site lista toda página pública, com o endereço canônico cert
     const html = await readFile(site(arquivo(c)), "utf8");
     assert.ok(html.includes(`<link rel="canonical" href="${BASE}${c}">`), c);
     assert.doesNotMatch(html, /name="robots" content="noindex/, c);
+    // A página da Turma é usada no YouTube: a imagem de compartilhar, que fala em comprar bolão, não entra nela
+    if (c !== "/turma") assert.ok(html.includes(`<meta property="og:image" content="${BASE}/img/compartilhar.jpg">`), `${c} sem imagem ao compartilhar`);
+    const descricao = html.match(/name="description" content="(.*?)"/)[1];
+    assert.ok(descricao.length <= 165, `${c}: descrição com ${descricao.length} letras`);
   }
   const nomes = [...(await readdir(site("."))), ...(await readdir(site("conteudo"))).map((n) => `conteudo/${n}`)].filter((n) => n.endsWith(".html"));
   for (const n of nomes) {
