@@ -53,7 +53,7 @@ async function abrir({ semArmazenamento = false } = {}) {
 }
 async function cadastrar(pg, mensagens = true) {
   await pg.click("#accBtn");
-  await pg.fill("#cNome", "Maria Teste"); await pg.fill("#cWa", "(47) 90000-0000"); await pg.fill("#cMail", "maria@example.com");
+  await pg.fill("#cNome", "Maria Teste"); await pg.fill("#cWa", "(47) 90000-0000");
   await pg.check("#c18"); await pg.check("#cTermos"); if (mensagens) await pg.check("#cLgpd");
   await pg.click('#cadForm button[type="submit"]');
   await pg.waitForSelector("#dlgCad", { state: "hidden" });
@@ -103,7 +103,7 @@ test("Apagar meus dados também tira o cadastro da fila", async () => {
 test("a Política de privacidade acompanha o destino configurado", async () => {
   const ler = async () => { const pg = await abrir(); await pg.click('footer [data-doc="priv"]'); return pg.textContent("#docB"); };
   const com = await ler();
-  assert.match(com, /planilha do Google/); assert.match(com, /fora do Brasil/); assert.match(com, /26 de dezembro de 2026/);
+  assert.match(com, /planilha do Google/); assert.match(com, /fora do Brasil/); assert.match(com, /1º de janeiro de 2027/);
   comEndereco = false;
   const sem = await ler(); comEndereco = true;
   assert.match(sem, /não são enviados à lotérica/); assert.doesNotMatch(sem, /planilha do Google/);

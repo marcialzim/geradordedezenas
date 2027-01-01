@@ -16,6 +16,12 @@ test("grava o cadastro com consentimento, data e versão da política", () => {
   assert.equal(v["Cancelou em"], "");
 });
 
+test("cadastro sem e-mail, como o site manda, fica com a coluna vazia", () => {
+  const p = carregar();
+  assert.deepEqual(p.post(cadastro({ email: "nao-informado@cadastro.invalid" })), { ok: true });
+  assert.equal(p.linhas[1][p.linhas[0].indexOf("E-mail")], "");
+});
+
 test("reenvio do mesmo cadastro não repete a linha", () => {
   const p = carregar();
   p.post(cadastro()); p.post(cadastro());

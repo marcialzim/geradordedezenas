@@ -9,6 +9,8 @@ const COLUNAS = [
 ];
 const COL_CODIGO = COLUNAS.indexOf("Código") + 1;
 const TAMANHO_MAXIMO = 4000;
+// O site não pede mais e-mail e manda isto no lugar, para funcionar também com a versão antiga deste script
+const SEM_EMAIL = "nao-informado@cadastro.invalid";
 
 /** Cria a aba com o cabeçalho. Pode ser executada de novo sem apagar nada. */
 function configurar() {
@@ -64,8 +66,9 @@ function validar(corpo) {
     id: campo("id", 60), nome: campo("nome", 120), whatsapp: campo("whatsapp", 20), email: campo("email", 160),
     cidade: campo("cidade", 80), autorizadoEm: campo("autorizadoEm", 40), versaoPolitica: campo("versaoPolitica", 40),
   };
+  if (c.email === SEM_EMAIL) c.email = "";
   const valido = /^[\w-]{16,60}$/.test(c.id) && c.nome && /^\d{10,}$/.test(c.whatsapp) &&
-    /^\S+@\S+\.\S+$/.test(c.email) && !isNaN(Date.parse(c.autorizadoEm)) &&
+    (!c.email || /^\S+@\S+\.\S+$/.test(c.email)) && !isNaN(Date.parse(c.autorizadoEm)) &&
     d.maiorDe18 === true && d.aceitouTermos === true && d.recebeMensagens === true;
   return valido ? c : null;
 }

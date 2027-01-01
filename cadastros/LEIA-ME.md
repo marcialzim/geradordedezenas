@@ -1,6 +1,6 @@
 # Cadastros do site em uma planilha do Google
 
-Quem marca "Quero receber bolões, prêmios e resultados" no cadastro aparece como uma linha na planilha. Quem não marca continua com o cadastro só no próprio navegador.
+Quem marca "Quero que me avisem dos resultados e dos bolões novos pelo WhatsApp" no cadastro aparece como uma linha na planilha. Quem não marca continua com o cadastro só no próprio navegador.
 
 > **O site precisa estar fora do claude.ai** (por exemplo, na Cloudflare). As páginas do claude.ai não conseguem enviar dados para outros serviços.
 
@@ -21,6 +21,8 @@ Use a conta Google da lotérica, com verificação em duas etapas.
 Não use aqui o endereço da página "Dezenas da Sorte". O script dela é outro: sem a confirmação que este site espera, o mesmo cadastro seria reenviado várias vezes.
 
 Se mudar o código depois, use **Implantar > Gerenciar implantações > Editar > Nova versão**, para manter o mesmo endereço.
+
+O cadastro pede só nome e WhatsApp. Com a versão do script anterior a 01/01/2027, a coluna "E-mail" mostra `nao-informado@cadastro.invalid`; com a atual, fica vazia. Trocar o script é opcional.
 
 ## No dia a dia
 

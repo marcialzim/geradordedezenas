@@ -34,6 +34,15 @@ test("soma visitas, pessoas e cliques no dia de Brasília", async (t) => {
   ]);
 });
 
+test("passos do cadastro têm contagem própria, fora das visitas", async () => {
+  const env = novoEnv();
+  for (const e of ["passo:gerou 1", "passo:gerou 0", "passo:form 1", "passo:cadastro 1", "passo:avisos 1"]) assert.equal((await enviar(env, e)).status, 204);
+  assert.equal((await enviar(env, "passo:outro 1")).status, 400);
+  const r = await ler(env);
+  assert.deepEqual(r.dias, []);
+  assert.deepEqual(r.passos.map((p) => [p.passo, p.vezes, p.pessoas]), [["avisos", 1, 1], ["cadastro", 1, 1], ["form", 1, 1], ["gerou", 2, 1]]);
+});
+
 test("recusa pedidos de outros sites e textos desconhecidos", async () => {
   const env = novoEnv();
   assert.equal((await enviar(env, "visita 1", "https://outro.exemplo")).status, 403);

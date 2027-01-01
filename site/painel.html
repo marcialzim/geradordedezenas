@@ -43,6 +43,9 @@ th{font-size:13px;color:var(--mute);vertical-align:bottom}th:first-child,td:firs
   <table><thead><tr><th>Rede</th><th>Entraram</th><th>Clicaram em comprar</th></tr></thead><tbody id="redes"></tbody></table>
   <p class="note" id="notaStories"></p>
   <p class="note">A divisão por rede começou em 27/12/2026. "Sem origem" é quem digitou o endereço, usou o QR code ou veio de um link sem marca. No WhatsApp, use sempre este link: <b>loteriaszimmermann.com.br/?de=whatsapp#comprar</b></p>
+  <h2>Gerador e cadastro</h2>
+  <table><thead><tr><th>Passo</th><th>Pessoas</th></tr></thead><tbody id="passos"></tbody></table>
+  <p class="note">Só vai para a sua planilha quem autoriza os avisos. Esta contagem começou em janeiro de 2027.</p>
   <h2>Dia a dia</h2>
   <div class="scroll"><table><thead><tr><th>Dia</th><th>Entraram</th><th>Clicaram em comprar</th></tr></thead><tbody id="dias"></tbody></table></div>
   <h2>Este aparelho</h2>
@@ -59,6 +62,7 @@ let chave = location.hash.slice(1);
 try { if (chave) localStorage.setItem("lz_painel", chave); else chave = localStorage.getItem("lz_painel") ?? ""; } catch {}
 const REDES = { instagram: "Instagram", facebook: "Facebook", whatsapp: "WhatsApp", google: "Google", tiktok: "TikTok", youtube: "YouTube", x: "X (Twitter)", outros: "Outros sites", direto: "Sem origem" };
 const SEMPRE = ["instagram", "facebook", "whatsapp", "google"]; // aparecem mesmo com zero
+const PASSOS = { gerou: "Geraram dezenas", form: "Abriram o cadastro", cadastro: "Concluíram o cadastro", avisos: "Autorizaram os avisos" };
 let dados, periodo = 1;
 
 const mostrar = () => {
@@ -77,6 +81,7 @@ const mostrar = () => {
     return { r, pessoas: l.reduce((t, x) => t + x.pessoas, 0), clicaram: l.reduce((t, x) => t + x.clicaram, 0) };
   }).filter((x) => SEMPRE.includes(x.r) || x.pessoas || x.clicaram);
   $("redes").innerHTML = redes.map((x) => `<tr><td>${REDES[x.r]}</td><td>${n(x.pessoas)}</td><td>${n(x.clicaram)}</td></tr>`).join("");
+  $("passos").innerHTML = Object.keys(PASSOS).map((p) => `<tr><td>${PASSOS[p]}</td><td>${n((dados.passos ?? []).filter((x) => x.passo === p && x.dia >= de).reduce((t, x) => t + x.pessoas, 0))}</td></tr>`).join("");
   $("notaStories").textContent = `Pelo link dos stories: ${plural(soma("dos_stories"), "pessoa", "pessoas")}, já dentro da rede de cada uma.`;
   $("taxa").textContent = pessoas ? `De cada 100 que entraram, ${n(Math.round(100 * clicaram / pessoas))} clicaram em comprar.` : "Ninguém entrou neste período ainda.";
   $("dias").innerHTML = dias.map((d) => `<tr><td>${d.dia.slice(2).split("-").reverse().join("/")}</td><td>${n(d.pessoas)}</td><td>${n(d.clicaram)}</td></tr>`).join("");

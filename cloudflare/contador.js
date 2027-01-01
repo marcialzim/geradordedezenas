@@ -9,6 +9,8 @@ const REDES = "instagram|facebook|whatsapp|google|tiktok|youtube|x|outros|direto
 const EVENTO = new RegExp(`^(visita|clique|story|google|insta|clique_insta|(rede|clique_rede):(${REDES})) ([01])$`);
 // Quem voltou do site oficial diz se os bolões apareceram (site/comprar.js)
 const LISTA = /^lista_(direto|geral):(sim|nao) ([01])$/;
+// Caminho do cadastro: usou o gerador, abriu o formulário, concluiu, autorizou avisos
+const PASSO = /^passo:(gerou|form|cadastro|avisos) ([01])$/;
 const horaBrasilia = (ms) => new Date(ms - 3 * 36e5).toISOString().slice(0, 13); // AAAA-MM-DDTHH
 // Avisos da versão anterior de site/contar.js, que ainda pode estar guardada no navegador de alguém
 const ANTIGOS = { google: ["rede", "google"], insta: ["rede", "instagram"], clique_insta: ["clique_rede", "instagram"] };
@@ -40,6 +42,10 @@ export class Contador {
       hora TEXT NOT NULL, rota TEXT NOT NULL, resposta TEXT NOT NULL,
       respostas INTEGER NOT NULL DEFAULT 0, pessoas INTEGER NOT NULL DEFAULT 0,
       PRIMARY KEY (hora, rota, resposta))`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS passos (
+      dia TEXT NOT NULL, passo TEXT NOT NULL,
+      vezes INTEGER NOT NULL DEFAULT 0, pessoas INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (dia, passo))`);
     this.sql.exec("INSERT OR IGNORE INTO redes SELECT dia, 'google', google, do_google, 0, 0 FROM dias WHERE google > 0");
     this.sql.exec("INSERT OR IGNORE INTO redes SELECT dia, 'instagram', insta, do_insta, insta_cliques, insta_clicaram FROM dias WHERE insta > 0 OR insta_cliques > 0");
   }
@@ -59,9 +65,13 @@ export class Contador {
 
   async fetch(req) {
     if (req.method === "POST") {
-      const texto = await req.text(), lista = LISTA.exec(texto);
+      const texto = await req.text(), lista = LISTA.exec(texto), passo = PASSO.exec(texto);
       if (lista) {
         this.somar("listas", { hora: horaBrasilia(Date.now()), rota: lista[1], resposta: lista[2] }, ["respostas", "pessoas"], Number(lista[3]));
+        return new Response(null, { status: 204 });
+      }
+      if (passo) {
+        this.somar("passos", { dia: hoje(), passo: passo[1] }, ["vezes", "pessoas"], Number(passo[2]));
         return new Response(null, { status: 204 });
       }
       const [, evento, tipoRede, nomeRede, n] = EVENTO.exec(texto);
@@ -76,6 +86,7 @@ export class Contador {
       hoje: hoje(),
       dias: this.sql.exec("SELECT dia, visitas, pessoas, cliques, clicaram, stories, dos_stories FROM dias ORDER BY dia DESC").toArray(),
       redes: this.sql.exec("SELECT * FROM redes ORDER BY dia DESC, pessoas DESC, rede").toArray(),
+      passos: this.sql.exec("SELECT * FROM passos ORDER BY dia DESC, passo").toArray(),
     });
   }
 }
@@ -89,7 +100,7 @@ export async function contar(req, env) {
   if (req.method !== "POST") return new Response(null, { status: 405, headers: { allow: "POST" } });
   if (req.headers.get("origin") !== new URL(req.url).origin) return new Response(null, { status: 403 });
   const texto = await req.text();
-  if (!EVENTO.test(texto) && !LISTA.test(texto)) return new Response(null, { status: 400 });
+  if (!EVENTO.test(texto) && !LISTA.test(texto) && !PASSO.test(texto)) return new Response(null, { status: 400 });
   return contador(env).fetch("https://contador/", { method: "POST", body: texto });
 }
 

@@ -1,0 +1,17 @@
+{
+  "name": "Loterias Zimmermann",
+  "short_name": "Zimmermann",
+  "description": "Gerador de dezenas, resultados e bolões da Loterias Zimmermann, de Gaspar/SC. 18+",
+  "lang": "pt-BR",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "minimal-ui",
+  "background_color": "#ffffff",
+  "theme_color": "#005ca9",
+  "icons": [
+    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
