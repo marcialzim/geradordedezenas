@@ -326,6 +326,7 @@ input,select{width:100%;min-height:46px;font:16px "Nunito Sans",sans-serif;paddi
 .nums button.on{background:var(--c);border-color:var(--c);color:#fff}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .sum div{background:var(--soft);border-radius:10px;padding:10px}.sum b{display:block;font:800 22px Poppins,sans-serif}
+@media(max-width:560px){#fChance b{font-size:18px}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum div:nth-child(3){grid-column:1/-1}}
 .games{max-height:460px;overflow:auto}.games .game{content-visibility:auto;contain-intrinsic-size:auto 92px}
 .okv{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;background:light-dark(#e3f1e9,#173328);color:light-dark(#14633f,#6fdca6)}
 .okv.bad{background:light-dark(#fbf1d9,#33290f);color:light-dark(#8a5a00,#f0c46a)}
@@ -794,17 +795,17 @@ const CONFIG={
 /* ===== fim da configuração ===== */
 
 const LOT={
- mega:{nome:"Mega-Sena",c:"var(--mega)",n:60,k:6,max:15,price:6,gar:[[4,"Quadra"],[5,"Quina"]],fmax:16},
- lf:{nome:"Lotofácil",c:"var(--lf)",n:25,k:15,max:20,price:3.5,gar:[[11,"11 pontos"],[12,"12 pontos"],[13,"13 pontos"],[14,"14 pontos"]],fmax:20},
- quina:{nome:"Quina",c:"var(--quina)",n:80,k:5,max:15,price:3,gar:[[3,"Terno"],[4,"Quadra"]],fmax:18},
- dupla:{nome:"Dupla Sena",c:"var(--dupla)",n:50,k:6,max:15,price:3,gar:[[4,"Quadra"],[5,"Quina"]],fmax:16},
+ mega:{nome:"Mega-Sena",c:"var(--mega)",n:60,k:6,max:20,price:6,gar:[[4,"Quadra"],[5,"Quina"]],fmax:25},
+ lf:{nome:"Lotofácil",c:"var(--lf)",n:25,k:15,max:20,price:3.5,gar:[[11,"11 pontos"],[12,"12 pontos"],[13,"13 pontos"],[14,"14 pontos"]],fmax:22},
+ quina:{nome:"Quina",c:"var(--quina)",n:80,k:5,max:15,price:3,gar:[[3,"Terno"],[4,"Quadra"]],fmax:25},
+ dupla:{nome:"Dupla Sena",c:"var(--dupla)",n:50,k:6,max:15,price:3,gar:[[4,"Quadra"],[5,"Quina"]],fmax:25},
  mais:{nome:"+Milionária",c:"var(--mais)"},time:{nome:"Timemania",c:"var(--time)"},
  lmania:{nome:"Lotomania",c:"#f78100"},dia:{nome:"Dia de Sorte",c:"#cb852b"},sete:{nome:"Super Sete",c:"#8fb339"},fed:{nome:"Federal",c:"#103099"}};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),pad=x=>String(x).padStart(2,"0");
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const ball=(x,c)=>`<span class="ball" style="background:${c}">${pad(x)}</span>`;
 const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)};
-const store={get(k,d){try{return JSON.parse(localStorage.getItem("lz_"+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("lz_"+k,JSON.stringify(v))}catch{}}};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("lz_"+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("lz_"+k,JSON.stringify(v));return true}catch{return false}}};
 const wa=t=>"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t);
 
 /* links e textos */
@@ -912,7 +913,7 @@ $("cadForm").addEventListener("submit",e=>{e.preventDefault();
   $("cadForm").reset();$("dlgCad").close();refreshAcc();toast("Cadastro feito! Boa sorte, "+nome.split(" ")[0]+".");
   if(pending){const f=pending;pending=null;f()}});
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
-const saveGames=(tipo,lot,games)=>{const s=store.get("games",[]);s.unshift({tipo,lot,games,em:new Date().toLocaleString("pt-BR")});store.set("games",s.slice(0,30));toast("Jogos salvos na sua conta")};
+const saveGames=(tipo,lot,games)=>{const s=store.get("games",[]);s.unshift({tipo,lot,games,em:new Date().toLocaleString("pt-BR")});toast(store.set("games",s.slice(0,30))?"Jogos salvos na sua conta":"Não coube na memória do navegador. Use o botão de copiar.")};
 $("accBtn").addEventListener("click",()=>{if(!user)return needUser(()=>{});
   $("accWho").textContent=user.nome+" · "+user.email;
   const s=store.get("games",[]);
@@ -975,12 +976,15 @@ $("fCond").addEventListener("change",()=>{setGar();drawNums()});
 $("fFill").addEventListener("click",()=>{const L=LOT[$("fLot").value],want=Math.min(L.fmax,Math.max(sel.size+1,L.k+4));while(sel.size<want)sel.add(1+Math.floor(Math.random()*L.n));drawNums()});
 $("fClear").addEventListener("click",()=>{sel=new Set();drawNums()});
 let lastF=null;
+const LOTE=200,linhasF=(f,de)=>f.games.slice(de,de+LOTE).map((x,i)=>`<div class="game"><em>Jogo ${de+i+1}</em>${x.map(n=>ball(n,LOT[f.lot].c)).join("")}</div>`).join("");
 const renderF=()=>{const f=lastF,L=LOT[f.lot];
-  if(!user){$("fOut").innerHTML=`<div class="lock"><div><b>Fechamento pronto: ${f.games.length} jogos</b><br>Faça o cadastro grátis para ver as apostas.</div><button class="btn" type="button" id="unlockF">Ver meu fechamento</button></div>`;$("unlockF").onclick=()=>needUser(renderF);return}
+  if(!user){$("fOut").innerHTML=`<div class="lock"><div><b>Fechamento pronto: ${f.games.length.toLocaleString("pt-BR")} jogos</b><br>Faça o cadastro grátis para ver as apostas.</div><button class="btn" type="button" id="unlockF">Ver meu fechamento</button></div>`;$("unlockF").onclick=()=>needUser(renderF);return}
   $("fInfo").textContent=L.nome+" · garantia "+f.garName;
   const V=f.ver,certo=V.falhas===0,todas=comb(f.nums.length,L.k),num=x=>x.toLocaleString("pt-BR");
   const faixas=V.hist.map((q,h)=>[h,q]).filter(([h,q])=>q&&h>=f.t).reverse().map(([h,q])=>`<tr><td>${esc(FAIXA[f.lot][h])}</td><td>${(q/V.casos*100).toLocaleString("pt-BR",{maximumFractionDigits:1})}% dos casos</td></tr>`).join("");
-  $("fOut").innerHTML=`<span class="okv${certo?"":" bad"}">${certo?`✓ Garantia conferida em ${num(V.casos)} de ${num(V.casos)} casos`:`Atenção: a garantia falha em ${num(V.falhas)} casos`}</span><div class="sum"><div><span class="note">Dezenas</span><b>${f.nums.length}</b></div><div><span class="note">Jogos</span><b>${num(f.games.length)}</b></div><div><span class="note">Custo ref.</span><b>${brl(f.games.length*L.price)}</b></div></div><div class="note" style="margin-bottom:6px">Garantia de ${esc(f.garName.toLowerCase())} se ${f.m===L.k?`as ${f.m}`:`${f.m} das ${L.k}`} sorteadas estiverem entre as suas ${f.nums.length}. Todas as combinações seriam ${num(todas)} jogos (${brl(todas*L.price)}).</div><table class="tb" style="margin-bottom:10px"><thead><tr><th>Quando a condição acontece, o melhor jogo faz</th><th></th></tr></thead><tbody>${faixas}</tbody></table><div class="games">${f.games.map((x,i)=>`<div class="game"><em>Jogo ${i+1}</em>${x.map(n=>ball(n,L.c)).join("")}</div>`).join("")}</div><div class="acts"><button class="btn" id="fSave" type="button">Salvar na minha conta</button><button class="btn gh" id="fCopy" type="button">Copiar jogos</button>${f.games.length>1?'<button class="btn gh" id="fMais" type="button">Tentar reduzir mais</button>':""}<a class="btn or" href="${esc(cxUrl(CONFIG.caixaUnits[0][0]))}" data-alterna>Ver bolões da nossa lotérica</a></div><p class="note">Custo calculado com o valor de referência da aposta simples; confira na lotérica.</p>`;
+  $("fOut").innerHTML=`<span class="okv${certo?"":" bad"}">${certo?`✓ Garantia conferida em ${num(V.casos)} de ${num(V.casos)} casos`:`Atenção: a garantia falha em ${num(V.falhas)} casos`}</span><div class="sum"><div><span class="note">Dezenas</span><b>${f.nums.length}</b></div><div><span class="note">Jogos</span><b>${num(f.games.length)}</b></div><div><span class="note">Custo ref.</span><b>${brl(f.games.length*L.price)}</b></div></div><div class="note" style="margin-bottom:6px">Garantia de ${esc(f.garName.toLowerCase())} se ${f.m===L.k?`as ${f.m}`:`${f.m} das ${L.k}`} sorteadas estiverem entre as suas ${f.nums.length}. Todas as combinações seriam ${num(todas)} jogos (${brl(todas*L.price)}).</div><table class="tb" style="margin-bottom:10px"><thead><tr><th>Quando a condição acontece, o melhor jogo faz</th><th></th></tr></thead><tbody>${faixas}</tbody></table><div class="games">${linhasF(f,0)}</div>${f.games.length>LOTE?`<p class="note" id="fVendo"></p><div class="acts"><button class="btn gh" id="fResto" type="button">Mostrar mais ${LOTE} jogos</button></div>`:""}<div class="acts"><button class="btn" id="fSave" type="button">Salvar na minha conta</button><button class="btn gh" id="fCopy" type="button">Copiar jogos</button>${f.games.length>1?'<button class="btn gh" id="fMais" type="button">Tentar reduzir mais</button>':""}<a class="btn or" href="${esc(cxUrl(CONFIG.caixaUnits[0][0]))}" data-alterna>Ver bolões da nossa lotérica</a></div><p class="note">Custo calculado com o valor de referência da aposta simples; confira na lotérica.</p>`;
+  if($("fResto")){let vistos=LOTE;const diz=()=>{$("fVendo").textContent=`Mostrando ${num(Math.min(vistos,f.games.length))} de ${num(f.games.length)} jogos. O botão Copiar leva todos.`};diz();
+    $("fResto").onclick=()=>{$("fOut").querySelector(".games").insertAdjacentHTML("beforeend",linhasF(f,vistos));vistos+=LOTE;diz();if(vistos>=f.games.length)$("fResto").parentElement.remove()}}
   if($("fMais"))$("fMais").onclick=()=>calcF(f);
   $("fSave").onclick=()=>saveGames("Fechamento",f.lot,f.games);
   $("fCopy").onclick=()=>navigator.clipboard.writeText(f.games.map(x=>x.map(pad).join(" ")).join("\n")).then(()=>toast("Copiado!"),()=>toast("Não deu para copiar"))};
@@ -992,12 +996,12 @@ const calcF=antes=>{if(fWorker)return;
   const seg=antes||comb(f.nums.length,f.m)>=300?8:2,msg=t=>{$("fOut").innerHTML=`<div class="lock"><b role="status">${esc(t)}</b></div>`};
   const fim=()=>{fWorker?.terminate();fWorker=null;$("fRun").disabled=false};
   const falhou=()=>{fim();if(antes){renderF();toast("O cálculo falhou. O fechamento anterior continua aqui.")}else msg("Não deu para calcular neste navegador. Atualize a página e tente de novo.")};
-  $("fRun").disabled=true;$("fInfo").textContent="";msg(`Calculando o menor fechamento… leva até ${seg} segundos.`);
+  $("fRun").disabled=true;$("fInfo").textContent="";msg(`Calculando o menor fechamento… leva até ${seg} segundos${comb(f.nums.length,f.m)>5e4?", ou um pouco mais em celulares":""}.`);
   if(innerWidth<=860)$("fOut").scrollIntoView({block:"center"});
   try{fWorker=new Worker("fechamento.js")}catch{falhou();return}
   fWorker.onerror=e=>{e.preventDefault();falhou()};
   fWorker.onmessage=({data:d})=>{
-    if(d.tipo==="progresso"){msg(`Procurando o menor fechamento… ${d.apostas.toLocaleString("pt-BR")} jogos até agora.`);return}
+    if(d.tipo==="progresso"){msg(d.fase==="montando"?`Montando os jogos… ${d.feito}% dos casos cobertos.`:d.fase==="conferindo"?`Conferindo a garantia em ${d.casos.toLocaleString("pt-BR")} casos…`:`Procurando o menor fechamento… ${d.apostas.toLocaleString("pt-BR")} jogos até agora.`);return}
     if(d.tipo==="erro"){falhou();return}
     fim();lastF={lot:f.lot,nums:f.nums,m:f.m,t:f.t,garName:L.gar.find(g=>g[0]===f.t)[1],games:d.jogos,ver:d.verificacao};
     if(antes)toast(d.jogos.length<antes.games.length?`Caiu de ${antes.games.length} para ${d.jogos.length} jogos`:"Não achamos um fechamento menor desta vez");
@@ -1251,7 +1255,7 @@ const turma=()=>{
   const inv=`🍀 ${nome}\n${L.nome} · ${jogos} jogo(s) de ${size} dezenas\nCada um entra com ${brl(per)} (${pes} pessoas)${org?`\nOrganizador: ${org}`:""}\n\nBolão para registrar na Loterias Zimmermann (Gaspar/SC), com recibo de cota para cada participante.\nMonte o seu também: ${siteUrl()}#turma\n\nProibido para menores de 18 anos.`;
   $("tInv").textContent=inv;
   $("tSend").href="https://wa.me/?text="+encodeURIComponent(inv.replace(siteUrl()+"#turma",siteUrl()+"/?de=whatsapp#turma"));
-  const loja=`Olá! Quero registrar o bolão do meu grupo no balcão.\nNome: ${nome}${org?`\nOrganizador: ${org}`:""}\nLoteria: ${L.nome}\n${jogos} jogo(s) de ${size} dezenas\nPessoas: ${pes}${nomes.length?`\nParticipantes: ${nomes.join(", ")}`:""}\nValor das apostas: ${brl(tot)} (${brl(per)} por pessoa)${games?`\n\nJogos:\n${games.map(x=>x.map(pad).join(" ")).join("\n")}`:"\nNúmeros: surpresinha"}`;
+  const loja=`Olá! Quero registrar o bolão do meu grupo no balcão.\nNome: ${nome}${org?`\nOrganizador: ${org}`:""}\nLoteria: ${L.nome}\n${jogos} jogo(s) de ${size} dezenas\nPessoas: ${pes}${nomes.length?`\nParticipantes: ${nomes.join(", ")}`:""}\nValor das apostas: ${brl(tot)} (${brl(per)} por pessoa)${games&&games.length>100?"\nLista de jogos: envio em seguida":games?`\n\nJogos:\n${games.map(x=>x.map(pad).join(" ")).join("\n")}`:"\nNúmeros: surpresinha"}`;
   $("tLoja").href=wa(loja);tState={inv}};
 ["tLot","tFonte","tJogos","tDez","tPes","tNomes","tNome","tOrg"].forEach(id=>{$(id).addEventListener("input",turma);$(id).addEventListener("change",turma)});
 $("tLot").addEventListener("change",()=>{tDez();turma()});
