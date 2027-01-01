@@ -1,16 +1,16 @@
-/* Botões gerais de compra (data-alterna) e o endereço #comprar (bio e stories): um clique abre a 13115, o seguinte a 13114, e assim por diante.
-   A primeira vez no aparelho é sorteada, para as duas unidades receberem clientes por igual.
+/* Botões gerais de compra (data-alterna) e o endereço #comprar (bio e stories): cada clique abre uma unidade, na ordem 13115, 13114, 13116, e recomeça.
+   A primeira vez no aparelho é sorteada, para as três unidades receberem clientes por igual.
    Links de um bolão ou de uma unidade específica não levam data-alterna: o bolão só existe na unidade dele. */
 (() => {
-  const UNIDADES = ["13115", "13114"], CHAVE = "lz_unidade";
-  let vez = Math.random() < 0.5 ? 0 : 1;
+  const UNIDADES = ["13115", "13114", "13116"], CHAVE = "lz_unidade";
+  let vez = Math.floor(Math.random() * UNIDADES.length);
   const ler = () => { try { const i = UNIDADES.indexOf(localStorage.getItem(CHAVE)); if (i >= 0) vez = i; } catch {} };
   const alvo = (e) => e.target.closest?.("a[data-alterna]");
   const trocar = (url) => { ler(); return url.replace(/\d+$/, "0" + UNIDADES[vez]); };
-  const passar = () => { vez = 1 - vez; try { localStorage.setItem(CHAVE, UNIDADES[vez]); } catch {} };
+  const passar = () => { vez = (vez + 1) % UNIDADES.length; try { localStorage.setItem(CHAVE, UNIDADES[vez]); } catch {} };
   const apontar = (a) => { a.href = trocar(a.href); };
 
-  /** Endereço da unidade da vez, já passando a vez à outra; usado pelo endereço #comprar. */
+  /** Endereço da unidade da vez, já passando a vez à seguinte; usado pelo endereço #comprar. */
   globalThis.alternarCompra = (url) => { const u = trocar(url); passar(); return u; };
 
   // Já ao encostar, para valer também ao segurar o botão e abrir em nova aba.
