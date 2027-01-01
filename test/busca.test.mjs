@@ -58,7 +58,7 @@ test("a página da Turma, usada no YouTube, só leva ao canal e ao mapa", async 
   const html = await readFile(site("turma.html"), "utf8");
   const destinos = [...html.matchAll(/<a\b[^>]*?href="([^"]+)"/g)].map((m) => new URL(m[1], BASE).hostname);
   assert.deepEqual([...new Set(destinos)].sort(), ["maps.google.com", "www.youtube.com"]);
-  assert.doesNotMatch(html, /comprar\.js|loteriasonline|wa\.me|data-alterna/);
+  assert.doesNotMatch(html, /comprar\.js|loteriasonline|wa\.me|data-unidades/);
 });
 
 test("a página dos números da Mega da Virada bate com o histórico dos sorteios", async () => {

@@ -60,6 +60,7 @@
   if (location.hash === "#comprar") clicou();
   addEventListener("click", (e) => {
     const a = e.target.closest?.("a,[data-cx]");
+    if (a?.closest("#caminhoCompra")) return; // escolha da lotérica: o clique no botão já contou
     if (a && (a.hasAttribute("data-cx") || /\/bolao-caixa\/|bolao\.html/.test(a.getAttribute("href") ?? ""))) clicou();
   }, true);
 })();

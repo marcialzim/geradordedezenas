@@ -1,27 +1,6 @@
-/* Botões gerais de compra (data-alterna) e o endereço #comprar (bio e stories): um clique abre a 13115, o seguinte a 13114, e assim por diante.
-   A primeira vez no aparelho é sorteada, para as duas unidades receberem clientes por igual.
-   Links de um bolão ou de uma unidade específica não levam data-alterna: o bolão só existe na unidade dele. */
-(() => {
-  const UNIDADES = ["13115", "13114"], CHAVE = "lz_unidade";
-  let vez = Math.random() < 0.5 ? 0 : 1;
-  const ler = () => { try { const i = UNIDADES.indexOf(localStorage.getItem(CHAVE)); if (i >= 0) vez = i; } catch {} };
-  const alvo = (e) => e.target.closest?.("a[data-alterna]");
-  const trocar = (url) => { ler(); return url.replace(/\d+$/, "0" + UNIDADES[vez]); };
-  const passar = () => { vez = 1 - vez; try { localStorage.setItem(CHAVE, UNIDADES[vez]); } catch {} };
-  const apontar = (a) => { a.href = trocar(a.href); };
-
-  /** Endereço da unidade da vez, já passando a vez à outra; usado pelo endereço #comprar. */
-  globalThis.alternarCompra = (url) => { const u = trocar(url); passar(); return u; };
-
-  // Já ao encostar, para valer também ao segurar o botão e abrir em nova aba.
-  addEventListener("pointerdown", (e) => { const a = alvo(e); if (a) apontar(a); }, true);
-  addEventListener("click", (e) => {
-    const a = alvo(e);
-    if (!a) return;
-    apontar(a);
-    passar();
-  }, true);
-})();
+/* Botões gerais de compra (data-unidades) e o endereço #comprar (bio e stories) mostram as três lotéricas, para o cliente escolher.
+   Links de um bolão ou de uma unidade específica não levam data-unidades: o bolão só existe na unidade dele.
+   O href desses botões (13115) só vale sem JavaScript ou ao abrir em nova aba. */
 
 /* Caminho da compra, escolhido em data/compra.json (docs/vigia-da-compra.md):
    "direto" = o botão abre a página da unidade; "geral" = o link da unidade falhou, o cliente busca a lotérica na página geral;
@@ -29,7 +8,7 @@
    Quem volta para cá depois de tentar comprar responde se os bolões apareceram: é o sinal que não depende da internet da lotérica. */
 (() => {
   // "/bolao-caixa" sem código só abre para quem já entrou na conta; sem login, cai na página inicial (visto em 31/12/2026).
-  const GERAL = "https://www.loteriasonline.caixa.gov.br/silce-web/#/inicio-bolao", UNIDADE = /\/bolao-caixa\/0(\d{5})$/;
+  const GERAL = "https://www.loteriasonline.caixa.gov.br/silce-web/#/inicio-bolao", DIRETO = "https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/", UNIDADE = /\/bolao-caixa\/0(\d{5})$/;
   const B = "display:block;width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:15px;margin-top:12px;font-family:inherit;font-weight:800;font-size:17px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;";
   const LARANJA = B + "background:#f39200;color:#1d1200", CINZA = B + "background:#e6eaf0;color:#1b2533", VERDE = B + "background:#25d366;color:#06331a";
   const AJUDA = "https://wa.me/5547992893695?text=" + encodeURIComponent("Olá! Tentei comprar um bolão pelo site e os bolões não apareceram. Podem me ajudar?");
@@ -71,11 +50,28 @@
 <a href="${GERAL}" style="${LARANJA}">Copiar o código e abrir</a>`);
     d.querySelector("a").addEventListener("click", () => { navigator.clipboard?.writeText(codigo).catch(() => {}); });
   };
+  const LOTERICAS = [["013115", "Matriz"], ["013114", ""], ["013116", ""]];
+  const escolher = () => {
+    if (modo === "fora") { foraDoAr(); return; }
+    const geral = modo === "geral";
+    const d = janela(`<b ${TITULO}>Escolha a lotérica</b>${geral ? "" : "As três são da Loterias Zimmermann, em Gaspar/SC. "}Cada uma tem os próprios bolões.${geral ? ` O botão copia o código dela e abre o site oficial. Lá:
+<ol style="margin:6px 0 0;padding-left:22px"><li>Toque em <b>Compre seu bolão</b>. Se pedir, entre na sua conta e toque de novo.</li><li>Cole ou digite o código no campo <b>Lotéricas</b> e escolha <b>Loterias Zimmermann</b>.</li><li>Toque em <b>Aplicar</b>.</li></ol>` : ""}
+${LOTERICAS.map(([c, n]) => `<a data-codigo="${c}" href="${geral ? GERAL : DIRETO + c}" style="${LARANJA}">${geral ? `Copiar ${c} e abrir` : `Lotérica ${c.slice(1)}`}${n ? ` (${n.toLowerCase()})` : ""}</a>`).join("")}`);
+    d.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-codigo]");
+      if (!a) return;
+      ultimo = a.dataset.codigo;
+      if (geral) navigator.clipboard?.writeText(ultimo).catch(() => {});
+    }, true);
+  };
+  /** Mostra as três lotéricas; usado também pelo endereço #comprar. */
+  globalThis.escolherLoterica = async () => { await caminhoLido; escolher(); };
+
   const foraDoAr = () => janela(`<b ${TITULO}>O site oficial está instável</b>Os bolões não estão abrindo no site oficial das loterias agora. Tente de novo mais tarde. Em Gaspar/SC, você também pode comprar no balcão.
 <a href="${GERAL}" style="${LARANJA}">Tentar mesmo assim</a><a href="${AJUDA}" style="${VERDE}">Tirar dúvidas no WhatsApp</a>`);
 
   /** Mostra o outro caminho quando o link da unidade está com falha. Devolve true se mostrou. */
-  globalThis.desviarCompra = (url) => {
+  const desviarCompra = (url) => {
     const m = UNIDADE.exec(url);
     if (!m || modo === "direto") return false;
     if (modo === "fora") foraDoAr(); else comoAchar("0" + m[1]);
@@ -89,7 +85,6 @@
     const m = UNIDADE.exec(url), codigo = m ? "0" + m[1] : ultimo;
     try { sessionStorage.setItem(IDA, JSON.stringify({ em: Date.now(), rota: m ? "direto" : "geral", codigo })); } catch {}
   };
-  globalThis.anotarIda = guardar;
   const perguntar = () => {
     let ida;
     try {
@@ -121,6 +116,12 @@
   addEventListener("click", (e) => {
     const a = e.target.closest?.('a[href*="/bolao-caixa"],a[href*="/inicio-bolao"]');
     if (!a) return;
+    if (a.hasAttribute("data-unidades")) {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      escolher();
+      return;
+    }
     if (desviarCompra(a.href)) e.preventDefault();
     else guardar(a.href);
   }, true);
@@ -146,13 +147,6 @@
     clearTimeout(espera);
     if (ativo && PAUSA) espera = setTimeout(ir, PAUSA, url);
     else ir(url);
-  };
-  /** Abre a página de compra pelo endereço #comprar (bio, stories e anúncios), já pelo caminho que está funcionando. */
-  globalThis.abrirCompra = async (url) => {
-    await caminhoLido;
-    if (desviarCompra(url)) return;
-    anotarIda(url);
-    seguir(url);
   };
   if (!ativo) return;
 
