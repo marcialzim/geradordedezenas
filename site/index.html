@@ -805,7 +805,7 @@ const LOT={
  lf:{nome:"Lotofácil",c:"var(--lf)",n:25,k:15,max:20,price:3.5,gar:[[11,"11 pontos"],[12,"12 pontos"],[13,"13 pontos"],[14,"14 pontos"]],fmax:22},
  quina:{nome:"Quina",c:"var(--quina)",n:80,k:5,max:15,price:3,gar:[[3,"Terno"],[4,"Quadra"]],fmax:25},
  dupla:{nome:"Dupla Sena",c:"var(--dupla)",n:50,k:6,max:15,price:3,gar:[[4,"Quadra"],[5,"Quina"]],fmax:25},
- /* +Milionária: só o grupo principal (números); no gerador, os 2 trevos de cada jogo são escolhidos à parte */
+ /* +Milionária: só o grupo principal (números), e só nos fechamentos; os trevos ficam por conta do cliente */
  mais:{nome:"+Milionária",c:"var(--mais)",n:50,k:6,max:12,price:6,gar:[[4,"Quadra"],[5,"Quina"]],fmax:25},time:{nome:"Timemania",c:"var(--time)"},
  lmania:{nome:"Lotomania",c:"#f78100"},dia:{nome:"Dia de Sorte",c:"#cb852b"},sete:{nome:"Super Sete",c:"#8fb339"},fed:{nome:"Federal",c:"#103099"}};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),pad=x=>String(x).padStart(2,"0");
@@ -1184,7 +1184,7 @@ $("oForm").addEventListener("submit",e=>{e.preventDefault();
     for(let j=0;j<nj;j++){let best=null;for(let t=0;t<20000;t++){const set=new Set();while(set.size<q)set.add(1+Math.floor(Math.random()*n));const a=[...set].sort((x,y)=>x-y),pares=a.filter(x=>x%2===0).length,baixas=a.filter(x=>x<=half).length,soma=a.reduce((x,y)=>x+y,0);let sq=0,mx=0;for(let i=1;i<a.length;i++){sq=a[i]===a[i-1]+1?sq+1:0;mx=Math.max(mx,sq)}best={a,pares,baixas,soma};if(Math.abs(pares-q/2)<=.5&&Math.abs(baixas-q/2)<=1&&Math.abs(soma-mean)<=.6*sd&&mx<2)break}
       const jg=best.a.map(x=>[x,""]);jg.stat=`${best.pares} pares · ${best.baixas} baixas · soma ${best.soma}`;games.push(jg)}
     extra=`<p class="note">Esses filtros não aumentam a chance: só evitam jogos “estranhos”, como 01 02 03 04 05 06.</p>`}
-  /* +Milionária: 2 trevos de 1 a 6 por jogo. Mesmos dados, mesmos trevos; surpresinha e equilibrado são ao acaso */
+  /* +Milionária também no gerador, aqui com 2 trevos de 1 a 6 por jogo. Mesmos dados, mesmos trevos; surpresinha e equilibrado são ao acaso */
   if(lot==="mais"){for(const x of games)x.trevos=pick(oModo==="surp"||oModo==="eq"?Math.random:rng(seedOf("trevos|"+x.map(y=>y[0]).join(","))()),6,2);extra+='<p class="note">Cada jogo da +Milionária sai aqui com 2 trevos, o mínimo da aposta.</p>'}
   lastO={lot,size:q,games,title,extra};passo("gerou");renderO()});
 
