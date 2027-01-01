@@ -1193,7 +1193,7 @@ const cConc=()=>{const lot=$("cLot").value,D=sorteios(lot);if(lot!==cLotAnt){cLo
   $("cConc").value=c;$("cRes").value=d[2].map(pad).join(" ");$("cConcInfo").textContent=`Sorteio de ${d[1].split("-").reverse().join("/")}`};
 $("cLot").addEventListener("change",cConc);$("cConc").addEventListener("change",cConc);
 $("cGen").onclick=()=>{if(!lastGen){toast("Gere seus jogos primeiro");return}$("cLot").value=lastGen.lot;$("cJogos").value=lastGen.games.map(x=>x.map(pad).join(" ")).join("\n");cConc()};
-$("cFec").onclick=()=>{if(!lastF){toast("Monte um fechamento primeiro");return}$("cLot").value=lastF.lot;$("cJogos").value=lastF.games.map(x=>x.map(pad).join(" ")).join("\n");cConc()};
+$("cFec").onclick=()=>{if(!lastF){toast("Monte um fechamento primeiro");return}needUser(()=>{$("cLot").value=lastF.lot;$("cJogos").value=lastF.games.map(x=>x.map(pad).join(" ")).join("\n");cConc()})};
 $("cForm").addEventListener("submit",e=>{e.preventDefault();const lot=$("cLot").value,L=LOT[lot];
   const res=new Set(($("cRes").value.match(/\d+/g)||[]).map(Number).filter(x=>x>=1&&x<=L.n));
   const jogos=$("cJogos").value.split("\n").map(l=>[...new Set((l.match(/\d+/g)||[]).map(Number).filter(x=>x>=1&&x<=L.n))].sort((a,b)=>a-b)).filter(j=>j.length>=L.k);
