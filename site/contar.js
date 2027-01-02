@@ -34,7 +34,7 @@
   // só conta como WhatsApp quem usa um link com ?de=whatsapp.
   const REDES = {
     instagram: /(^|\.)instagram\.com$/, facebook: /(^|\.)(facebook|fb|messenger)\.com$/, whatsapp: /(^|\.)whatsapp\.com$/,
-    google: /^(www\.)?google\.(com|[a-z]{2})(\.[a-z]{2})?$/, tiktok: /(^|\.)tiktok\.com$/, youtube: /(^|\.)(youtube\.com|youtu\.be)$/, x: /^(t\.co|(.+\.)?(x|twitter)\.com)$/,
+    google: /^(www\.)?google\.(com|[a-z]{2})(\.[a-z]{2})?$/, tiktok: /(^|\.)tiktok\.com$/, youtube: /(^|\.)(youtube\.com|youtu\.be)$/, email: /^(mail\.google\.com|outlook\.(live|office)\.com|mail\.yahoo\.com)$/, x: /^(t\.co|(.+\.)?(x|twitter)\.com)$/,
   };
   const ua = navigator.userAgent;
   let origem = "";

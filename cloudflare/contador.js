@@ -5,7 +5,7 @@
 // Para trocar: gere uma chave longa e aleatória e ponha aqui o SHA-256 dela.
 export const CHAVE_SHA256 = "85c0800d975f0ce76e3b05c951cf039cb40f7c3987acbdd5be23131f2b118951";
 
-const REDES = "instagram|facebook|whatsapp|google|tiktok|youtube|x|outros|direto";
+const REDES = "instagram|facebook|whatsapp|google|tiktok|youtube|x|email|outros|direto";
 const EVENTO = new RegExp(`^(visita|clique|story|google|insta|clique_insta|(rede|clique_rede):(${REDES})) ([01])$`);
 // Quem voltou do site oficial diz se os bolões apareceram (site/comprar.js)
 const LISTA = /^lista_(direto|geral):(sim|nao) ([01])$/;
