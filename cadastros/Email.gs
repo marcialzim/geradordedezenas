@@ -6,12 +6,13 @@
 const SITE = "https://loteriaszimmermann.com.br";
 const ABA_ENVIOS = "Envios";
 const REMETENTE = "Loterias Zimmermann";
+const RESPOSTAS = "loterias@loteriaszimmermann.com.br"; // recebe o teste e as respostas dos clientes, como PARAR
 const TEMPO_MAXIMO = 4.5 * 60 * 1000; // o Google corta a execução aos 6 minutos
 const link = (ancora) => `${SITE}/?de=email#${ancora}`;
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu("E-mail semanal")
-    .addItem("1. Enviar teste só para mim", "enviarTeste")
+    .addItem("1. Enviar teste para a lotérica", "enviarTeste")
     .addItem("2. Enviar aos clientes", "enviarAosClientes")
     .addToUi();
 }
@@ -19,10 +20,10 @@ function onOpen() {
 function enviarTeste() {
   const ui = SpreadsheetApp.getUi();
   try {
-    const hoje = dataDeHoje(), email = prepararEmail(hoje), eu = Session.getEffectiveUser().getEmail();
-    mandar(eu, "", { ...email, assunto: "[TESTE] " + email.assunto });
+    const hoje = dataDeHoje(), email = prepararEmail(hoje);
+    mandar(RESPOSTAS, "", { ...email, assunto: "[TESTE] " + email.assunto });
     PropertiesService.getDocumentProperties().setProperty("teste", hoje);
-    ui.alert("Teste enviado", `Veja o e-mail em ${eu}. Clientes que receberiam hoje: ${destinatarios(edicaoDe(hoje)).length}.`, ui.ButtonSet.OK);
+    ui.alert("Teste enviado", `Veja o e-mail em ${RESPOSTAS}. Clientes que receberiam hoje: ${destinatarios(edicaoDe(hoje)).length}.`, ui.ButtonSet.OK);
   } catch (erro) {
     ui.alert("Nada foi enviado", erro.message, ui.ButtonSet.OK);
   }
@@ -34,7 +35,7 @@ function enviarAosClientes() {
   if (!trava.tryLock(1000)) { aviso("Já há um envio em andamento", "Espere ele terminar."); return; }
   try {
     const inicio = Date.now(), hoje = dataDeHoje(), edicao = edicaoDe(hoje);
-    if (PropertiesService.getDocumentProperties().getProperty("teste") !== hoje) { aviso("Faça o teste antes", "Use a opção 1, confira o e-mail que chegou para você e volte aqui."); return; }
+    if (PropertiesService.getDocumentProperties().getProperty("teste") !== hoje) { aviso("Faça o teste antes", "Use a opção 1, confira o e-mail que chegou à lotérica e volte aqui."); return; }
     const email = prepararEmail(hoje), lista = destinatarios(edicao), cota = MailApp.getRemainingDailyQuota();
     if (!lista.length) { aviso("Ninguém para receber", "Não há cliente autorizado que ainda não tenha recebido o e-mail desta semana."); return; }
     if (cota < 1) { aviso("Limite do Google atingido", "Tente de novo amanhã."); return; }
@@ -120,7 +121,7 @@ function saudacao(nome) {
 
 function mandar(para, nome, email) {
   const oi = saudacao(nome);
-  MailApp.sendEmail({ to: para, subject: email.assunto, name: REMETENTE, body: email.txt.replace("{{oi}}", oi), htmlBody: email.html.replace("{{oi}}", esc(oi)) });
+  MailApp.sendEmail({ to: para, subject: email.assunto, name: REMETENTE, replyTo: RESPOSTAS, body: email.txt.replace("{{oi}}", oi), htmlBody: email.html.replace("{{oi}}", esc(oi)) });
 }
 
 function prepararEmail(dia) {

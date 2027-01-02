@@ -20,7 +20,6 @@ export function carregarEmail({ pessoas = [], site = {}, hoje = "2027-01-04", co
     SpreadsheetApp: { flush() {}, getUi: () => ui, getActiveSpreadsheet: () => ({ getSheetByName: (n) => abas[n] ?? null, insertSheet: (n) => (abas[n] = novaAba()) }) },
     LockService: { getDocumentLock: () => ({ tryLock: () => true, releaseLock() {} }) },
     PropertiesService: { getDocumentProperties: () => ({ getProperty: (k) => props[k] ?? null, setProperty: (k, v) => { props[k] = v; } }) },
-    Session: { getEffectiveUser: () => ({ getEmail: () => "dono@example.com" }) },
     Utilities: { formatDate: () => estado.hoje },
     UrlFetchApp: { fetch: (u) => ({ getContentText: () => site[new URL(u).pathname] }) },
     MailApp: { getRemainingDailyQuota: () => cota - enviados.length, sendEmail: (m) => { if (falhaPara.includes(m.to)) throw new Error("recusado"); enviados.push(m); } },

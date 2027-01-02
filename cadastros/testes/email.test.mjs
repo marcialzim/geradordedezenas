@@ -19,12 +19,15 @@ const pagina = ({ mega = "Sorteio ter, 05/01" } = {}) => `const CONFIG={
 };`;
 const site = (boloes = [], op) => ({ "/": pagina(op), "/data/boloes.json": JSON.stringify({ boloes }) });
 const abrir = (o = {}) => carregarEmail({ site: site(), ...o });
-const para = (p) => p.enviados.map((m) => m.to).filter((e) => e !== "dono@example.com");
+const LOTERICA = "loterias@loteriaszimmermann.com.br";
+const para = (p) => p.enviados.map((m) => m.to).filter((e) => e !== LOTERICA);
 
-test("o teste vai só para o dono da planilha", () => {
+test("o teste vai só para a lotérica, que também recebe as respostas", () => {
   const p = abrir({ pessoas: [pessoa(1)] });
   p.ctx.enviarTeste();
-  assert.deepEqual(p.enviados.map((m) => m.to), ["dono@example.com"]);
+  assert.deepEqual(p.enviados.map((m) => m.to), [LOTERICA]);
+  p.ctx.enviarAosClientes();
+  assert.deepEqual(p.enviados.map((m) => m.replyTo), [LOTERICA, LOTERICA]);
   assert.match(p.enviados[0].subject, /^\[TESTE\] R\$ 133 milhões na quarta/);
 });
 
