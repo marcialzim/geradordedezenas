@@ -95,8 +95,11 @@ footer b{color:var(--azul)}
       <textarea id="sonho" rows="3" placeholder="Ex.: sonhei com um cachorro preto correndo na praia"></textarea>
     </div>
     <div class="painel" data-m="signo">
+      <label for="nascS">Data de nascimento</label>
+      <input id="nascS" type="date">
       <label for="signo">Seu signo</label>
       <select id="signo"></select>
+      <p class="dica" id="signoInfo">O signo aparece sozinho quando você põe a data. Ela não sai do seu aparelho.</p>
       <label for="ascend">Ascendente (opcional)</label>
       <select id="ascend"><option value="">Não sei</option></select>
     </div>
@@ -212,6 +215,15 @@ let atual = null, modo = "nome";
 $("modos").innerHTML = MODOS.map(([k,t])=>'<button type="button" role="tab" data-k="'+k+'">'+t+'</button>').join("");
 $("signo").innerHTML = SIGNOS.map(s=>"<option>"+s+"</option>").join("");
 $("ascend").innerHTML += SIGNOS.map(s=>"<option>"+s+"</option>").join("");
+// dia em que cada signo começa, de janeiro (Aquário) a dezembro (Capricórnio); devolve a posição em SIGNOS
+const SIGNO_INI=[20,19,21,20,21,21,23,23,23,23,22,22];
+const signoDe=d=>{const[,m,dia]=d.split("-").map(Number);return((dia>=SIGNO_INI[m-1]?m:m-1)+9)%12};
+$("nascS").addEventListener("change",()=>{
+  const d=$("nascS").value;if(!d)return;
+  const[,m,dia]=d.split("-").map(Number),i=signoDe(d),virada=Math.abs(dia-SIGNO_INI[m-1]+.5)<2;
+  $("signo").value=SIGNOS[i];
+  $("signoInfo").textContent="Pela sua data, seu signo é "+SIGNOS[i]+"."+(virada?" Você nasceu na virada entre dois signos: se o seu for o outro, troque aqui.":"")+" A data não sai do seu aparelho.";
+});
 function setModo(k){
   modo=k;
   document.querySelectorAll("#modos button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k));
@@ -286,8 +298,11 @@ function gerar(){
     const palavras=limpa(t).split(/[^a-z]+/).filter(p=>p.length>3);
     base=palavras.map(p=>hash(p));r=rng(hash(limpa(t)+jogo));desc="Gerado pelo seu sonho";
   }else if(modo==="signo"){
+    const d=$("nascS").value;if(!d)return{erro:"Preencha sua data de nascimento."};
+    const [an,m,dia]=d.split("-").map(Number);
+    if(an<1900||new Date(an,m-1,dia)>new Date())return{erro:"Confira o ano da data de nascimento."};
     const i=SIGNOS.indexOf($("signo").value),a=SIGNOS.indexOf($("ascend").value);
-    base=[i+1,(i+1)*7,(i+1)*3+a+1];r=rng(hash("signo|"+i+"|"+a+"|"+jogo));desc="Gerado pelo signo de "+SIGNOS[i]+(a>=0?", ascendente "+SIGNOS[a]:"");
+    base=[i+1,dia,m,(i+1)*7,(i+1)*3+a+1,an%100];r=rng(hash("signo|"+i+"|"+a+"|"+d+"|"+jogo));desc="Gerado pela data de nascimento e pelo signo de "+SIGNOS[i]+(a>=0?", ascendente "+SIGNOS[a]:"");
   }else if(modo==="familia"){
     const nomes=$("familia").value.split(/\n|,/).map(s=>s.trim()).filter(Boolean);
     if(!nomes.length)return{erro:"Escreva pelo menos um nome."};
