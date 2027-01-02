@@ -11,21 +11,22 @@ test("data/compra.json tem um caminho conhecido", () => {
   if (d.modo === "fora") assert.ok(!Number.isNaN(Date.parse(d.ate)), 'modo "fora" precisa de "ate"');
 });
 
-test("todo botão geral de compra deixa escolher entre as três lotéricas", () => {
+test("todo lugar de compra tem os três botões, cada um direto para a sua lotérica", () => {
   const site = new URL("../site/", import.meta.url);
-  const js = readFileSync(new URL("comprar.js", site), "utf8");
-  assert.deepEqual(js.match(/LOTERICAS = (.*);/)[1].match(/0131\d\d/g), ["013115", "013114", "013116"]);
-  const paginas = ["index.html", "loterica-em-gaspar.html", ...readdirSync(new URL("conteudo/", site)).filter((f) => f.endsWith(".html")).map((f) => "conteudo/" + f)];
-  let gerais = 0;
+  const paginas = ["index.html", ...readdirSync(new URL("conteudo/", site)).filter((f) => f.endsWith(".html")).map((f) => "conteudo/" + f)];
+  let grupos = 0;
   for (const p of paginas) {
     const html = readFileSync(new URL(p, site), "utf8");
-    for (const [tag, , texto] of html.matchAll(/<a\b[^>]*\/bolao-caixa\/0(\d{5})"[^>]*>([^<]*)/g)) {
-      if (/1311[456]/.test(texto)) assert.ok(!tag.includes("data-unidades"), `${p}: ${tag}`);
-      else { assert.ok(tag.includes("data-unidades"), `${p}: ${tag}`); gerais++; }
+    for (const [, , texto] of html.matchAll(/<a\b[^>]*\/bolao-caixa\/0(\d{5})"[^>]*>([^<]*)/g)) assert.match(texto, /^1311[456]( \(matriz\))?$/, `${p}: ${texto}`);
+    for (const [, codigo, texto] of html.matchAll(/<a\b[^>]*\/bolao-caixa\/0(\d{5})"[^>]*>(\d{5})</g)) assert.equal(codigo, texto, p);
+    for (const [grupo] of html.matchAll(/<div class="tres".*?<\/div>/g)) {
+      assert.deepEqual([...grupo.matchAll(/\/bolao-caixa\/0(\d{5})"/g)].map((m) => m[1]), ["13114", "13115", "13116"], p);
+      grupos++;
     }
-    if (html.includes("data-unidades")) assert.match(html, /src="[^"]*comprar\.js"/, p);
+    if (html.includes('href="#lotericas"')) assert.match(html, /id="lotericas"/, p);
+    if (html.includes("/bolao-caixa/")) assert.match(html, /src="[^"]*comprar\.js"/, p);
   }
-  assert.ok(gerais > 20, `${gerais} botões gerais`);
+  assert.ok(grupos > 15, `${grupos} grupos`);
 });
 
 test("respostas de quem voltou do site oficial: soma por hora e só mostra as últimas 6 horas", async (t) => {

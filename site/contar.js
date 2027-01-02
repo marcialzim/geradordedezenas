@@ -59,11 +59,9 @@
   globalThis.contarPasso = (passo) => contar("passo:" + passo);
   const clicou = () => { contar("clique"); contar("clique_rede:" + rede); };
 
-  // O endereço #comprar (bio e stories) leva direto à compra, sem clique no site.
-  if (location.hash === "#comprar") clicou();
   addEventListener("click", (e) => {
     const a = e.target.closest?.("a,[data-cx]");
-    if (a?.closest("#caminhoCompra")) return; // escolha da lotérica: o clique no botão já contou
+    if (a?.closest("#caminhoCompra")) return; // passo a passo: o clique no botão da lotérica já contou
     if (a && (a.hasAttribute("data-cx") || /\/bolao-caixa\/|bolao\.html/.test(a.getAttribute("href") ?? ""))) clicou();
   }, true);
 })();
