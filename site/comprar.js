@@ -1,6 +1,5 @@
-/* Botões gerais de compra (data-unidades) e o endereço #comprar (bio e stories) mostram as três lotéricas, para o cliente escolher.
-   Links de um bolão ou de uma unidade específica não levam data-unidades: o bolão só existe na unidade dele.
-   O href desses botões (13115) só vale sem JavaScript ou ao abrir em nova aba. */
+/* Cada botão de compra leva direto a uma das três lotéricas (13114, 13115 e 13116), sem escolha no meio.
+   O endereço #comprar (bio e stories) rola até os três botões da página inicial. */
 
 /* Caminho da compra, escolhido em data/compra.json (docs/vigia-da-compra.md):
    "direto" = o botão abre a página da unidade; "geral" = o link da unidade falhou, o cliente busca a lotérica na página geral;
@@ -50,23 +49,6 @@
 <a href="${GERAL}" style="${LARANJA}">Copiar o código e abrir</a>`);
     d.querySelector("a").addEventListener("click", () => { navigator.clipboard?.writeText(codigo).catch(() => {}); });
   };
-  const LOTERICAS = [["013115", "Matriz"], ["013114", ""], ["013116", ""]];
-  const escolher = () => {
-    if (modo === "fora") { foraDoAr(); return; }
-    const geral = modo === "geral";
-    const d = janela(`<b ${TITULO}>Escolha a lotérica</b>${geral ? "" : "As três são da Loterias Zimmermann, em Gaspar/SC. "}Cada uma tem os próprios bolões.${geral ? ` O botão copia o código dela e abre o site oficial. Lá:
-<ol style="margin:6px 0 0;padding-left:22px"><li>Toque em <b>Compre seu bolão</b>. Se pedir, entre na sua conta e toque de novo.</li><li>Cole ou digite o código no campo <b>Lotéricas</b> e escolha <b>Loterias Zimmermann</b>.</li><li>Toque em <b>Aplicar</b>.</li></ol>` : ""}
-${LOTERICAS.map(([c, n]) => `<a data-codigo="${c}" href="${geral ? GERAL : DIRETO + c}" style="${LARANJA}">${geral ? `Copiar ${c} e abrir` : `Lotérica ${c.slice(1)}`}${n ? ` (${n.toLowerCase()})` : ""}</a>`).join("")}`);
-    d.addEventListener("click", (e) => {
-      const a = e.target.closest("a[data-codigo]");
-      if (!a) return;
-      ultimo = a.dataset.codigo;
-      if (geral) navigator.clipboard?.writeText(ultimo).catch(() => {});
-    }, true);
-  };
-  /** Mostra as três lotéricas; usado também pelo endereço #comprar. */
-  globalThis.escolherLoterica = async () => { await caminhoLido; escolher(); };
-
   const foraDoAr = () => janela(`<b ${TITULO}>O site oficial está instável</b>Os bolões não estão abrindo no site oficial das loterias agora. Tente de novo mais tarde. Em Gaspar/SC, você também pode comprar no balcão.
 <a href="${GERAL}" style="${LARANJA}">Tentar mesmo assim</a><a href="${AJUDA}" style="${VERDE}">Tirar dúvidas no WhatsApp</a>`);
 
@@ -116,12 +98,6 @@ ${LOTERICAS.map(([c, n]) => `<a data-codigo="${c}" href="${geral ? GERAL : DIRET
   addEventListener("click", (e) => {
     const a = e.target.closest?.('a[href*="/bolao-caixa"],a[href*="/inicio-bolao"]');
     if (!a) return;
-    if (a.hasAttribute("data-unidades")) {
-      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      escolher();
-      return;
-    }
     if (desviarCompra(a.href)) e.preventDefault();
     else guardar(a.href);
   }, true);
